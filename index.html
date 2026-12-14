@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calories i macros</title>
-<meta name="theme-color" content="#3f5636">
+<meta name="theme-color" content="#6b4a32">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#171a14);--ink:light-dark(#2a2a22,#efeadc);--soft:light-dark(#6e6857,#aea893);--line:light-dark(#e2d9c6,#343a2c);--br:light-dark(#3f5636,#4a6340);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffcf5,#1f231b);--hov:light-dark(#ede5d3,#283022)}
+:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -22,7 +22,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-header{background:var(--br);color:#fff;padding-block:clamp(24px,4vw,44px) clamp(20px,3vw,32px)}
+header{background:var(--hd);color:#fff;padding-block:clamp(24px,4vw,44px) clamp(20px,3vw,32px)}
 header h1{font-size:clamp(32px,5vw,50px)}
 header p{margin:8px 0 18px;max-width:60ch;opacity:.92}
 .wrap{max-width:1240px;margin:0 auto}
@@ -30,7 +30,7 @@ header p{margin:8px 0 18px;max-width:60ch;opacity:.92}
 #q:focus{outline:3px solid #d9b45a;outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--br);border-color:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:#fff;color:var(--hd);border-color:#fff;font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid #d9b45a;outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px 48px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
@@ -79,7 +79,7 @@ form .wide{grid-column:1/-1}
 form button{grid-column:1/-1;font:inherit;font-weight:600;min-height:48px;border:0;border-radius:10px;background:var(--br);color:#fff;cursor:pointer}
 #add-p{font:inherit;font-weight:600;min-height:48px;margin:18px 8px 0 0;padding:10px 18px;border-radius:10px;border:0;background:var(--br);color:#fff;cursor:pointer}
 .tolink{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:6px 16px;border-radius:99px;background:#fff;color:var(--br);font-weight:600;text-decoration:none}
-#plat{background:light-dark(#efe7d4,#1d2118);border-top:3px solid var(--br);padding-block:clamp(24px,4vw,48px)}
+#plat{background:light-dark(#e8dac2,#221c15);border-top:3px solid var(--br);padding-block:clamp(24px,4vw,48px)}
 #plat h2,#sw h2{display:flex;align-items:center;gap:10px}
 #plat h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
 .pl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:18px}
@@ -177,10 +177,10 @@ select.ain{width:auto;max-width:150px}
 .acts{display:flex;gap:8px}
 .iconb .moon{display:none}
 .dk .iconb .sun{display:none}.dk .iconb .moon{display:block}
-.iconb{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;border-radius:99px;border:0;background:#fff;color:var(--br);cursor:pointer}
+.iconb{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;border-radius:99px;border:0;background:#fff;color:var(--hd);cursor:pointer}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px;max-width:720px}
 .tabs a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;min-height:52px;padding:6px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:600;text-decoration:none;text-align:center}
-.tabs a[aria-current=page]{background:#fff;color:var(--br);border-color:#fff}
+.tabs a[aria-current=page]{background:#fff;color:var(--hd);border-color:#fff}
 .tabs small{font-size:13px;font-weight:600}.tabs small:empty{display:none}
 @media(max-width:480px){.tabs a{flex-direction:column;font-size:14px}}
 [data-view][hidden]{display:none!important}
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 9.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 10.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1116,7 +1116,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=9;
+const APPV=10;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
