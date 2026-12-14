@@ -411,7 +411,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="c-go">Posa-ho com a manteniment al diari</button>
 <p class="note" id="c-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 28.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 29.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1362,6 +1362,12 @@ const RO={
  short:[["Et falten {d} kcal. Un plàtan i callo. Literalment.","Quasi, però els músculs no creixen amb «quasi».","{d} kcal per sota. Un iogurt, home, que no et demano tant."],
   ["{d} kcal per sota. Vols créixer o vols fer la fotosíntesi?","Tant de gimnàs per menjar com un ocellet. Els bíceps estan plorant.","Volum, he dit. No «volum baixet». {d} kcal perdudes pel camí.","Els teus músculs han demanat el llibre de reclamacions."],
   ["{d} KCAL PER SOTA. Això no és volum, és dieta de model. Menja, desgraciat!","Si no menges, les teves sèries són una donació al gimnàs.","Avui has fet volum… d'excuses. Et falten {d} kcal."]],
+ mover:[["{d} kcal de més. Mantenir vol dir mantenir, no «mantenir i una mica més».","T'has passat {d} kcal. Res greu… si demà no ho repeteixes."],
+  ["{d} kcal de més. Això ja no és manteniment, és volum de contraban.","Manteniment, li diuen. Tu ho estàs reinterpretant. {d} kcal de més."],
+  ["{d} KCAL DE MÉS. El manteniment ha marxat de casa i no tornarà.","Avui has mantingut… la tradició de menjar com si no hi hagués demà."]],
+ mshort:[["Et falten {d} kcal. Un grapat de fruits secs i en paus.","{d} kcal per sota. Mantenir també vol dir menjar, eh."],
+  ["{d} kcal per sota. Si vas perdent múscul, no em vinguis a plorar.","Manteniment, no dèficit encobert. Et falten {d} kcal."],
+  ["{d} KCAL PER SOTA. Això no és mantenir, és desaparèixer.","Menja, home! Que amb {d} kcal de menys els peses guanyen el combat."]],
  ok:["Ho has clavat. No m'hi acostumis, eh.","Objectiu complert. Gairebé m'emociono. Gairebé.","Bé. Molt bé. Ara no la caguis demà.","Avui no tinc res a dir-te. I això em fa ràbia.","Dia perfecte. M'has deixat sense feina."]};
 const RH={over:['EH, TU!','PERÒ QUÈ…?!','NO, NO I NO.','COM?!'],short:['EH, TU!','MENJA!','ON VAS, OCELLET?'],ok:['VAJA, VAJA…','MIRA QUI HI HA…']};
 let roastHide='';
@@ -1370,9 +1376,9 @@ function drawRoast(){
   const d=sw.day,k=sum(diary[d]).k,R=refK();
   if(goals.roast===false||!k||!R||roastHide===d){el.innerHTML='';return}
   const {over,short}=status(k);if(short&&d===today()){el.innerHTML='';return}
-  const kind=over?'over':short?'short':'ok',gap=Math.abs(k-R),tier=gap<250?0:gap<600?1:2;
+  const man=goals.ph==='man',kind=over?'over':short?'short':'ok',pk=man&&kind!=='ok'?(kind==='over'?'mover':'mshort'):kind,gap=Math.abs(k-R),tier=gap<250?0:gap<600?1:2;
   let hs=0;for(const ch of d)hs=(hs*31+ch.charCodeAt(0))>>>0;
-  const pool=kind==='ok'?RO.ok:RO[kind][tier],txt=pool[hs%pool.length].replace('{d}',fmt(Math.round(gap),0)),hd=RH[kind][(hs>>3)%RH[kind].length];
+  const pool=kind==='ok'?RO.ok:RO[pk][tier],txt=pool[hs%pool.length].replace('{d}',fmt(Math.round(gap),0)),hd=RH[kind][(hs>>3)%RH[kind].length];
   const i=(pd(d).getDay()+6)%7;
   el.innerHTML=`<div class="bb${kind==='ok'?' ok':''}" style="--tx:${((i+.5)/7*100).toFixed(1)}%"><b>${hd}</b><p>${esc(txt)}</p><button type="button" id="roast-x" aria-label="Fes-la callar">✕</button></div>`;
 }
@@ -1414,7 +1420,7 @@ $('c-go').addEventListener('click',()=>{
 });
 
 // ---------- Actualització automàtica ----------
-const APPV=28;
+const APPV=29;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
