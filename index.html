@@ -318,7 +318,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL).</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 2.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -780,7 +780,7 @@ $('bc-in').addEventListener('change',async e=>{
 });
 // ---------- Escàner en directe ----------
 const eanOk=c=>{if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=c.split('').map(Number),k=d.pop();let s=0;d.reverse().forEach((v,i)=>s+=v*(i%2?1:3));return (10-s%10)%10===k};
-let scS=null,scT=0,scLast='',scBusy=false,scDet=null;
+let scHint=0,scS=null,scT=0,scLast='',scBusy=false,scDet=null;
 async function scanOpen(){
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('bc-in').click();return}
   $('scan').hidden=false;$('sc-st').textContent='Obrint la càmera…';scLast='';
@@ -790,9 +790,9 @@ async function scanOpen(){
   $('sc-st').textContent='Apunta la càmera al codi de barres, dins del requadre.';
   if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('ean_13'))scDet=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch(e){}}
   if(!scDet)loadZX().catch(()=>{});
-  scT=setTimeout(scanTick,300);
+  scT=setTimeout(scanTick,300);scHint=setTimeout(()=>{if(scS)$('sc-st').textContent='Encara no el llegeixo. Prova d\'allunyar el mòbil una mica perquè enfoqui, amb el codi recte i amb llum. Si no, fes una foto.'},8000);
 }
-function scanClose(){clearTimeout(scT);scT=0;if(scS){for(const t of scS.getTracks())t.stop();scS=null}$('sc-v').srcObject=null;$('scan').hidden=true}
+function scanClose(){clearTimeout(scT);clearTimeout(scHint);scT=0;if(scS){for(const t of scS.getTracks())t.stop();scS=null}$('sc-v').srcObject=null;$('scan').hidden=true}
 const scC=document.createElement('canvas');
 async function scanTick(){
   if(!scS)return;const v=$('sc-v');let code='';
