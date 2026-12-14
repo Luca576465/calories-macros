@@ -35,10 +35,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offse
 main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px 48px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
 #list{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto;border-top:2px solid var(--ink)}
-#list li button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#list li button:hover{background:var(--hov)}
-#list li button[aria-current=true]{background:var(--hov);box-shadow:inset 4px 0 0 var(--red)}
-#list small{color:var(--soft);white-space:nowrap}
+#list>li>button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#list>li>button:hover{background:var(--hov)}
+#list>li>button[aria-current=true]{background:var(--hov);box-shadow:inset 4px 0 0 var(--red)}
+#list>li>button small{color:var(--soft);white-space:nowrap}
 .count{color:var(--soft);font-size:14px;margin:0 0 8px}
 .label{border:3px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);background:var(--card)}
 .label .cat{color:var(--soft);font-size:14px;margin:0 0 4px}
@@ -234,6 +234,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 #scan .x{background:#fff;color:#000;min-width:48px}
 #scan .ph{background:transparent;color:#fff;border:2px solid #fff}
 #scan p{margin:0;font-size:15px}
+.dli{list-style:none;padding:4px 0 18px}
+@media(max-width:760px){#list{max-height:none;overflow:visible}}
+#detail[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -252,7 +255,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 </div>
 </div></header>
 
-<main class="band wrap" data-view="aliments">
+<main class="band wrap" id="main" data-view="aliments">
 <section>
 <p class="count" id="count"></p>
 <ul id="list"></ul>
@@ -318,7 +321,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 3.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 4.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -593,7 +596,7 @@ const U={'Ou':['ou','ous',50,60,'mida M, sense closca'],"Clara d'ou":['clara','c
 "Oli d'oliva":['cullerada','cullerades',10,14],'Oli de gira-sol':['cullerada','cullerades',10,14],'Oli de sèsam':['cullerada','cullerades',10,14],'Sucre':['sobre','sobres',6,8],'Mel':['cullerada','cullerades',20,21],'Melmelada':['cullerada','cullerades',15,20],'Mantega':['porció','porcions',10,15],'Maionesa':['cullerada','cullerades',13,15],'Ketchup':['cullerada','cullerades',15,17],'Salsa de soja':['cullerada','cullerades',15,18],'Salsa teriyaki':['cullerada','cullerades',15,18],'Crema de cacauet':['cullerada','cullerades',15,16],'Crema de cacau i avellanes':['cullerada','cullerades',15,20],'Xocolata negra 70-85%':['onça','unces',7,10],'Xocolata amb llet':['onça','unces',7,10],'Proteïna en pols (whey)':['cacet','cacets',30,30]};
 let custom=store.get('cm-custom',[]);
 let plate=store.get('cm-plate',[]);
-let st=Object.assign({q:'',cat:'',sel:'b0',g:100,alt:false,goal:'eq'},store.get('cm-state',{}));
+let st=Object.assign({q:'',cat:'',sel:'',g:100,alt:false,goal:'eq'},store.get('cm-state',{}));st.sel='';
 const all=()=>custom.concat(BASE);
 const $=id=>document.getElementById(id);
 
@@ -613,14 +616,17 @@ function chips(){
 function list(){
   const r=results();
   $('count').textContent=r.length?`${r.length} aliment${r.length>1?'s':''}`:'';
+  const D=$('detail');if(D.parentNode!==$('main'))$('main').appendChild(D);
   $('list').innerHTML=r.length?r.map(x=>`<li><button type="button" data-id="${x.id}" aria-current="${x.id===st.sel}"><span>${esc(x.n)}</span><small>${fmt(x.k,0)} kcal</small></button></li>`).join(''):`<li class="empty">Cap resultat per «${esc(st.q)}». Prova amb una altra paraula o afegeix-lo tu a sota.</li>`;
-  if(r.length&&!r.some(x=>x.id===st.sel)&&st.q){st.sel=r[0].id;detail();list();}
+  const cur=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`);
+  if(cur&&innerWidth<=760){const li=document.createElement('li');li.className='dli';li.appendChild(D);cur.parentNode.after(li)}
 }
 
 const fmt=(v,d=1)=>v==null?'–':(Math.round(v*10**d)/10**d).toLocaleString('ca-ES',{maximumFractionDigits:d});
 
 function detail(){
-  const x=all().find(i=>i.id===st.sel)||BASE[0];
+  const x=st.sel&&all().find(i=>i.id===st.sel);
+  $('detail').hidden=!x;if(!x){$('detail').innerHTML='';return}
   const m=st.g/100, kp=x.p*4, kc=x.c*4, kf=x.f*9, kt=kp+kc+kf||1;
   const pct=v=>Math.round(v/kt*100);
   const max=Math.max(x.p,x.c,x.f,1);
@@ -719,7 +725,7 @@ function render(){chips();list();detail();save()}
 
 $('q').addEventListener('input',e=>{st.q=e.target.value;list();detail();save()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;render()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sel=b.dataset.id;list();detail();save();if(innerWidth<=760)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('list').addEventListener('click',e=>{if(e.target.closest('#detail'))return;const b=e.target.closest('button[data-id]');if(!b)return;st.sel=st.sel===b.dataset.id?'':b.dataset.id;st.alt=false;detail();list();save();const nb=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`);if(nb&&innerWidth<=760)nb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('detail').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g){st.g=+b.dataset.g;detail();save()}
@@ -728,7 +734,7 @@ $('detail').addEventListener('click',e=>{
   if(b.dataset.goal){st.goal=b.dataset.goal;detail();save()}
   if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   if(b.dataset.edit){const x=custom.find(c=>c.id===b.dataset.edit);if(x){editId=x.id;phSrc=x.src||'manual';$('a-n').value=x.n;for(const [id,k] of [['a-k','k'],['a-p','p'],['a-c','c'],['a-f','f'],['a-fi','fi'],['a-s','s']])$(id).value=x[k]==null?'':x[k];uAuto=false;$('a-un').value=x.u?x.u[0]:'';$('a-ug').value=x.u?x.u[2]:'';checkForm();$('add-go').textContent='Desa els canvis';$('addbox').open=true;$('addbox').scrollIntoView({block:'start'})}}
-  if(b.dataset.del){delCustom(b.dataset.del);st.sel='b0';if(st.cat==='u'&&!custom.length)st.cat='';render()}
+  if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if(st.cat==='u'&&!custom.length)st.cat='';render()}
 });
 $('detail').addEventListener('change',e=>{if(e.target.id==='g'){const v=parseFloat(e.target.value);st.g=v>0?v:100;detail();save()}});
 $('add').addEventListener('submit',e=>{
