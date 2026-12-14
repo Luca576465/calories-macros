@@ -284,6 +284,26 @@ header .top{justify-content:flex-end}
 #calc label{display:grid;gap:4px;font-size:14px;font-weight:600}
 #calc .wide{grid-column:1/-1}
 #calc input,#calc select{font:inherit;font-size:16px;font-weight:400;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#aik{position:fixed;inset:0;z-index:40;background:rgba(30,20,12,.55);display:flex;align-items:flex-end;justify-content:center;padding:env(safe-area-inset-top) 0 0}
+#aik[hidden]{display:none}
+#aik .cbox{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--kr);color:var(--ink);border-radius:18px 18px 0 0;border-top:3px solid var(--br);padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#aik{align-items:center}#aik .cbox{border-radius:18px}}
+#aik .ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#aik h2{font-size:24px}
+#aik .x{font:inherit;min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#aik .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#aik label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#aik .wide{grid-column:1/-1}
+#aik input,#aik select{font:inherit;font-size:16px;font-weight:400;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.aib{display:flex;gap:8px;margin-bottom:10px}
+.aib button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;min-height:50px;border-radius:12px;border:2px solid var(--hd);background:var(--card);color:var(--ink);cursor:pointer}
+.aib button.k{flex:0 0 50px;border-color:var(--line)}
+.aib svg{color:var(--pk)}
+#ai-st{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--card);border-left:4px solid var(--oc);font-size:14px}
+#ai-st[hidden]{display:none}
+#ai-st .sp{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--hd);border-radius:50%;animation:aisp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes aisp{to{transform:rotate(360deg)}}
+#ai-st ul{margin:6px 0 0;padding-left:18px}
 .cres{margin-top:16px;padding:14px;border-radius:12px;background:var(--card);border:2px solid var(--hd)}
 .cres .big{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .cres .big b{font:800 30px/1 Archivo,Inter,sans-serif;white-space:nowrap}
@@ -358,7 +378,7 @@ header .top{justify-content:flex-end}
 <h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg> El meu plat</h2>
 <p class="note" style="margin-top:0">Busca cada ingredient aquí mateix, tria la quantitat i afegeix-lo. Aquí se sumen les calories i els macros de tot el que has menjat.</p>
 <div class="pl">
-<div><div id="pl-recs"></div><div class="padd"><input id="pq" type="search" autocomplete="off" placeholder="Afegeix un ingredient: arròs, salmó, ou…" aria-label="Busca un ingredient per afegir al plat"><ul id="pres"></ul><div id="ppick"></div></div>
+<div><div id="pl-recs"></div><div class="padd"><div class="aib"><button type="button" id="ai-b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> Fes una foto al plat</button><button type="button" class="k" id="ai-k" aria-label="Configura la IA de les fotos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></button></div><input type="file" id="ai-in" accept="image/*" capture="environment" hidden><div id="ai-st" hidden aria-live="polite"></div><input id="pq" type="search" autocomplete="off" placeholder="Afegeix un ingredient: arròs, salmó, ou…" aria-label="Busca un ingredient per afegir al plat"><ul id="pres"></ul><div id="ppick"></div></div>
 <ul id="pl-items"></ul>
 <div class="plrow"><input id="pl-name" placeholder="Nom del plat, p. ex. Poke de salmó" aria-label="Nom del plat"><button type="button" class="plbtn" id="pl-save">Desa'l com a aliment</button><button type="button" class="plbtn" id="pl-new" hidden>Desa'l com a plat nou</button><button type="button" class="plbtn" id="pl-clear">Buida el plat</button></div>
 <div class="svrow"><b>Guarda'l al diari</b><input type="date" id="sv-d" aria-label="Dia"><select id="sv-m" aria-label="Àpat"><option>Esmorzar</option><option>Dinar</option><option>Berenar</option><option>Sopar</option><option>Snacks</option></select><button type="button" id="sv-go">Guarda al diari</button></div>
@@ -411,7 +431,20 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="c-go">Posa-ho com a manteniment al diari</button>
 <p class="note" id="c-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 30.</div></footer>
+<div id="aik" hidden role="dialog" aria-modal="true" aria-labelledby="aik-t"><div class="cbox">
+<div class="ch"><h2 id="aik-t">Fotos del plat amb IA</h2><button type="button" class="x" id="aik-x" aria-label="Tanca">✕</button></div>
+<p class="note" style="margin-top:0">Per reconèixer el plat, l'app envia la foto a Claude, la IA d'Anthropic. Per fer-ho necessita una clau d'API teva. Es guarda només en aquest mòbil.</p>
+<ol class="note" style="padding-left:20px">
+<li>Entra a <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> i crea't un compte.</li>
+<li>A <b>Billing</b>, posa-hi una mica de crèdit (5 $ donen per a centenars de fotos).</li>
+<li>A <b>API keys</b>, prem <b>Create key</b>, copia la clau (comença per <code>sk-ant-</code>) i enganxa-la aquí.</li>
+</ol>
+<div class="cg"><label class="wide">Clau d'API<input id="aik-v" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label></div>
+<button type="button" class="cgo" id="aik-go">Desa la clau</button>
+<button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
+<p class="note" id="aik-msg"></p>
+</div></div>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 31.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -821,7 +854,7 @@ ${x.cat==='k'?`<p class="note">Valors de l'etiqueta del producte o d'un de sembl
 ${st.g!==100?`<p class="note">Per 100 g: ${fmt(x.k,0)} kcal · ${fmt(x.p)} g proteïna · ${fmt(x.c)} g hidrats · ${fmt(x.f)} g greix</p>`:''}
 <button type="button" id="add-p">Afegeix ${fmt(st.g,0)} g al plat</button><button type="button" id="alt-t" aria-expanded="${st.alt}">Recomana'm alternatives més saludables</button>
 ${st.alt?alts(x):''}
-${x.cat==='u'?`<p class="note">${x.src==='etiqueta'?'Llegit de l\'etiqueta amb la càmera.':x.src==='etiqueta-editat'?'Llegit de l\'etiqueta i corregit a mà.':x.src==='plat'?'Plat fet amb El meu plat.':'Introduït a mà.'}${kOk(x.k,x.p,x.c,x.f,x.fi)?'':' <b class="over">Les kcal no quadren amb els macros: revisa\'l amb el paquet.</b>'}</p>${x.items?`<div class="recipe"><b>Ingredients desats</b> (${fmt(x.items.reduce((a,b)=>a+b.g,0),0)} g en total)<ul>${x.items.map(r=>{const y=all().find(i=>i.id===r.id);return y?`<li>${fmt(r.g,0)} g ${esc(y.n)}</li>`:''}).join('')}</ul></div><button type="button" class="del ld" data-load="${x.id}">Obre'l a El meu plat</button> `:`<button type="button" class="del" data-edit="${x.id}">Edita'l</button>`}  <button type="button" class="del" data-del="${x.id}">Esborra aquest aliment</button>`:''}
+${x.cat==='u'?`<p class="note">${x.src==='etiqueta'?'Llegit de l\'etiqueta amb la càmera.':x.src==='etiqueta-editat'?'Llegit de l\'etiqueta i corregit a mà.':x.src==='ia'?'Estimat amb IA a partir d\'una foto d\'un plat.':x.src==='plat'?'Plat fet amb El meu plat.':'Introduït a mà.'}${kOk(x.k,x.p,x.c,x.f,x.fi)?'':' <b class="over">Les kcal no quadren amb els macros: revisa\'l amb el paquet.</b>'}</p>${x.items?`<div class="recipe"><b>Ingredients desats</b> (${fmt(x.items.reduce((a,b)=>a+b.g,0),0)} g en total)<ul>${x.items.map(r=>{const y=all().find(i=>i.id===r.id);return y?`<li>${fmt(r.g,0)} g ${esc(y.n)}</li>`:''}).join('')}</ul></div><button type="button" class="del ld" data-load="${x.id}">Obre'l a El meu plat</button> `:`<button type="button" class="del" data-edit="${x.id}">Edita'l</button>`}  <button type="button" class="del" data-del="${x.id}">Esborra aquest aliment</button>`:''}
 </article>`;
 }
 
@@ -1431,8 +1464,66 @@ $('c-go').addEventListener('click',()=>{
   $('calc').hidden=true;go('diari');$('sw-st').textContent=`Manteniment actualitzat a ${fmt(r.tot,0)} kcal/dia amb la calculadora.`;
 });
 
+// ---------- Foto del plat amb IA (Claude)
+const AIK='cm-aikey';
+const aiKey=()=>{try{return localStorage.getItem(AIK)||''}catch(e){return''}};
+function openAik(msg){$('aik-v').value=aiKey();$('aik-msg').textContent=msg||'';$('aik').hidden=false;setTimeout(()=>$('aik-v').focus(),50)}
+$('ai-k').addEventListener('click',()=>openAik());
+$('aik-x').addEventListener('click',()=>{$('aik').hidden=true});
+$('aik').addEventListener('click',e=>{if(e.target.id==='aik')$('aik').hidden=true});
+$('aik-go').addEventListener('click',()=>{const v=$('aik-v').value.trim();if(!/^sk-ant-/.test(v)){$('aik-msg').textContent="Aquesta clau no sembla bona: ha de començar per sk-ant-.";return}
+  try{localStorage.setItem(AIK,v)}catch(e){}$('aik').hidden=true;toast('Clau desada. Ja pots fer fotos al plat.')});
+$('aik-del').addEventListener('click',()=>{try{localStorage.removeItem(AIK)}catch(e){}$('aik-v').value='';$('aik-msg').textContent='Clau esborrada.'});
+$('ai-b').addEventListener('click',()=>{if(!aiKey()){openAik('Primer posa la clau i després ja podràs fer la foto.');return}$('ai-in').value='';$('ai-in').click()});
+function aiShrink(file){return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1280,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('img'))};im.src=u})}
+const AI_SCHEMA={type:'object',additionalProperties:false,required:['plat','items','nota'],properties:{
+  plat:{type:'string'},nota:{type:'string'},
+  items:{type:'array',items:{type:'object',additionalProperties:false,required:['nom','base','g','kcal','prot','hidrats','greix','fibra','sucres'],properties:{
+    nom:{type:'string'},base:{type:['string','null']},g:{type:'number'},
+    kcal:{type:'number'},prot:{type:'number'},hidrats:{type:'number'},greix:{type:'number'},fibra:{type:'number'},sucres:{type:'number'}}}}}};
+async function aiAsk(b64){
+  const names=BASE.map(x=>x.n).join('; ');
+  const prompt=`Ets un nutricionista que estima racions a partir de fotos. A la foto hi ha un plat de menjar.
+1. Identifica cada ingredient visible per separat (també salses, oli i guarnicions si es veuen).
+2. Estima els grams de cada un tal com està al plat (cuit si és cuit). Fes servir la mida del plat, els coberts i altres objectes com a referència. Pensa en racions reals d'un plat de casa a Catalunya.
+3. Per a cada ingredient, si un d'aquests aliments de l'app hi correspon bé (mateix aliment i mateix estat cru/cuit), posa'n el nom exacte a "base"; si no, posa null:
+${names}
+4. Dona sempre els valors per 100 g de l'ingredient (kcal, proteïna, hidrats, greix, fibra, sucres), coherents amb kcal ≈ 4·prot + 4·hidrats + 9·greix.
+Escriu "nom" i "plat" en català. A "nota", en una frase curta en català, digues què és més dubtós (p. ex. l'oli que no es veu o la quantitat d'arròs). Si a la foto no hi ha menjar, torna items buit i explica-ho a "nota".`;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-opus-5-5',max_tokens:8000,output_config:{effort:'medium',format:{type:'json_schema',schema:AI_SCHEMA}},
+      messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const m=j&&j.error&&j.error.message||'';const e=new Error(m);e.status=r.status;e.kind=j&&j.error&&j.error.type;throw e}
+  if(j.stop_reason==='refusal'){const e=new Error('refusal');e.status=200;throw e}
+  const t=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+  return JSON.parse(t);
+}
+function aiErr(e){const s=e.status;
+  if(s===401)return "La clau no és vàlida. Revisa-la amb la icona de la clau.";
+  if(s===400&&/credit|balance/i.test(e.message))return "El teu compte d'Anthropic no té crèdit. Posa'n una mica a Billing.";
+  if(s===429)return "Massa fotos seguides. Espera un minut i torna-ho a provar.";
+  if(s===529||s>=500)return "Claude està saturat ara mateix. Torna-ho a provar d'aquí una estona.";
+  if(s===200)return "La IA no ha volgut analitzar aquesta foto. Prova'n una altra.";
+  if(!s)return "No hi ha connexió amb Claude. Comprova que tens internet.";
+  return "No s'ha pogut analitzar la foto ("+s+"). "+(e.message||'');}
+$('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f)return;const st=$('ai-st');
+  st.hidden=false;st.innerHTML='<span class="sp"></span>Mirant el plat… pot trigar uns 20-40 segons.';$('ai-b').disabled=true;
+  try{const res=await aiAsk(await aiShrink(f));const items=(res.items||[]).filter(i=>i.g>0);
+    if(!items.length){st.innerHTML=esc(res.nota||"No he vist cap menjar a la foto.");return}
+    const added=[];
+    for(const i of items){const g=Math.round(i.g);let x=i.base?BASE.find(b=>b.n===i.base)||BASE.find(b=>norm(b.n)===norm(i.base)):null;
+      if(!x){const n=i.nom.trim();x=custom.find(c=>c.src==='ia'&&norm(c.n)===norm(n));
+        if(!x){const r1=v=>Math.round((+v||0)*10)/10;x={id:'u'+Date.now()+Math.random().toString(36).slice(2,6),n,syn:'',cat:'u',k:Math.round(+i.kcal||0),p:r1(i.prot),c:r1(i.hidrats),f:r1(i.greix),fi:r1(i.fibra),s:r1(i.sucres),src:'ia'};await putCustom(x)}}
+      const ex=plate.find(p=>p.id===x.id);if(ex)ex.g+=g;else plate.push({id:x.id,g});added.push(`${esc(x.n)}: ${g} g`)}
+    savePlate();if(!$('pl-name').value&&res.plat)$('pl-name').value=res.plat;
+    const k=items.reduce((a,i)=>a+(i.base&&BASE.find(b=>b.n===i.base)?BASE.find(b=>b.n===i.base).k:+i.kcal||0)*i.g/100,0);
+    st.innerHTML=`<b>${esc(res.plat||'Plat')}: unes ${fmt(k,0)} kcal.</b> He afegit al plat:<ul>${added.map(a=>`<li>${a}</li>`).join('')}</ul>${res.nota?`<p style="margin:6px 0 0">${esc(res.nota)}</p>`:''}<p style="margin:6px 0 0">És una estimació (pot errar un 15-30 %). Corregeix els grams a la llista si cal.</p>`;
+  }catch(e){st.textContent=aiErr(e);if(e.status===401)openAik(aiErr(e))}
+  finally{$('ai-b').disabled=false}});
+
 // ---------- Actualització automàtica ----------
-const APPV=30;
+const APPV=31;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
