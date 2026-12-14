@@ -265,6 +265,15 @@ header .top{justify-content:flex-end}
 .recipe{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--hov);font-size:15px}
 .recipe ul{margin:4px 0 0;padding-left:18px}
 .del.ld{border-color:var(--br);color:var(--br)}
+.ml-g{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.ml-g summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 14px;cursor:pointer;font-weight:600;list-style:none}
+.ml-g summary::-webkit-details-marker{display:none}
+.ml-g summary>span:last-child{font-weight:400;color:var(--soft);font-size:14px;display:flex;align-items:center;gap:10px}
+.ml-g summary>span:last-child b{color:var(--ink);font-size:16px}
+.ml-g summary>span:last-child::after{content:"";width:8px;height:8px;border:solid var(--oc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.ml-g[open] summary>span:last-child::after{transform:rotate(-135deg)}
+.ml-g ul{padding:0 14px 6px!important}
+.ml-g li:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -350,7 +359,7 @@ header .top{justify-content:flex-end}
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 21.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 22.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1130,11 +1139,12 @@ ${batK?`<p class="cmp"><b>Batut casolà</b>: 300 ml de llet sencera + 1 plàtan 
 <ul>${P.map(c=>`<li><span>${c.lab.charAt(0).toUpperCase()+c.lab.slice(1)}</span><b>${fmt(c.k,0)} kcal <small>· ${fmt(c.p)} g prot.</small></b></li>`).join('')}</ul>
 <p class="note">Tria les porcions que et vinguin de gust fins a sumar-hi. Si et passa sovint, potser et va millor afegir un berenar fix.</p></div>`;
 }
+const mOpen=new Set();
 function drawDay(){
   const d=sw.day, items=diary[d]||[], t=sum(items), kp=t.p*4,kc=t.c*4,kf=t.f*9,kt=kp+kc+kf||1,pct=v=>Math.round(v/kt*100);
   const long=pd(d).toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const groups=MEALS.map(m=>[m,items.map((it,i)=>[it,i]).filter(a=>a[0].meal===m)]).filter(g=>g[1].length);
-  $('dd').innerHTML=`<div><h3>${long.charAt(0).toUpperCase()+long.slice(1)}</h3>${groups.length?groups.map(([m,l])=>`<h4>${m} · ${fmt(sum(l.map(a=>a[0])).k,0)} kcal</h4><ul>${l.map(([it,i])=>`<li><span>${esc(it.n)}<br><small>${fmt(it.g,0)} g · P ${fmt(it.p)} · H ${fmt(it.c)} · G ${fmt(it.f)}</small></span><span>${fmt(it.k,0)} kcal</span><button type="button" data-dx="${i}" aria-label="Esborra ${esc(it.n)}">✕</button></li>`).join('')}</ul>`).join(''):'<p class="note">Aquest dia no hi ha res apuntat. Fes el plat a dalt i guarda\'l al diari.</p>'}</div>
+  const groups=MEALS.map(m=>[m,items.map((it,i)=>[it,i]).filter(a=>a[0].meal===m)]).filter(g=>items.length?true:g[1].length);
+  $('dd').innerHTML=`<div><h3>${long.charAt(0).toUpperCase()+long.slice(1)}</h3>${groups.length?groups.map(([m,l])=>`<details class="ml-g" data-meal="${m}"${mOpen.has(d+m)?' open':''}><summary><span>${m}</span><span>${l.length?`${l.length} ${l.length===1?'aliment':'aliments'} · `:''}<b>${fmt(sum(l.map(a=>a[0])).k,0)} kcal</b></span></summary><ul>${l.length?'':'<li class="note" style="display:block">Encara no hi has posat res.</li>'}${l.map(([it,i])=>`<li><span>${esc(it.n)}<br><small>${fmt(it.g,0)} g · P ${fmt(it.p)} · H ${fmt(it.c)} · G ${fmt(it.f)}</small></span><span>${fmt(it.k,0)} kcal</span><button type="button" data-dx="${i}" aria-label="Esborra ${esc(it.n)}">✕</button></li>`).join('')}</ul></details>`).join(''):'<p class="note">Aquest dia no hi ha res apuntat. Fes el plat a dalt i guarda\'l al diari.</p>'}</div>
 <div class="tot"><div class="kc"><span>Total del dia</span><b>${fmt(t.k,0)} kcal</b></div>
 ${refK()&&t.k?`<p class="cmp">${goals.t?'Objectiu':'Manteniment'} ${fmt(refK(),0)} kcal: <b class="${tone(t.k-refK())}">${t.k>refK()?'+':'−'}${fmt(Math.abs(t.k-refK()),0)} kcal</b> ${t.k>refK()?'per sobre':'per sota'}${goals.t&&goals.m?` · manteniment ${fmt(goals.m,0)}: ${t.k>goals.m?'+':'−'}${fmt(Math.abs(t.k-goals.m),0)}`:''}</p>`:''}
 <div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
@@ -1190,6 +1200,7 @@ $('advb').addEventListener('change',e=>{
 });
 $('advb').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pace')e.target.blur()});
 $('advb').addEventListener('click',e=>{if(e.target.closest('#adv-t')){sw.adv=!sw.adv;drawAdv()}});
+$('dd').addEventListener('toggle',e=>{const g=e.target.closest&&e.target.closest('.ml-g');if(g){const k=sw.day+g.dataset.meal;g.open?mOpen.add(k):mOpen.delete(k)}},true);
 $('dd').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){const l=(diary[sw.day]||[]).slice();l.splice(+b.dataset.dx,1);saveDay(sw.day,l)}});
 $('sw-p').addEventListener('click',()=>{sw.day=addD(sw.day,-7);drawWeek()});
 $('sw-n').addEventListener('click',()=>{sw.day=addD(sw.day,7);drawWeek()});
@@ -1228,7 +1239,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=21;
+const APPV=22;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
