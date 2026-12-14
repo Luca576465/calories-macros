@@ -257,6 +257,14 @@ footer a{color:var(--tq)!important}
 .tabs a[aria-current=page] svg{color:var(--oc)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 header .top{justify-content:flex-end}
+#pl-recs:not(:empty){margin-bottom:14px}
+#pl-recs b{display:block;font-size:15px;margin-bottom:6px}
+#pl-recs div{display:flex;flex-wrap:wrap;gap:8px}
+#pl-recs button{font:inherit;font-size:14px;min-height:44px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--pk);background:var(--card);color:var(--ink);cursor:pointer}
+#pl-recs button[aria-pressed=true]{background:var(--pk);color:#3a2420;font-weight:600}
+.recipe{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--hov);font-size:15px}
+.recipe ul{margin:4px 0 0;padding-left:18px}
+.del.ld{border-color:var(--br);color:var(--br)}
 </style>
 </head>
 <body>
@@ -308,9 +316,9 @@ header .top{justify-content:flex-end}
 <h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg> El meu plat</h2>
 <p class="note" style="margin-top:0">Busca cada ingredient aquí mateix, tria la quantitat i afegeix-lo. Aquí se sumen les calories i els macros de tot el que has menjat.</p>
 <div class="pl">
-<div><div class="padd"><input id="pq" type="search" autocomplete="off" placeholder="Afegeix un ingredient: arròs, salmó, ou…" aria-label="Busca un ingredient per afegir al plat"><ul id="pres"></ul><div id="ppick"></div></div>
+<div><div id="pl-recs"></div><div class="padd"><input id="pq" type="search" autocomplete="off" placeholder="Afegeix un ingredient: arròs, salmó, ou…" aria-label="Busca un ingredient per afegir al plat"><ul id="pres"></ul><div id="ppick"></div></div>
 <ul id="pl-items"></ul>
-<div class="plrow"><input id="pl-name" placeholder="Nom del plat, p. ex. Poke de salmó" aria-label="Nom del plat"><button type="button" class="plbtn" id="pl-save">Desa'l com a aliment</button><button type="button" class="plbtn" id="pl-clear">Buida el plat</button></div>
+<div class="plrow"><input id="pl-name" placeholder="Nom del plat, p. ex. Poke de salmó" aria-label="Nom del plat"><button type="button" class="plbtn" id="pl-save">Desa'l com a aliment</button><button type="button" class="plbtn" id="pl-new" hidden>Desa'l com a plat nou</button><button type="button" class="plbtn" id="pl-clear">Buida el plat</button></div>
 <div class="svrow"><b>Guarda'l al diari</b><input type="date" id="sv-d" aria-label="Dia"><select id="sv-m" aria-label="Àpat"><option>Esmorzar</option><option>Dinar</option><option>Berenar</option><option>Sopar</option><option>Snacks</option></select><button type="button" id="sv-go">Guarda al diari</button></div>
 <p class="note" id="pl-msg"></p></div>
 <div class="tot" id="pl-tot"></div>
@@ -342,7 +350,7 @@ header .top{justify-content:flex-end}
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 19.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 20.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -740,7 +748,7 @@ ${x.cat==='k'?`<p class="note">Valors de l'etiqueta del producte o d'un de sembl
 ${st.g!==100?`<p class="note">Per 100 g: ${fmt(x.k,0)} kcal · ${fmt(x.p)} g proteïna · ${fmt(x.c)} g hidrats · ${fmt(x.f)} g greix</p>`:''}
 <button type="button" id="add-p">Afegeix ${fmt(st.g,0)} g al plat</button><button type="button" id="alt-t" aria-expanded="${st.alt}">Recomana'm alternatives més saludables</button>
 ${st.alt?alts(x):''}
-${x.cat==='u'?`<p class="note">${x.src==='etiqueta'?'Llegit de l\'etiqueta amb la càmera.':x.src==='etiqueta-editat'?'Llegit de l\'etiqueta i corregit a mà.':'Introduït a mà.'}${kOk(x.k,x.p,x.c,x.f,x.fi)?'':' <b class="over">Les kcal no quadren amb els macros: revisa\'l amb el paquet.</b>'}</p><button type="button" class="del" data-edit="${x.id}">Edita'l</button> <button type="button" class="del" data-del="${x.id}">Esborra aquest aliment</button>`:''}
+${x.cat==='u'?`<p class="note">${x.src==='etiqueta'?'Llegit de l\'etiqueta amb la càmera.':x.src==='etiqueta-editat'?'Llegit de l\'etiqueta i corregit a mà.':x.src==='plat'?'Plat fet amb El meu plat.':'Introduït a mà.'}${kOk(x.k,x.p,x.c,x.f,x.fi)?'':' <b class="over">Les kcal no quadren amb els macros: revisa\'l amb el paquet.</b>'}</p>${x.items?`<div class="recipe"><b>Ingredients desats</b> (${fmt(x.items.reduce((a,b)=>a+b.g,0),0)} g en total)<ul>${x.items.map(r=>{const y=all().find(i=>i.id===r.id);return y?`<li>${fmt(r.g,0)} g ${esc(y.n)}</li>`:''}).join('')}</ul></div><button type="button" class="del ld" data-load="${x.id}">Obre'l a El meu plat</button> `:`<button type="button" class="del" data-edit="${x.id}">Edita'l</button>`}  <button type="button" class="del" data-del="${x.id}">Esborra aquest aliment</button>`:''}
 </article>`;
 }
 
@@ -762,6 +770,7 @@ function totals(){
   return t;
 }
 function drawPlate(){
+  if(typeof drawRecs==='function'&&window.__recOk)drawRecs();
   const items=plate.map((it,i)=>[it,all().find(x=>x.id===it.id),i]).filter(a=>a[1]);
   $('pl-badge').textContent=items.length?`${fmt(totals().k,0)} kcal`:'';$('tolink').setAttribute('aria-label',items.length?`El meu plat: ${items.length} ingredients, ${fmt(totals().k,0)} kcal`:'El meu plat');
   $('pl-items').innerHTML=items.length?items.map(([it,x,i])=>`<li><span>${esc(x.n)}<small>${fmt(x.k*it.g/100,0)} kcal · P ${fmt(x.p*it.g/100)} · H ${fmt(x.c*it.g/100)} · G ${fmt(x.f*it.g/100)}</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${it.g}" data-pg="${i}" aria-label="Grams de ${esc(x.n)}"><span>g</span><button type="button" data-rm="${i}" aria-label="Treu ${esc(x.n)}">✕</button></li>`).join(''):'<li class="empty" style="display:block">El plat és buit. Tria un aliment a dalt i prem «Afegeix al plat».</li>';
@@ -795,14 +804,36 @@ $('ppick').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pg'
 function savePlate(){store.set('cm-plate',plate);drawPlate()}
 $('pl-items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){plate.splice(+b.dataset.rm,1);savePlate()}});
 $('pl-items').addEventListener('change',e=>{const i=e.target.dataset.pg;if(i!=null){const v=parseFloat(e.target.value);if(v>0)plate[+i].g=v;savePlate()}});
-$('pl-clear').addEventListener('click',()=>{if(!plate.length)return;plate=[];savePlate();$('pl-msg').textContent='Plat buidat.'});
-$('pl-save').addEventListener('click',()=>{
+$('pl-clear').addEventListener('click',()=>{if(!plate.length&&!plRec)return;plate=[];savePlate();setRec('');$('pl-name').value='';$('pl-msg').textContent='Plat buidat.'});
+let plRec=store.get('cm-plrec','');
+function recipes(){return custom.filter(c=>Array.isArray(c.items)&&c.items.length)}
+function drawRecs(){
+  if(plRec&&!custom.some(c=>c.id===plRec))plRec='';
+  const r=recipes();$('pl-recs').innerHTML=r.length?`<b>Els meus plats</b><div>${r.map(c=>`<button type="button" data-rec="${c.id}" aria-pressed="${c.id===plRec}">${esc(c.n)}</button>`).join('')}</div>`:'';
+  const cur=plRec&&custom.find(c=>c.id===plRec);
+  $('pl-save').textContent=cur?`Actualitza «${cur.n}»`:"Desa'l com a aliment";$('pl-new').hidden=!cur;
+}
+function setRec(id){plRec=id;store.set('cm-plrec',id);drawRecs()}
+function loadRec(id){
+  const c=custom.find(x=>x.id===id);if(!c||!c.items)return;
+  plate=c.items.filter(r=>all().some(i=>i.id===r.id)).map(r=>({id:r.id,g:r.g}));savePlate();
+  $('pl-name').value=c.n;setRec(id);go('plat');
+  $('pl-msg').textContent=`He obert «${c.n}» amb les quantitats desades. Si avui n'hi ha més o menys d'alguna cosa, canvia els grams i guarda'l al diari. Si vols que el canvi quedi per sempre, prem «Actualitza».`;
+}
+$('pl-recs').addEventListener('click',e=>{const b=e.target.closest('[data-rec]');if(b)loadRec(b.dataset.rec)});
+function plSave(asNew){
   const t=totals();if(!t.g){$('pl-msg').textContent='Primer afegeix algun ingredient.';return}
-  const n=$('pl-name').value.trim()||'El meu plat',m=100/t.g,r=v=>Math.round(v*m*10)/10;
-  const it={id:'u'+Date.now(),n,syn:'',cat:'u',k:Math.round(t.k*m),p:r(t.p),c:r(t.c),f:r(t.f),fi:r(t.fi),s:r(t.s)};
-  putCustom(it);$('pl-name').value='';
-  $('pl-msg').textContent=`Desat a «Els meus» com «${n}», amb els valors per 100 g. Ara el pots buscar com qualsevol aliment.`;render();
-});
+  const cur=!asNew&&plRec&&custom.find(c=>c.id===plRec);
+  const n=$('pl-name').value.trim()||(cur&&cur.n)||'El meu plat',m=100/t.g,r=v=>Math.round(v*m*10)/10;
+  const it={id:cur?cur.id:'u'+Date.now(),n,syn:'',cat:'u',k:Math.round(t.k*m),p:r(t.p),c:r(t.c),f:r(t.f),fi:r(t.fi),s:r(t.s),src:'plat',
+    items:plate.map(x=>({id:x.id,g:x.g})),u:['plat','plats',Math.round(t.g),Math.round(t.g)]};
+  if(cur)custom=custom.filter(c=>c.id!==cur.id);
+  putCustom(it);setRec(it.id);
+  $('pl-msg').textContent=cur?`He actualitzat «${n}» amb aquestes quantitats.`:`Desat com «${n}», amb les quantitats de cada ingredient. El tens a «Els meus plats» aquí dalt i a Aliments.`;render();
+}
+$('pl-save').addEventListener('click',()=>plSave(false));
+window.__recOk=1;drawRecs();
+$('pl-new').addEventListener('click',()=>plSave(true));
 function unit(x){
   const u=U[x.n]||x.u;if(!u)return '';
   const [s1,pl,a,b,nt]=u, avg=(a+b)/2, r=a===b?`${fmt(a)} g`:`entre ${fmt(a)} i ${fmt(b)} g`;
@@ -827,6 +858,7 @@ $('detail').addEventListener('click',e=>{
   if(b.dataset.goal){st.goal=b.dataset.goal;detail();save()}
   if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';st.open=true;list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   if(b.dataset.edit){const x=custom.find(c=>c.id===b.dataset.edit);if(x){editId=x.id;phSrc=x.src||'manual';$('a-n').value=x.n;for(const [id,k] of [['a-k','k'],['a-p','p'],['a-c','c'],['a-f','f'],['a-fi','fi'],['a-s','s']])$(id).value=x[k]==null?'':x[k];uAuto=false;$('a-un').value=x.u?x.u[0]:'';$('a-ug').value=x.u?x.u[2]:'';checkForm();$('add-go').textContent='Desa els canvis';$('addbox').open=true;$('addbox').scrollIntoView({block:'start'})}}
+  if(b.dataset.load){loadRec(b.dataset.load);return}
   if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if(st.cat==='u'&&!custom.length)st.cat='';render()}
 });
 $('detail').addEventListener('change',e=>{if(e.target.id==='g'){const v=parseFloat(e.target.value);st.g=v>0?v:100;detail();save()}});
@@ -1131,7 +1163,7 @@ $('sv-go').addEventListener('click',()=>{
   const d=$('sv-d').value||today(), meal=$('sv-m').value, at=Date.now();
   const add=plate.map(it=>{const x=all().find(i=>i.id===it.id);if(!x)return null;const m=it.g/100,r=v=>v==null?0:Math.round(v*m*10)/10;return{n:x.n,g:it.g,meal,at,k:Math.round(x.k*m),p:r(x.p),c:r(x.c),f:r(x.f),fi:r(x.fi),s:r(x.s)}}).filter(Boolean);
   saveDay(d,(diary[d]||[]).concat(add));
-  plate=[];savePlate();sw.day=d;drawWeek();go('diari');
+  plate=[];savePlate();setRec('');$('pl-name').value='';sw.day=d;drawWeek();go('diari');
   $('pl-msg').textContent=`Guardat al diari: ${meal.toLowerCase()} del ${pd(d).toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'})}.`;
 });
 $('wk').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){sw.day=b.dataset.day;sw.adv=false;drawWeek()}});
@@ -1196,7 +1228,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=19;
+const APPV=20;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
