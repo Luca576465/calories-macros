@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 6.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 7.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -733,6 +733,10 @@ function render(){chips();list();detail();save()}
 
 $('q').addEventListener('input',e=>{st.q=e.target.value;list();detail();save()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;st.open=true;render()});
+// quan tornes a obrir l'app, la llista torna a estar plegada
+const fold=()=>{if(st.open&&!st.q.trim()){st.open=false;st.sel='';detail();list()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fold()});
+addEventListener('pageshow',e=>{if(e.persisted)fold()});
 $('ltog').addEventListener('click',()=>{st.open=!st.open;if(!st.open){st.sel='';detail()}list()});
 $('list').addEventListener('click',e=>{if(e.target.closest('#detail'))return;const b=e.target.closest('button[data-id]');if(!b)return;st.sel=st.sel===b.dataset.id?'':b.dataset.id;st.alt=false;detail();list();save();const nb=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`);if(nb&&innerWidth<=760)nb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('detail').addEventListener('click',e=>{
@@ -1112,7 +1116,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=6;
+const APPV=7;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
