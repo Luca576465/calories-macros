@@ -237,6 +237,11 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 .dli{list-style:none;padding:4px 0 18px}
 @media(max-width:760px){#list{max-height:none;overflow:visible}}
 #detail[hidden]{display:none}
+#ltog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:10px 14px;margin:0 0 10px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#ltog::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+#ltog[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+#ltog[hidden],#list[hidden],#count[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#ltog::after{transition:none}}
 </style>
 </head>
 <body>
@@ -257,7 +262,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 
 <main class="band wrap" id="main" data-view="aliments">
 <section>
-<p class="count" id="count"></p>
+<button type="button" id="ltog" aria-expanded="false" aria-controls="list"></button><p class="count" id="count"></p>
 <ul id="list"></ul>
 <details id="addbox">
 <summary>No el trobes? Afegeix-lo tu</summary>
@@ -321,7 +326,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 5.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 6.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -617,6 +622,9 @@ function list(){
   const r=results();
   $('count').textContent=r.length?`${r.length} aliment${r.length>1?'s':''}`:'';
   const D=$('detail');if(D.parentNode!==$('main'))$('main').appendChild(D);
+  const srch=!!st.q.trim(),show=st.open||srch;
+  $('list').hidden=!show;$('count').hidden=!srch;$('ltog').hidden=srch;$('ltog').setAttribute('aria-expanded',String(show));
+  $('ltog').textContent=show?'Amaga la llista':`Mostra els aliments${st.cat?' · '+CATS[st.cat]:''} (${r.length})`;
   $('list').innerHTML=r.length?r.map(x=>`<li><button type="button" data-id="${x.id}" aria-current="${x.id===st.sel}"><span>${esc(x.n)}</span><small>${fmt(x.k,0)} kcal</small></button></li>`).join(''):`<li class="empty">Cap resultat per «${esc(st.q)}». Prova amb una altra paraula o afegeix-lo tu a sota.</li>`;
   const cur=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`);
   if(cur&&innerWidth<=760){const li=document.createElement('li');li.className='dli';li.appendChild(D);cur.parentNode.after(li)}
@@ -724,7 +732,8 @@ function save(){store.set('cm-state',{cat:st.cat,sel:st.sel,g:st.g,alt:st.alt,go
 function render(){chips();list();detail();save()}
 
 $('q').addEventListener('input',e=>{st.q=e.target.value;list();detail();save()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;render()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;st.open=true;render()});
+$('ltog').addEventListener('click',()=>{st.open=!st.open;if(!st.open){st.sel='';detail()}list()});
 $('list').addEventListener('click',e=>{if(e.target.closest('#detail'))return;const b=e.target.closest('button[data-id]');if(!b)return;st.sel=st.sel===b.dataset.id?'':b.dataset.id;st.alt=false;detail();list();save();const nb=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(st.sel)}"]`);if(nb&&innerWidth<=760)nb.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('detail').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -732,7 +741,7 @@ $('detail').addEventListener('click',e=>{
   if(b.id==='add-p'){const ex=plate.find(p=>p.id===st.sel);if(ex)ex.g+=st.g;else plate.push({id:st.sel,g:st.g});savePlate();b.textContent='Afegit ✓';setTimeout(()=>{if(b.isConnected)b.textContent=`Afegeix ${fmt(st.g,0)} g al plat`},1200)}
   if(b.id==='alt-t'){st.alt=!st.alt;detail();save()}
   if(b.dataset.goal){st.goal=b.dataset.goal;detail();save()}
-  if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';st.open=true;list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   if(b.dataset.edit){const x=custom.find(c=>c.id===b.dataset.edit);if(x){editId=x.id;phSrc=x.src||'manual';$('a-n').value=x.n;for(const [id,k] of [['a-k','k'],['a-p','p'],['a-c','c'],['a-f','f'],['a-fi','fi'],['a-s','s']])$(id).value=x[k]==null?'':x[k];uAuto=false;$('a-un').value=x.u?x.u[0]:'';$('a-ug').value=x.u?x.u[2]:'';checkForm();$('add-go').textContent='Desa els canvis';$('addbox').open=true;$('addbox').scrollIntoView({block:'start'})}}
   if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if(st.cat==='u'&&!custom.length)st.cat='';render()}
 });
@@ -746,7 +755,7 @@ $('add').addEventListener('submit',e=>{
   if(!it.n)return;
   if(editId){custom=custom.filter(c=>c.id!==editId)}editId='';phSrc='';$('a-chk').textContent='';$('add-go').textContent="Desa l'aliment";
   putCustom(it);
-  st.sel=it.id;st.q='';$('q').value='';st.cat='u';e.target.reset();$('addbox').open=false;render();
+  st.sel=it.id;st.q='';$('q').value='';st.cat='u';st.open=true;e.target.reset();$('addbox').open=false;render();
 });
 
 // ---------- Codi de barres ----------
@@ -822,7 +831,7 @@ async function handleCode(code){
   if(!code){toast('No he pogut llegir el codi. Fes la foto més de prop, recta i amb llum, o afegeix el producte amb la càmera.');return}
   if(code&&code.length===12)code='0'+code;
   const x=custom.find(c=>c.bc===code||c.bc==='0'+code||'0'+c.bc===code);
-  if(x){st.sel=x.id;st.q='';$('q').value='';st.cat='';render();toast(`Trobat: ${x.n} (codi ${code}).`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
+  if(x){st.sel=x.id;st.q='';$('q').value='';st.cat='';st.open=true;render();toast(`Trobat: ${x.n} (codi ${code}).`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
   editId='';$('add').reset();$('a-bc').value=code;
   toast(`Codi ${code}: el busco a Open Food Facts…`);
   const o=await offLookup(code);
@@ -1103,7 +1112,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=5;
+const APPV=6;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
