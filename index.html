@@ -342,7 +342,7 @@ header .top{justify-content:flex-end}
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 16.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 17.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -450,6 +450,7 @@ Pizza margarita|pizza|x|266|11.4|33.3|9.7|2.3|3.6
 Lasanya de carn|lasaña,lasaña boloñesa,lasagna|x|150|8.0|13.0|7.0|1.0|3.0
 Canelons de carn|canelones,cannelloni|x|165|7.5|14.0|8.5|1.0|2.5
 Fideuà|fideua|x|165|8.0|18.0|7.0|1.0|1.0
+Mandonguilles amb salsa|albondigas,mandonguilles|x|200|11.0|8.0|14.0|0.5|1.5
 Espaguetis a la bolonyesa|espaguetis boloñesa,spaghetti bolognese|x|135|6.5|17.0|4.5|1.5|2.5
 Espaguetis a la carbonara|espaguetis carbonara,carbonara|x|210|8.0|22.0|10.0|1.0|1.0
 Pit de pollastre|pechuga de pollo,chicken breast,pollastre|m|120|22.5|0|2.6|0|0
@@ -482,6 +483,30 @@ Pernil dolç|jamon york,jamon cocido,ham|m|110|18.0|1.0|3.5|0|1.0
 Fuet|longaniza|m|445|26.0|1.5|37.0|0|1.0
 Xoriço|chorizo|m|455|24.1|1.9|38.3|0|0
 Bacon|beicon,cansalada|m|417|12.6|1.4|39.7|0|0
+Cansalada viada|panceta,tocino,pancetta,cansalada fresca|m|518|9.3|0|53.0|0|0
+Botifarra negra|butifarra negra,morcilla catalana|m|380|14.0|3.0|35.0|0.5|0.5
+Botifarra blanca|butifarra blanca|m|300|13.0|2.0|27.0|0|0.5
+Botifarra d'ou|butifarra de huevo|m|290|14.0|2.0|25.0|0|0.5
+Morcilla de Burgos|morcilla,morcilla de arroz|m|305|11.0|15.0|22.0|1.0|1.0
+Xistorra|chistorra|m|440|15.0|2.0|41.0|0|1.0
+Llonganissa|longaniza,salchichon|m|410|25.0|2.0|34.0|0|1.0
+Secallona|espetec,longaniza seca|m|430|27.0|2.0|35.0|0|1.0
+Sobrassada|sobrasada|m|490|14.0|2.0|47.0|0|1.0
+Cap de llom|lomo embuchado,cabeza de lomo|m|300|39.0|1.0|16.0|0|0.5
+Pernil ibèric|jamon iberico,pata negra|m|375|30.0|0|28.0|0|0
+Costella de xai|costillas de cordero,chuletas de cordero,costelles de be,lamb chops|m|290|16.0|0|25.0|0|0
+Espatlla de xai|paletilla de cordero,espatlla de be|m|210|17.5|0|15.5|0|0
+Cuixa de xai|pierna de cordero,cuixa de be|m|200|18.0|0|14.0|0|0
+Galta de porc|carrillera de cerdo,galtes|m|200|18.0|0|14.0|0|0
+Peus de porc cuits|manos de cerdo,peus de porc|m|230|23.0|0|15.0|0|0
+Costella de vedella|costillas de ternera|m|290|17.0|0|25.0|0|0
+Entrecot de vedella|entrecot,chuleton,llonza|m|220|20.0|0|15.5|0|0
+Filet de vedella|solomillo de ternera,filete de ternera|m|150|21.0|0|7.3|0|0
+Fetge de vedella|higado de ternera,fetge|m|135|20.4|3.9|3.6|0|0
+Cuixa de pollastre amb pell|muslo de pollo con piel|m|221|16.5|0|16.6|0|0
+Ales de pollastre|alitas de pollo,chicken wings|m|203|18.3|0|14.0|0|0
+Pit d'ànec (magret)|pato,magret,magret de pato,anec|m|200|19.0|0|13.5|0|0
+Confit d'ànec|confit de pato|m|300|19.0|0|25.0|0|0
 Salmó|salmon,sashimi|p|208|20.4|0|13.4|0|0
 Tonyina fresca|atun,tuna|p|144|23.3|0|4.9|0|0
 Tonyina en llauna al natural|atun en lata,atun al natural|p|116|25.5|0|0.8|0|0
@@ -632,7 +657,7 @@ const U={'Ou':['ou','ous',50,60,'mida M, sense closca'],"Clara d'ou":['clara','c
 'Pa de motlle':['llesca','llesques',25,30],'Biscotes':['biscota','biscotes',8,10],"Tortetes d'arròs":['torteta','tortetes',7,9],'Croissant':['croissant','croissants',50,70],'Galetes Dinosaurus':['galeta','galetes',8,10],'Galetes Lotus Biscoff':['galeta','galetes',6,8],'Galetes Príncipe':['galeta','galetes',14,16],'Galetes María':['galeta','galetes',6,7],'Galetes Oreo':['galeta','galetes',11,11],'Galetes Chips Ahoy':['galeta','galetes',10,11],'Galetes digestive':['galeta','galetes',14,15],'Donut glacé':['donut','donuts',50,52],'Croissant de xocolata':['croissant','croissants',60,80],'Napolitana de xocolata':['napolitana','napolitanes',80,100],'Palmera de xocolata':['palmera','palmeres',90,120],'Ensaïmada':['ensaïmada petita','ensaïmades petites',50,70],'Magdalena':['magdalena','magdalenes',25,30],'Muffin de xocolata':['muffin','muffins',75,90],'Bollycao':['bollycao','bollycaos',60,60],'Phoskitos':['phoskito','phoskitos',30,35],'Pantera Rosa':['pantera rosa','panteres roses',50,55],'Kinder Bueno':['barreta','barretes',21,22],
 'Nous':['nou','nous',4,6,'sense closca'],'Ametlles':['ametlla','ametlles',1,1.5],'Avellanes':['avellana','avellanes',1,1.5],'Anacards':['anacard','anacards',1.5,2],'Olives verdes':['oliva','olives',3,5,'sense pinyol'],'Olives negres':['oliva','olives',3,4,'sense pinyol'],
 'Iogurt natural':['iogurt','iogurts',125,125],'Iogurt grec':['iogurt','iogurts',115,125],'Iogurt grec 0%':['iogurt','iogurts',120,150],'Mozzarella fresca':['bola','boles',100,125],
-'Gambes':['gamba','gambes',8,15,'pelada'],'Musclos':['musclo','musclos',5,8,'sense closca'],'Sardines en llauna':['sardina','sardines',20,25],'Pit de pollastre':['pit sencer','pits',200,300],'Pit de pollastre a la planxa':['filet','filets',100,150],'Hamburguesa de vedella':['hamburguesa','hamburgueses',90,125],'Hamburguesa de porc':['hamburguesa','hamburgueses',90,125],'Hamburguesa mixta (vedella i porc)':['hamburguesa','hamburgueses',90,125],'Hamburguesa de pollastre':['hamburguesa','hamburgueses',90,125],'Hamburguesa de gall dindi':['hamburguesa','hamburgueses',90,125],'Salsitxes de porc':['salsitxa','salsitxes',40,60],'Salsitxes de pollastre':['salsitxa','salsitxes',40,55],'Salsitxes de gall dindi':['salsitxa','salsitxes',40,55],'Salsitxes Frankfurt':['frankfurt','frankfurts',35,50],'Botifarra':['botifarra','botifarres',80,120],
+'Gambes':['gamba','gambes',8,15,'pelada'],'Musclos':['musclo','musclos',5,8,'sense closca'],'Sardines en llauna':['sardina','sardines',20,25],'Pit de pollastre':['pit sencer','pits',200,300],'Pit de pollastre a la planxa':['filet','filets',100,150],'Hamburguesa de vedella':['hamburguesa','hamburgueses',90,125],'Hamburguesa de porc':['hamburguesa','hamburgueses',90,125],'Hamburguesa mixta (vedella i porc)':['hamburguesa','hamburgueses',90,125],'Hamburguesa de pollastre':['hamburguesa','hamburgueses',90,125],'Hamburguesa de gall dindi':['hamburguesa','hamburgueses',90,125],'Salsitxes de porc':['salsitxa','salsitxes',40,60],'Salsitxes de pollastre':['salsitxa','salsitxes',40,55],'Salsitxes de gall dindi':['salsitxa','salsitxes',40,55],'Salsitxes Frankfurt':['frankfurt','frankfurts',35,50],'Botifarra':['botifarra','botifarres',80,120],'Botifarra negra':['botifarra','botifarres',80,120],'Botifarra blanca':['botifarra','botifarres',80,120],"Botifarra d'ou":['botifarra','botifarres',80,120],'Xistorra':['tros','trossos',40,60],'Costella de xai':['costella','costelles',50,80,'amb os, part que es menja'],'Ales de pollastre':['ala','ales',35,50,'part que es menja'],'Mandonguilles amb salsa':['mandonguilla','mandonguilles',25,35],
 'Gyozas de porc':['gyoza','gyozas',18,25],'Gyozas de verdures':['gyoza','gyozas',18,25],'Rotllets de primavera':['rotllet','rotllets',50,80],'Tempura de gambes':['gamba','gambes',20,30],'Maki de salmó':['peça','peces',20,25],'Nigiri de salmó':['peça','peces',30,40],'California roll':['peça','peces',25,35],'Pa bao':['bao','baos',40,60],'Mochi':['mochi','mochis',35,45],
 'Llet sencera':['got','gots',200,250],'Llet semidesnatada':['got','gots',200,250],'Llet desnatada':['got','gots',200,250],'Beguda de soja':['got','gots',200,250],'Beguda de civada':['got','gots',200,250],'Suc de taronja':['got','gots',200,250],'Aigua':['got','gots',200,250],'Cervesa':['canya','canyes',200,250,'una llauna són 330 g'],'Refresc de cola':['llauna','llaunes',330,330],'Refresc de cola zero':['llauna','llaunes',330,330],'Vi negre':['copa','copes',100,150],'Cafè sol':['tassa','tasses',30,60],
 "Oli d'oliva":['cullerada','cullerades',10,14],'Oli de gira-sol':['cullerada','cullerades',10,14],'Oli de sèsam':['cullerada','cullerades',10,14],'Sucre':['sobre','sobres',6,8],'Mel':['cullerada','cullerades',20,21],'Melmelada':['cullerada','cullerades',15,20],'Mantega':['porció','porcions',10,15],'Maionesa':['cullerada','cullerades',13,15],'Ketchup':['cullerada','cullerades',15,17],'Salsa de soja':['cullerada','cullerades',15,18],'Salsa teriyaki':['cullerada','cullerades',15,18],'Crema de cacauet':['cullerada','cullerades',15,16],'Crema de cacau i avellanes':['cullerada','cullerades',15,20],'Xocolata negra 70-85%':['onça','unces',7,10],'Xocolata amb llet':['onça','unces',7,10],'Proteïna en pols (whey)':['cacet','cacets',30,30]};
@@ -1153,7 +1178,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=16;
+const APPV=17;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
