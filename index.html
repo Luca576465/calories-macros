@@ -223,6 +223,17 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 .drow input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .dbox h4{margin:18px 0 0;font-size:16px}
 #tophoto,#photo{display:none!important}
+#scan{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}
+#scan[hidden]{display:none}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .frame{position:absolute;left:8%;right:8%;top:50%;height:min(34vw,200px);transform:translateY(-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
+#scan .frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--red);box-shadow:0 0 8px var(--red)}
+#scan .sbar{position:absolute;left:0;right:0;bottom:0;padding:16px max(16px,env(safe-area-inset-left)) calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8) 30%)}
+#scan .stop{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+#scan button{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+#scan .x{background:#fff;color:#000;min-width:48px}
+#scan .ph{background:transparent;color:#fff;border:2px solid #fff}
+#scan p{margin:0;font-size:15px}
 </style>
 </head>
 <body>
@@ -302,6 +313,11 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <textarea id="d-in" rows="3" placeholder="Enganxa aquí les dades copiades" aria-label="Dades per importar"></textarea>
 <div class="drow"><button type="button" class="pri" id="d-imp">Importa</button><label>Tria un arxiu<input type="file" id="d-file" accept=".json,application/json,text/plain"></label></div></details>
 </div></section>
+<div id="scan" hidden role="dialog" aria-label="Escàner de codis de barres">
+<video id="sc-v" playsinline muted autoplay></video><div class="frame"></div>
+<div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
+<div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
+</div>
 <footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL).</div></footer>
 
 <script>
@@ -760,9 +776,46 @@ async function decodeBC(file){
 $('bc-in').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   go('aliments');toast('Llegint el codi de barres…');
-  const code=await decodeBC(f);
+  handleCode(await decodeBC(f));
+});
+// ---------- Escàner en directe ----------
+const eanOk=c=>{if(!/^\d{8}$|^\d{12,13}$/.test(c))return false;const d=c.split('').map(Number),k=d.pop();let s=0;d.reverse().forEach((v,i)=>s+=v*(i%2?1:3));return (10-s%10)%10===k};
+let scS=null,scT=0,scLast='',scBusy=false,scDet=null;
+async function scanOpen(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('bc-in').click();return}
+  $('scan').hidden=false;$('sc-st').textContent='Obrint la càmera…';scLast='';
+  try{scS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){$('sc-st').textContent=e&&e.name==='NotAllowedError'?'No tinc permís per fer servir la càmera. Dona-li permís a la configuració del navegador, o fes una foto.':'No he pogut obrir la càmera. Fes una foto del codi.';return}
+  const v=$('sc-v');v.srcObject=scS;try{await v.play()}catch(e){}
+  $('sc-st').textContent='Apunta la càmera al codi de barres, dins del requadre.';
+  if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('ean_13'))scDet=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch(e){}}
+  if(!scDet)loadZX().catch(()=>{});
+  scT=setTimeout(scanTick,300);
+}
+function scanClose(){clearTimeout(scT);scT=0;if(scS){for(const t of scS.getTracks())t.stop();scS=null}$('sc-v').srcObject=null;$('scan').hidden=true}
+const scC=document.createElement('canvas');
+async function scanTick(){
+  if(!scS)return;const v=$('sc-v');let code='';
+  if(v.videoWidth&&!scBusy){scBusy=true;
+    try{if(scDet){const r=await scDet.detect(v);if(r[0])code=r[0].rawValue}
+      else if(window.ZXing){const Z=window.ZXing,vw=v.videoWidth,vh=v.videoHeight,cw=Math.round(vw*.84),ch=Math.round(Math.min(vh*.5,cw*.5)),sc=Math.min(1,900/cw);
+        scC.width=Math.round(cw*sc);scC.height=Math.round(ch*sc);scC.getContext('2d',{willReadFrequently:true}).drawImage(v,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,scC.width,scC.height);
+        const hints=new Map([[Z.DecodeHintType.TRY_HARDER,true],[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]]]);
+        try{code=new Z.MultiFormatReader().decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(scC))),hints).getText()}catch(e){}}
+    }catch(e){}scBusy=false}
+  if(code&&code.length===12)code='0'+code;
+  if(code&&eanOk(code)){if(code===scLast){try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}scanClose();go('aliments');handleCode(code);return}scLast=code}
+  scT=setTimeout(scanTick,scDet?120:200);
+}
+$('topbc').addEventListener('click',e=>{if(e.target.id==='bc-in')return;e.preventDefault();scanOpen()});
+$('sc-x').addEventListener('click',scanClose);
+$('sc-ph').addEventListener('click',()=>{scanClose();$('bc-in').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scan').hidden)scanClose()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&scS)scanClose()});
+async function handleCode(code){
   if(!code){toast('No he pogut llegir el codi. Fes la foto més de prop, recta i amb llum, o afegeix el producte amb la càmera.');return}
-  const x=custom.find(c=>c.bc===code);
+  if(code&&code.length===12)code='0'+code;
+  const x=custom.find(c=>c.bc===code||c.bc==='0'+code||'0'+c.bc===code);
   if(x){st.sel=x.id;st.q='';$('q').value='';st.cat='';render();toast(`Trobat: ${x.n} (codi ${code}).`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
   editId='';$('add').reset();$('a-bc').value=code;
   toast(`Codi ${code}: el busco a Open Food Facts…`);
@@ -779,7 +832,7 @@ $('bc-in').addEventListener('change',async e=>{
   $('addbox').open=true;
   toast(`Codi ${code}: no l'he trobat a Open Food Facts. Copia les xifres de la taula nutricional del paquet al formulari de sota i el desaré amb aquest codi. La propera vegada n'hi haurà prou amb escanejar-lo.`);
   $('addbox').scrollIntoView({block:'start'});
-});
+}
 
 // ---------- Foto de l'etiqueta ----------
 let phUnit=0, uAuto=true, phSrc='', editId='';
