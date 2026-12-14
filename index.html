@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calories i macros</title>
+<meta name="theme-color" content="#e5432b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Calories">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140d0b);--ink:light-dark(#1a1311,#f6efe9);--soft:light-dark(#6b5d57,#b8a9a1);--line:light-dark(#e9e1dc,#33261f);--red:#e5432b;--pr:#e5432b;--ch:#f0a500;--fa:#5f8f2f;--card:light-dark(#fff,#1d1411);--hov:light-dark(#fff3ee,#2a1b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,44px) clamp(20px,3vw,32px)}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:8px 0 18px;max-width:60ch;opacity:.92}
+.wrap{max-width:1240px;margin:0 auto}
+#q{width:100%;max-width:720px;font:inherit;font-size:18px;padding:14px 18px;border:0;border-radius:12px;background:#fff;color:#1a1311;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+#q:focus{outline:3px solid #ffd166;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px 48px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+#list{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto;border-top:2px solid var(--ink)}
+#list li button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:48px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#list li button:hover{background:var(--hov)}
+#list li button[aria-current=true]{background:var(--hov);box-shadow:inset 4px 0 0 var(--red)}
+#list small{color:var(--soft);white-space:nowrap}
+.count{color:var(--soft);font-size:14px;margin:0 0 8px}
+.label{border:3px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,28px);background:var(--card)}
+.label .cat{color:var(--soft);font-size:14px;margin:0 0 4px}
+.label h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:14px}
+.unit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0 0}
+.unit p{flex:1 1 100%;margin:0;font-size:15px}
+.unit p b{font-weight:600}
+.unit button{font:inherit;font-size:14px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--ch);background:none;color:inherit;cursor:pointer}
+.unit button[aria-pressed=true]{background:var(--ch);color:#1a1311;font-weight:600}
+.grams{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:8px solid var(--ink)}
+.grams label{font-weight:600;margin-right:4px}
+#g{width:96px;font:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.grams button{font:inherit;font-size:14px;min-height:44px;min-width:52px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.grams button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.kc{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding:14px 0 10px;border-bottom:4px solid var(--ink)}
+.kc b{font-family:Archivo,sans-serif;font-size:clamp(48px,8vw,84px);line-height:1}
+.kc span{color:var(--soft)}
+.split{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:16px 0 6px;background:var(--line)}
+.split i{display:block;height:100%}
+.legend{font-size:14px;color:var(--soft);margin:0 0 8px}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows div.sub{padding-left:22px}
+.rows b{font-weight:600}
+.rows em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0}
+.del{font:inherit;font-size:14px;min-height:40px;margin-top:10px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--red);color:var(--red);background:none;cursor:pointer}
+details{margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+form label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+form input{font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.ufs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;margin:0}
+.ufs legend{font-weight:600;padding:0 6px}
+.ufs .note{grid-column:1/-1;margin:0}
+form .wide{grid-column:1/-1}
+form button{grid-column:1/-1;font:inherit;font-weight:600;min-height:48px;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer}
+#add-p{font:inherit;font-weight:600;min-height:48px;margin:18px 8px 0 0;padding:10px 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.tolink{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:6px 16px;border-radius:99px;background:#fff;color:var(--red);font-weight:600;text-decoration:none}
+#plat{background:light-dark(#fff3ee,#1f1310);border-top:3px solid var(--red);padding-block:clamp(24px,4vw,48px)}
+#plat h2,#sw h2{display:flex;align-items:center;gap:10px}
+#plat h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+.pl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:18px}
+@media(max-width:760px){.pl{grid-template-columns:minmax(0,1fr)}}
+.padd{margin-bottom:16px}
+#pq{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+#pres{list-style:none;margin:6px 0 0;padding:0}
+#pres button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+#pres button:hover{background:var(--hov)}
+#pres small{color:var(--soft)}
+#ppick:not(:empty){margin-top:8px;padding:14px;border:2px solid var(--red);border-radius:12px;background:var(--card)}
+#ppick b{display:block;font-size:18px;margin-bottom:8px}
+#ppick .r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#ppick input{width:90px;font:inherit;font-size:18px;padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+#ppick button{font:inherit;font-size:14px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+#ppick button.go{border:0;background:var(--red);color:#fff;font-weight:600;font-size:16px;padding:8px 18px}
+#ppick small{display:block;color:var(--soft);margin-top:8px}
+#pl-items{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+#pl-items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#pl-items li small{display:block;color:var(--soft);font-size:14px}
+#pl-items input{width:76px;font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#pl-items button,.plbtn{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.tot{border:3px solid var(--ink);border-radius:6px;padding:18px;background:var(--card)}
+.tot .kc{padding-top:0}
+.plrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plrow input{flex:1 1 160px;font:inherit;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#sw{padding-block:clamp(24px,4vw,48px)}
+#sw h2{font-size:clamp(28px,4vw,40px)}
+.swh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 16px}
+.swh strong{font-size:18px;margin-right:auto}
+.swh button,.swh input,.svrow select,.svrow input{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.wk{--ph:214px;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;border-bottom:2px solid var(--ink)}
+.wk button{display:flex;flex-direction:column;align-items:stretch;gap:4px;height:240px;padding:4px 2px 0;border:0;border-radius:8px 8px 0 0;background:none;color:inherit;font:inherit;cursor:pointer}
+.wk button[aria-pressed=true]{background:var(--hov);box-shadow:inset 0 -4px 0 var(--red)}
+.wk .v{display:block;height:18px;line-height:18px;white-space:nowrap;font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.wk .col{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.wk .bars{display:flex;flex-direction:column;width:min(46px,80%);border-radius:6px 6px 0 0;overflow:hidden}
+.wk .bars i{display:block}
+.wk .ml{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--ink);opacity:.55;pointer-events:none;z-index:1}
+.wk .ml.tg{border-top:2px dashed var(--red);opacity:.9}
+.wk .ml span{position:absolute;right:0;bottom:3px;padding:0 6px;border-radius:4px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;line-height:18px;white-space:nowrap}
+.wk .ml.tg span{color:var(--red)}
+.wkl small{display:block;font-size:13px;font-weight:600}
+.over{color:var(--red)}.under{color:var(--fa)}
+.adv{margin:12px 0 0;padding:14px;border:2px solid var(--ink);border-radius:10px;background:var(--card)}
+#advb{margin-top:14px}
+#adv-t{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:99px;border:2px solid var(--red);background:none;color:var(--red);cursor:pointer}
+#adv-t[aria-expanded=true]{background:var(--red);color:#fff}
+.adv h4{margin:0 0 6px;font-size:17px}
+.adv ul{list-style:none;margin:0;padding:0}
+.adv li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.adv b{font-variant-numeric:tabular-nums;text-align:right}
+.adv .run{align-items:center}
+.adv .rec{background:light-dark(#eef5e6,#16220c);border-radius:8px;padding-inline:8px}
+.auto{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.auto input{width:20px;height:20px;accent-color:var(--fa)}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--fa);color:#fff;font-size:13px;font-style:normal;font-weight:600;vertical-align:middle}
+select.ain{width:auto;text-align:left}
+.adv .run span{white-space:nowrap}
+.adv .run b{white-space:nowrap}
+.adv .run b small{display:block;text-align:right}
+.adv .ain{width:60px;padding:4px;margin:0 2px;font-size:16px}
+select.ain{width:auto;max-width:150px}
+.ain{width:76px;font:inherit;font-size:16px;font-weight:600;text-align:center;padding:6px;margin:0 4px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.adv small{color:var(--soft);font-weight:400}
+.phase{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.phase span{font-weight:600;margin-right:4px}
+.phase button{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.phase button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.warn{color:light-dark(#a86b00,#f0a500)}
+.wk .bars{position:relative}
+.wk .ex{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(135deg,var(--red) 0 6px,light-dark(#ffd9d1,#5a1a10) 6px 10px)}
+.wk .gh{width:min(46px,80%);border:2px dashed var(--red);border-bottom:0;border-radius:6px 6px 0 0;opacity:.8}
+.lg .xs::before{background:repeating-linear-gradient(135deg,var(--red) 0 3px,light-dark(#ffd9d1,#5a1a10) 3px 5px)}
+.lg .xs.gh::before{background:none;border:2px dashed var(--red)}
+.goals2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px;font-size:15px}
+.goals2 label{display:flex;align-items:center;gap:6px}
+.goals2 input{width:96px;font:inherit;font-size:16px;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.lg .ln::before{height:0;border-top:2px solid var(--ink);background:none;width:18px;border-radius:0;vertical-align:middle;opacity:.55}
+.lg .ln.tg::before{border-top:2px dashed var(--red);opacity:.9}
+.cmp{font-size:16px;margin:10px 0 0}
+.wkl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--soft);padding-top:6px}
+.wkl b{display:block;color:var(--ink);font-size:15px}
+.wkl .td b{color:var(--red)}
+.avg{margin:14px 0 0;color:var(--soft);font-size:15px}
+.dd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:24px}
+@media(max-width:760px){.dd{grid-template-columns:minmax(0,1fr)}}
+.dd h3{font-size:24px;margin-bottom:10px}
+.dd h4{margin:16px 0 4px;font-size:16px}
+.dd ul{list-style:none;margin:0;padding:0}
+.dd li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.dd li small{color:var(--soft);font-size:14px}
+.dd li button{font:inherit;font-size:14px;min-height:44px;min-width:44px;border-radius:8px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acts{display:flex;gap:8px}
+.iconb .moon{display:none}
+.dk .iconb .sun{display:none}.dk .iconb .moon{display:block}
+.iconb{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;border-radius:99px;border:0;background:#fff;color:var(--red);cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 4px;max-width:720px}
+.tabs a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;min-height:52px;padding:6px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.tabs a[aria-current=page]{background:#fff;color:var(--red);border-color:#fff}
+.tabs small{font-size:13px;font-weight:600}.tabs small:empty{display:none}
+@media(max-width:480px){.tabs a{flex-direction:column;font-size:14px}}
+[data-view][hidden]{display:none!important}
+#sbox{margin-top:14px}
+#toast{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#fff;color:#1a1311;font-weight:600;max-width:720px}
+label.iconb{cursor:pointer}label.iconb:focus-within{outline:3px solid #ffd166;outline-offset:2px}
+.tolink.cam{min-width:52px;justify-content:center;gap:6px;padding:6px 12px;margin-right:4px}
+#pl-badge{font-size:14px}#pl-badge:empty{display:none}
+.photo{display:grid;gap:8px;margin:10px 0 6px;padding:14px;border:2px dashed var(--red);border-radius:10px}
+.photo label.pbtn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.photo input{position:absolute;width:1px;height:1px;opacity:0}
+.photo label.pbtn:focus-within{outline:3px solid #ffd166;outline-offset:2px}
+.photo img{max-width:160px;border-radius:8px}
+#ph-st{margin:0;font-size:15px}
+.svrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.svrow b{flex:1 1 100%}
+#sv-go{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+#sv-go:disabled{opacity:.5;cursor:wait}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:10px}
+.lg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+#alt-t{font:inherit;font-weight:600;min-height:48px;margin-top:18px;padding:10px 18px;border-radius:10px;border:2px solid var(--fa);background:none;color:var(--fa);cursor:pointer}
+#alt-t[aria-expanded=true]{background:var(--fa);color:#fff}
+.alt{margin-top:14px}
+.alt .goals{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.alt .goals button{font:inherit;font-size:14px;min-height:44px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.alt .goals button[aria-pressed=true]{border-color:var(--fa);background:var(--fa);color:#fff;font-weight:600}
+.alt ul{list-style:none;margin:0;padding:0}
+.alt li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;min-height:48px;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.alt li button:hover{background:var(--hov)}
+.alt li small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.alt .up{color:var(--fa);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft);font-size:14px}
+.empty{padding:20px 4px;color:var(--soft)}
+.dbox{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.dbox summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.dbox textarea{width:100%;font:13px/1.4 ui-monospace,monospace;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.drow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.drow button,.drow label{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--red);background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center}
+.drow .pri{background:var(--red);color:#fff;border-color:var(--red)}
+.drow input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.dbox h4{margin:18px 0 0;font-size:16px}
+#tophoto,#photo{display:none!important}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top"><h1>Calories i macros</h1><span class="acts"><button type="button" class="iconb" id="mode" aria-label="Canvia entre mode clar i fosc" title="Mode clar / fosc"><svg class="sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><label class="iconb" id="topbc" title="Escaneja el codi de barres" aria-label="Escaneja el codi de barres"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8" stroke-width="1.6"/></svg><input type="file" id="bc-in" accept="image/*" capture="environment" hidden></label><button type="button" class="iconb" id="tophoto" aria-label="Afegeix un aliment amb una foto" title="Afegeix un aliment amb una foto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg></button></span></div>
+<nav class="tabs" aria-label="Seccions">
+<a href="#aliments" data-tab="aliments"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Aliments</span></a>
+<a href="#plat" data-tab="plat" id="tolink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg><span>El meu plat</span><small id="pl-badge"></small></a>
+<a href="#diari" data-tab="diari"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>Diari</span></a>
+</nav>
+<div id="sbox" data-view="aliments">
+<p>Escriu un aliment i mira quantes calories té cada 100 g, amb la proteïna, els hidrats i el greix. També pots calcular-ho per a la teva ració.</p>
+<input id="q" type="search" placeholder="Busca un aliment: pollastre, arròs, poma…" autocomplete="off" aria-label="Busca un aliment">
+<div class="chips" id="chips"></div>
+<p id="toast" role="status" hidden></p>
+</div>
+</div></header>
+
+<main class="band wrap" data-view="aliments">
+<section>
+<p class="count" id="count"></p>
+<ul id="list"></ul>
+<details id="addbox">
+<summary>No el trobes? Afegeix-lo tu</summary>
+<div class="photo" id="photo"><label class="pbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>&nbsp;Fes una foto de l'etiqueta<input type="file" id="ph-in" accept="image/*" multiple></label>
+<p id="ph-st" class="note">Fotografia la taula nutricional del paquet, de prop i recta. Si vols, tria també una foto del davant per al nom (fins a 3 fotos). Omplo el formulari sol i tu només has de revisar-lo i desar-lo.</p><img id="ph-img" alt="" hidden></div>
+<form id="add">
+<label class="wide">Nom<input id="a-n" required placeholder="p. ex. Iogurt de la marca X"></label>
+<label>Kcal / 100 g<input id="a-k" type="number" step="any" min="0" required inputmode="decimal"></label>
+<label>Proteïna (g)<input id="a-p" type="number" step="any" min="0" required inputmode="decimal"></label>
+<label>Hidrats (g)<input id="a-c" type="number" step="any" min="0" required inputmode="decimal"></label>
+<label>Greix (g)<input id="a-f" type="number" step="any" min="0" required inputmode="decimal"></label>
+<label>Fibra (g)<input id="a-fi" type="number" step="any" min="0" inputmode="decimal"></label>
+<label>Sucres (g)<input id="a-s" type="number" step="any" min="0" inputmode="decimal"></label>
+<p class="note wide" id="a-chk" aria-live="polite"></p>
+<fieldset class="ufs wide"><legend>Es compta per unitats?</legend><p class="note" id="u-hint">Si es menja per peces o mesures (un dàtil, un got, una cullerada), digues quant pesa una. Ho intento endevinar pel nom.</p>
+<label class="wide">Codi de barres (opcional)<input id="a-bc" inputmode="numeric" autocomplete="off" placeholder="Es posa sol si l'escaneges"></label>
+<label>Unitat<input id="a-un" placeholder="p. ex. dàtil, got, cullerada" autocomplete="off"></label><label>Pes d'1 unitat (g)<input id="a-ug" type="number" step="any" min="0" inputmode="decimal"></label></fieldset>
+<button type="submit" id="add-go">Desa l'aliment</button>
+</form>
+<p class="note">Copia les xifres de l'etiqueta del paquet. Es guarden només en aquest navegador.</p>
+</details>
+</section>
+<section id="detail" aria-live="polite"></section>
+</main>
+
+<section id="plat" class="band" data-view="plat"><div class="wrap">
+<h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg> El meu plat</h2>
+<p class="note" style="margin-top:0">Busca cada ingredient aquí mateix, tria la quantitat i afegeix-lo. Aquí se sumen les calories i els macros de tot el que has menjat.</p>
+<div class="pl">
+<div><div class="padd"><input id="pq" type="search" autocomplete="off" placeholder="Afegeix un ingredient: arròs, salmó, ou…" aria-label="Busca un ingredient per afegir al plat"><ul id="pres"></ul><div id="ppick"></div></div>
+<ul id="pl-items"></ul>
+<div class="plrow"><input id="pl-name" placeholder="Nom del plat, p. ex. Poke de salmó" aria-label="Nom del plat"><button type="button" class="plbtn" id="pl-save">Desa'l com a aliment</button><button type="button" class="plbtn" id="pl-clear">Buida el plat</button></div>
+<div class="svrow"><b>Guarda'l al diari</b><input type="date" id="sv-d" aria-label="Dia"><select id="sv-m" aria-label="Àpat"><option>Esmorzar</option><option>Dinar</option><option>Berenar</option><option>Sopar</option><option>Snacks</option></select><button type="button" id="sv-go">Guarda al diari</button></div>
+<p class="note" id="pl-msg"></p></div>
+<div class="tot" id="pl-tot"></div>
+</div></div></section>
+<section id="sw" class="band" data-view="diari"><div class="wrap">
+<h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg> El meu diari</h2>
+<div class="swh"><strong id="sw-t"></strong><button type="button" id="sw-p" aria-label="Setmana anterior">‹ Anterior</button><button type="button" id="sw-today">Avui</button><button type="button" id="sw-n" aria-label="Setmana següent">Següent ›</button><input type="date" id="sw-d" aria-label="Ves a una data"></div>
+<div class="phase" role="group" aria-label="Fase"><span>Fase</span><button type="button" data-ph="def">Dèficit</button><button type="button" data-ph="man">Manteniment</button><button type="button" data-ph="vol">Volum</button></div>
+<div class="goals2"><label>Manteniment <input type="number" id="g-m" min="0" step="50" inputmode="numeric" aria-label="Calories de manteniment per dia"> kcal/dia</label><label>Objectiu <input type="number" id="g-t" min="0" step="50" inputmode="numeric" placeholder="opcional" aria-label="Objectiu de calories per dia"> kcal/dia</label><label>Pes <input type="number" id="g-w" min="30" step="0.5" inputmode="decimal" aria-label="El teu pes en kg"> kg</label></div>
+<div class="wk" id="wk"></div>
+<div class="wkl" id="wkl"></div>
+<div class="lg"><span style="--c:var(--fa)">Dia dins de l'objectiu</span><span style="--c:var(--red)">Dia fora de l'objectiu</span><span class="ln" id="lg-m">Manteniment</span><span class="ln tg" id="lg-t" hidden>Objectiu</span><span class="xs" id="lg-x" hidden></span></div>
+<div id="advb"></div>
+<p class="avg" id="avg"></p>
+<div class="dd" id="dd"></div>
+<p class="note" id="sw-st">Carregant el diari…</p>
+<details class="dbox" id="dbox"><summary>Les meves dades</summary>
+<p class="note" id="d-info" style="margin-top:4px"></p>
+<div class="drow"><button type="button" class="pri" id="d-dl">Descarrega una còpia</button><button type="button" id="d-copy">Copia les dades</button></div>
+<textarea id="d-txt" rows="3" readonly aria-label="Les teves dades en text" hidden></textarea>
+<p class="note" id="d-msg" aria-live="polite"></p>
+<h4>Importa dades</h4>
+<p class="note" style="margin-top:4px">Tria l'arxiu que vas descarregar o enganxa aquí el text que vas copiar. S'afegeix al que ja tens, no esborra res.</p>
+<textarea id="d-in" rows="3" placeholder="Enganxa aquí les dades copiades" aria-label="Dades per importar"></textarea>
+<div class="drow"><button type="button" class="pri" id="d-imp">Importa</button><label>Tria un arxiu<input type="file" id="d-file" accept=".json,application/json,text/plain"></label></div></details>
+</div></section>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL).</div></footer>
+
+<script>
+{try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
+{
+// nom | sinònims | cat | kcal | prot | hidrats | greix | fibra | sucres
+const RAW=`Poma|manzana,apple|f|52|0.3|13.8|0.2|2.4|10.4
+Plàtan|platano,banana|f|89|1.1|22.8|0.3|2.6|12.2
+Taronja|naranja,orange|f|47|0.9|11.8|0.1|2.4|9.4
+Mandarina|tangerine|f|53|0.8|13.3|0.3|1.8|10.6
+Pera|pear|f|57|0.4|15.2|0.1|3.1|9.8
+Maduixa|fresa,maduixot,strawberry|f|32|0.7|7.7|0.3|2.0|4.9
+Raïm|uva,grapes|f|69|0.7|18.1|0.2|0.9|15.5
+Kiwi||f|61|1.1|14.7|0.5|3.0|9.0
+Préssec|melocoton,peach|f|39|0.9|9.5|0.3|1.5|8.4
+Albercoc|albaricoque,apricot|f|48|1.4|11.1|0.4|2.0|9.2
+Cireres|cerezas,cherries|f|63|1.1|16.0|0.2|2.1|12.8
+Meló|melon|f|34|0.8|8.2|0.2|0.9|7.9
+Síndria|sandia,watermelon|f|30|0.6|7.6|0.2|0.4|6.2
+Pinya|piña,pineapple|f|50|0.5|13.1|0.1|1.4|9.9
+Mango||f|60|0.8|15.0|0.4|1.6|13.7
+Nabius|arandanos,blueberries|f|57|0.7|14.5|0.3|2.4|10.0
+Gerds|frambuesas,raspberries|f|52|1.2|11.9|0.7|6.5|4.4
+Figa|higo,fig|f|74|0.8|19.2|0.3|2.9|16.3
+Magrana|granada,pomegranate|f|83|1.7|18.7|1.2|4.0|13.7
+Llimona|limon,lemon|f|29|1.1|9.3|0.3|2.8|2.5
+Alvocat|aguacate,avocado|f|160|2.0|8.5|14.7|6.7|0.7
+Dàtils|datiles,dates|f|282|2.5|75.0|0.4|8.0|63.4
+Panses|pasas,raisins|f|299|3.1|79.2|0.5|3.7|59.2
+Prunes seques|ciruelas pasas,prunes|f|240|2.2|63.9|0.4|7.1|38.1
+Tomàquet|tomate,tomato|v|18|0.9|3.9|0.2|1.2|2.6
+Enciam|lechuga,lettuce|v|15|1.4|2.9|0.2|1.3|0.8
+Espinacs|espinacas,spinach|v|23|2.9|3.6|0.4|2.2|0.4
+Rúcula|rucula,arugula|v|25|2.6|3.7|0.7|1.6|2.1
+Kale|col rizada|v|35|2.9|4.4|1.5|4.1|1.0
+Bròquil|brocoli,broccoli|v|34|2.8|6.6|0.4|2.6|1.7
+Coliflor|cauliflower|v|25|1.9|5.0|0.3|2.0|1.9
+Col|repollo,cabbage|v|25|1.3|5.8|0.1|2.5|3.2
+Pastanaga|zanahoria,carrot|v|41|0.9|9.6|0.2|2.8|4.7
+Ceba|cebolla,onion|v|40|1.1|9.3|0.1|1.7|4.2
+All|ajo,garlic|v|149|6.4|33.1|0.5|2.1|1.0
+Porro|puerro,leek|v|61|1.5|14.2|0.3|1.8|3.9
+Carbassó|calabacin,zucchini|v|17|1.2|3.1|0.3|1.0|2.5
+Albergínia|berenjena,eggplant|v|25|1.0|5.9|0.2|3.0|3.5
+Pebrot vermell|pimiento rojo,red pepper|v|31|1.0|6.0|0.3|2.1|4.2
+Pebrot verd|pimiento verde,green pepper|v|20|0.9|4.6|0.2|1.7|2.4
+Cogombre|pepino,cucumber|v|15|0.7|3.6|0.1|0.5|1.7
+Mongeta tendra|judia verde,green beans|v|31|1.8|7.0|0.2|2.7|3.3
+Carxofa|alcachofa,artichoke|v|47|3.3|10.5|0.2|5.4|1.0
+Espàrrecs|esparragos,asparagus|v|20|2.2|3.9|0.1|2.1|1.9
+Api|apio,celery|v|16|0.7|3.0|0.2|1.6|1.3
+Remolatxa|remolacha,beet|v|43|1.6|9.6|0.2|2.8|6.8
+Carbassa|calabaza,pumpkin|v|26|1.0|6.5|0.1|0.5|2.8
+Xampinyons|champiñones,bolets,setas,mushrooms|v|22|3.1|3.3|0.3|1.0|2.0
+Pèsols|guisantes,peas|v|81|5.4|14.5|0.4|5.7|5.7
+Blat de moro dolç|maiz,corn|v|86|3.3|18.7|1.4|2.0|6.3
+Patata|potato,papa|v|77|2.0|17.5|0.1|2.2|0.8
+Patata bullida|patata cocida,boiled potato|v|87|1.9|20.1|0.1|1.8|0.9
+Patates fregides|patatas fritas,french fries|v|312|3.4|41.4|14.7|3.8|0.3
+Moniato|boniato,batata,sweet potato|v|86|1.6|20.1|0.1|3.0|4.2
+Cigrons cuits|garbanzos cocidos,chickpeas|l|164|8.9|27.4|2.6|7.6|4.8
+Cigrons secs|garbanzos crudos|l|378|20.5|63.0|6.0|12.2|10.7
+Llenties cuites|lentejas cocidas,lentils|l|116|9.0|20.1|0.4|7.9|1.8
+Llenties seques|lentejas crudas|l|352|24.6|63.4|1.1|10.7|2.0
+Mongetes blanques cuites|alubias,judias blancas,white beans|l|139|9.7|25.1|0.4|6.3|0.3
+Mongetes vermelles cuites|alubias rojas,kidney beans|l|127|8.7|22.8|0.5|6.4|0.3
+Edamame|soja verde|l|121|11.9|8.9|5.2|5.2|2.2
+Tofu||l|76|8.1|1.9|4.8|0.3|0.6
+Tempeh||l|192|20.3|7.6|10.8||
+Hummus|humus|l|166|7.9|14.3|9.6|6.0|0.3
+Arròs blanc cru|arroz blanco crudo,rice|c|365|7.1|80.0|0.7|1.3|0.1
+Arròs blanc cuit|arroz cocido,rice cooked|c|130|2.7|28.2|0.3|0.4|0.1
+Arròs integral cuit|arroz integral,brown rice|c|123|2.7|25.6|1.0|1.6|0.2
+Pasta crua|macarrons,espaguetis,fideus,pasta cruda,spaghetti|c|371|13.0|74.7|1.5|3.2|2.7
+Pasta cuita|macarrons cuits,espaguetis cuits,pasta cocida|c|158|5.8|30.9|0.9|1.8|0.6
+Pa blanc|pan,barra,baguette,bread|c|265|9.0|49.0|3.2|2.7|5.0
+Pa integral|pan integral,whole wheat bread|c|252|12.4|42.7|3.5|6.0|4.4
+Pa de motlle|pan de molde,sliced bread|c|267|8.9|49.4|3.6|2.6|5.3
+Biscotes|pa torrat,pan tostado,tostadas|c|408|11.3|72.0|7.5|3.5|6.0
+Flocs de civada|avena,copos de avena,oats|c|379|13.2|67.7|6.5|10.1|1.0
+Quinoa cuita|quinua|c|120|4.4|21.3|1.9|2.8|0.9
+Quinoa crua|quinua cruda|c|368|14.1|64.2|6.1|7.0|
+Cuscús cuit|cuscus,couscous|c|112|3.8|23.2|0.2|1.4|0.1
+Farina de blat|harina,flour|c|364|10.3|76.3|1.0|2.7|0.3
+Corn flakes|cereals d'esmorzar,copos de maiz,cereales|c|357|7.5|84.0|0.4|3.3|9.6
+Tortetes d'arròs|tortitas de arroz,rice cakes|c|387|8.2|81.5|2.8|4.2|0.9
+Crispetes|palomitas,popcorn|c|387|12.9|77.8|4.5|14.5|0.9
+Croissant|cruasan|k|406|8.2|45.8|21.0|2.6|11.3
+Pizza margarita|pizza|x|266|11.4|33.3|9.7|2.3|3.6
+Pit de pollastre|pechuga de pollo,chicken breast,pollastre|m|120|22.5|0|2.6|0|0
+Pit de pollastre a la planxa|pechuga a la plancha,pollastre cuit|m|165|31.0|0|3.6|0|0
+Cuixa de pollastre sense pell|muslo de pollo,chicken thigh|m|121|19.7|0|4.1|0|0
+Pit de gall dindi|pavo,pechuga de pavo,turkey|m|114|23.7|0.1|1.5|0|0
+Embotit de gall dindi|fiambre de pavo,pavo en lonchas|m|104|17.0|3.0|2.0|0|2.0
+Vedella magra|ternera,filete,beef|m|143|21.0|0|6.0|0|0
+Carn picada de vedella|carne picada,ternera picada,ground beef|m|215|18.6|0|15.0|0|0
+Hamburguesa de vedella|hamburguesa,burger,ternera|m|254|17.2|0|20.0|0|0
+Hamburguesa de porc|hamburguesa de cerdo|m|230|16.0|1.0|18.0|0|0.5
+Hamburguesa mixta (vedella i porc)|hamburguesa mixta|m|240|16.0|1.0|19.0|0|0.5
+Hamburguesa de pollastre|hamburguesa de pollo,chicken burger|m|155|17.0|2.0|9.0|0|0.5
+Hamburguesa de gall dindi|hamburguesa de pavo,turkey burger|m|140|18.0|1.5|7.0|0|0.5
+Carn picada de porc|carne picada de cerdo,ground pork|m|263|16.9|0|21.2|0|0
+Carn picada mixta (vedella i porc)|carne picada mixta|m|240|17.5|0|18.5|0|0
+Carn picada de pollastre|carne picada de pollo,ground chicken|m|143|17.4|0|8.1|0|0
+Carn picada de gall dindi|carne picada de pavo,ground turkey|m|150|18.7|0|8.3|0|0
+Salsitxes de porc|salchichas de cerdo,salsitxa,longaniza fresca|m|260|14.0|1.5|22.0|0|0.5
+Salsitxes de pollastre|salchichas de pollo,salsitxa de pollastre|m|175|16.0|2.0|11.5|0|0.5
+Salsitxes de gall dindi|salchichas de pavo|m|160|15.0|2.0|10.0|0|0.5
+Salsitxes Frankfurt|frankfurt,frankfurts,salchichas cocidas,hot dog|m|270|12.0|2.5|23.5|0|1.0
+Llom de porc|lomo de cerdo,pork loin,porc|m|143|21.4|0|5.7|0|0
+Costella de porc|costilla de cerdo,ribs|m|277|15.5|0|23.4|0|0
+Botifarra|butifarra,sausage|m|280|16.0|1.0|24.0|0|0
+Xai|cordero,lamb,be|m|282|16.6|0|23.4|0|0
+Conill|conejo,rabbit|m|136|20.1|0|5.6|0|0
+Pernil salat|jamon serrano,pernil|m|241|30.5|0.5|13.0|0|0
+Pernil dolç|jamon york,jamon cocido,ham|m|110|18.0|1.0|3.5|0|1.0
+Fuet|longaniza|m|445|26.0|1.5|37.0|0|1.0
+Xoriço|chorizo|m|455|24.1|1.9|38.3|0|0
+Bacon|beicon,cansalada|m|417|12.6|1.4|39.7|0|0
+Salmó|salmon,sashimi|p|208|20.4|0|13.4|0|0
+Tonyina fresca|atun,tuna|p|144|23.3|0|4.9|0|0
+Tonyina en llauna al natural|atun en lata,atun al natural|p|116|25.5|0|0.8|0|0
+Tonyina en oli escorreguda|atun en aceite|p|198|29.1|0|8.2|0|0
+Lluç|merluza,hake|p|82|17.8|0|1.3|0|0
+Bacallà|bacalao,cod|p|82|17.8|0|0.7|0|0
+Truita de riu|trucha,trout|p|141|19.9|0|6.2|0|0
+Seitons|boquerones,anchoas,anxoves|p|131|20.4|0|4.8|0|0
+Sardines en llauna|sardinas|p|208|24.6|0|11.5|0|0
+Gambes|gambas,langostinos,shrimp|p|85|20.1|0|0.5|0|0
+Musclos|mejillones,mussels|p|86|11.9|3.7|2.2|0|0
+Calamar|calamares,squid|p|92|15.6|3.1|1.4|0|0
+Sípia|sepia,cuttlefish|p|79|16.2|0.8|0.7|0|0
+Ou|huevo,egg,ous|o|143|12.6|0.7|9.5|0|0.4
+Clara d'ou|clara de huevo,egg white|o|52|10.9|0.7|0.2|0|0.7
+Rovell d'ou|yema,egg yolk|o|322|15.9|3.6|26.5|0|0.6
+Llet sencera|leche entera,milk|o|61|3.2|4.8|3.3|0|5.1
+Llet semidesnatada|leche semidesnatada|o|46|3.3|4.8|1.6|0|4.8
+Llet desnatada|leche desnatada,skim milk|o|34|3.4|5.0|0.1|0|5.0
+Iogurt natural|yogur natural,yogurt|o|61|3.5|4.7|3.3|0|4.7
+Iogurt grec|yogur griego|o|120|3.6|4.0|10.0|0|4.0
+Iogurt grec 0%|yogur griego desnatado,skyr|o|59|10.2|3.6|0.4|0|3.2
+Formatge cottage|queso cottage,requeson,mato|o|98|11.1|3.4|4.3|0|2.7
+Formatge fresc|queso fresco,queso de burgos|o|185|13.0|3.0|13.0|0|3.0
+Mozzarella fresca|mozzarella|o|253|18.5|1.0|19.5|0|1.0
+Formatge manxego curat|queso manchego,queso curado|o|467|32.0|0.5|37.5|0|0.5
+Formatge emmental|queso emmental,gruyere,swiss cheese|o|393|27.0|1.4|31.0|0|0
+Parmesà|parmesano,parmesan|o|392|35.8|3.2|25.8|0|0.8
+Formatge feta|feta|o|264|14.2|4.1|21.3|0|4.1
+Mantega|mantequilla,butter|o|717|0.9|0.1|81.1|0|0.1
+Nata líquida 35%|nata,crema de leche,cream|o|340|2.1|2.9|35.0|0|2.9
+Beguda de soja|leche de soja,soy milk|o|33|2.9|1.7|1.6|0.6|0.4
+Beguda de civada|leche de avena,oat milk|o|45|1.0|6.5|1.5|0.8|4.0
+Proteïna en pols (whey)|proteina,whey|o|400|80.0|8.0|6.0|0|5.0
+Ametlles|almendras,almonds|n|579|21.2|21.6|49.9|12.5|4.4
+Nous|nueces,walnuts|n|654|15.2|13.7|65.2|6.7|2.6
+Avellanes|avellanas,hazelnuts|n|628|15.0|16.7|60.8|9.7|4.3
+Anacards|anacardos,cashews|n|553|18.2|30.2|43.9|3.3|5.9
+Cacauets|cacahuetes,mani,peanuts|n|567|25.8|16.1|49.2|8.5|4.7
+Crema de cacauet|crema de cacahuete,peanut butter|n|588|25.1|20.0|50.4|6.0|9.2
+Festucs|pistachos,pistachios|n|560|20.2|27.2|45.3|10.6|7.7
+Pinyons|piñones,pine nuts|n|673|13.7|13.1|68.4|3.7|3.6
+Pipes de gira-sol|pipas,semillas de girasol|n|584|20.8|20.0|51.5|8.6|2.6
+Llavors de chía|semillas de chia,chia|n|486|16.5|42.1|30.7|34.4|0
+Llavors de sèsam|sesamo,sesame|n|573|17.7|23.5|49.7|11.8|0.3
+Tahini|tahina,pasta de sesamo|n|595|17.0|21.2|53.8|9.3|0.5
+Llavors de lli|linaza,semillas de lino,flax|n|534|18.3|28.9|42.2|27.3|1.6
+Oli d'oliva|aceite de oliva,olive oil,oli|g|884|0|0|100|0|0
+Oli de gira-sol|aceite de girasol|g|884|0|0|100|0|0
+Olives verdes|aceitunas,olivas|g|145|1.0|3.8|15.3|3.3|0.5
+Olives negres|aceitunas negras|g|115|0.8|6.3|10.7|3.2|0
+Maionesa|mayonesa,mayo,allioli|g|680|1.0|0.6|74.9|0|0.6
+Ketchup|catsup|g|101|1.0|27.4|0.1|0.3|22.8
+Tomàquet fregit|tomate frito|g|78|1.5|9.0|4.0|1.5|7.0
+Mostassa|mostaza,mustard|g|60|3.7|5.8|3.3|4.0|0.9
+Salsa barbacoa|barbacoa,bbq|g|172|0.8|40.8|0.6|0.9|33.2
+Pesto|salsa pesto|g|430|5.0|6.0|43.0|1.5|1.0
+Guacamole||g|150|2.0|8.5|13.0|6.0|1.0
+Salsa de soja|soja,soy sauce,shoyu|g|53|8.1|4.9|0.6|0.8|0.4
+Salsa teriyaki|teriyaki|g|89|5.9|15.6|0|0.1|14.2
+Salsa agredolça|salsa agridulce,sweet and sour|g|150|0.4|37.0|0.1|0.4|30.0
+Salsa d'ostres|salsa de ostras,oyster sauce|g|51|1.4|10.9|0.3|0.3|
+Salsa hoisin|hoisin|g|220|3.3|44.1|3.4|2.8|27.3
+Salsa sriracha|sriracha,salsa picante|g|93|1.9|19.2|0.9|2.2|15.0
+Salsa de xili dolç|chili dulce,sweet chili|g|228|0.4|54.0|0.3|1.0|50.0
+Salsa de peix|salsa de pescado,fish sauce|g|35|5.1|3.6|0|0|3.6
+Salsa de cacauet|satay,salsa de cacahuete|g|250|8.0|15.0|18.0|2.0|10.0
+Oli de sèsam|aceite de sesamo,sesame oil|g|884|0|0|100|0|0
+Sucre|azucar,sugar|d|387|0|100|0|0|100
+Mel|miel,honey|d|304|0.3|82.4|0|0.2|82.1
+Melmelada|mermelada,confitura,jam|d|278|0.4|68.9|0.1|1.1|48.5
+Xocolata negra 70-85%|chocolate negro,dark chocolate|d|598|7.8|45.9|42.6|10.9|24.0
+Xocolata amb llet|chocolate con leche,milk chocolate|d|535|7.7|59.4|29.7|3.4|51.5
+Crema de cacau i avellanes|nocilla,crema de cacao,nutella|d|539|6.3|57.5|30.9|3.4|56.3
+Cacau en pols pur|cacao puro,cocoa|d|228|19.6|57.9|13.7|37.0|1.8
+Gelat de vainilla|helado,ice cream|d|207|3.5|23.6|11.0|0.7|21.2
+Galetes Dinosaurus|dinosaurus,artiach,galletas dinosaurios|k|470|5.4|72.0|18.0|1.8|21.0
+Galetes Lotus Biscoff|lotus,biscoff,galleta caramelizada,speculoos|k|484|4.9|72.6|19.0|1.3|38.1
+Galetes Príncipe|principe,galletas rellenas de chocolate|k|463|6.1|70.0|17.0|3.0|31.0
+Galetes María|maria,galletas maria|k|435|7.0|73.0|12.0|2.5|22.0
+Galetes Oreo|oreo|k|480|5.0|69.0|20.0|2.4|38.0
+Galetes Chips Ahoy|chips ahoy,galletas con pepitas de chocolate,cookies|k|497|5.6|63.0|24.6|2.9|33.0
+Galetes digestive|digestive|k|482|7.0|62.6|22.0|3.6|16.6
+Donut glacé|donuts,donut,dónut|k|392|5.5|47.0|20.0|1.7|24.0
+Croissant de xocolata|croissant relleno de chocolate,croissant farcit|k|430|6.5|47.0|24.0|2.0|20.0
+Napolitana de xocolata|napolitana,napolitana de chocolate|k|410|7.0|45.0|22.0|2.5|16.0
+Palmera de xocolata|palmera de chocolate|k|520|6.0|50.0|33.0|2.0|22.0
+Ensaïmada|ensaimada|k|410|7.0|52.0|19.0|1.5|15.0
+Magdalena|magdalenas,madalena|k|430|6.0|52.0|22.0|1.2|25.0
+Muffin de xocolata|muffin,magdalena de chocolate|k|410|5.5|50.0|20.0|2.0|30.0
+Bollycao|bollycao,bollo relleno de cacao|k|380|7.5|50.0|16.0|2.0|22.0
+Phoskitos|phoskitos|k|420|4.6|52.0|22.0|1.5|33.0
+Pantera Rosa|pantera rosa,tigreton|k|395|3.5|55.0|18.0|1.0|38.0
+Kinder Bueno|kinder|k|572|8.6|49.5|37.3|1.9|41.2
+KitKat|kit kat|k|518|6.3|61.1|26.6|2.0|48.4
+Suc de taronja|zumo de naranja,orange juice|b|45|0.7|10.4|0.2|0.2|8.4
+Refresc de cola|coca cola,refresco,soda|b|42|0|10.6|0|0|10.6
+Refresc de cola zero|coca cola zero,light,refresco sin azucar|b|0.3|0|0|0|0|0
+Aigua|agua,water|b|0|0|0|0|0|0
+Cervesa|cerveza,beer|b|43|0.5|3.6|0|0|0
+Vi negre|vino tinto,wine|b|85|0.1|2.6|0|0|0.6
+Cafè sol|cafe,coffee|b|1|0.1|0|0|0|0
+Truita de patates|tortilla de patatas,tortilla española|x|150|6.5|10.5|9.5|1.0|0.8
+Gaspatxo|gazpacho|x|40|0.8|3.6|2.5|0.9|3.0
+Gyozas de porc|gyoza,empanadillas japonesas,dumplings|a|195|7.5|25.0|7.0|1.5|2.0
+Gyozas de verdures|gyoza vegetal,dumplings|a|170|4.5|26.0|5.0|2.5|2.0
+Rotllets de primavera|rollitos de primavera,spring rolls|a|230|6.0|25.0|11.0|2.0|3.0
+Tempura de gambes|tempura,langostinos en tempura|a|230|12.0|18.0|12.0|0.8|0.5
+Maki de salmó|sushi,maki|a|145|5.5|25.0|2.5|0.6|4.0
+Nigiri de salmó|sushi,nigiri|a|170|8.0|25.0|4.0|0.3|3.0
+California roll|sushi,uramaki|a|150|4.0|22.0|4.5|1.5|4.0
+Arròs de sushi|arroz de sushi|a|150|2.6|33.0|0.3|0.4|4.0
+Arròs fregit tres delícies|arroz tres delicias,arroz frito|a|165|4.5|25.0|5.0|1.0|1.0
+Fideus d'arròs cuits|fideos de arroz,rice noodles|a|108|1.8|24.0|0.2|1.0|0
+Fideus d'ou cuits|fideos chinos,noodles,tallarines chinos|a|138|4.5|25.2|2.1|1.2|0.4
+Udon cuits|udon|a|105|2.6|21.6|0.4|0.8|0
+Soba cuits|soba|a|99|5.1|21.4|0.1||
+Ramen instantani (sec)|ramen,fideos instantaneos,noodles instantaneos|a|440|9.5|60.0|17.0|2.5|2.0
+Pad thai||a|175|7.0|22.0|6.0|1.5|6.0
+Pollastre teriyaki|pollo teriyaki|a|160|20.0|8.0|5.0|0.3|7.0
+Pollastre agredolç|pollo agridulce|a|220|10.0|25.0|9.0|1.0|15.0
+Pa bao|bao,pan bao|a|230|7.0|45.0|2.5|1.5|6.0
+Sopa de miso|miso soup|a|25|1.8|2.6|0.8|0.5|0.8
+Pasta de miso|miso|a|198|12.8|25.4|6.0|5.4|6.2
+Kimchi||a|15|1.1|2.4|0.5|1.6|1.1
+Algues wakame|wakame,algas|a|45|3.0|9.1|0.6|0.5|0.7
+Wasabi|wasabi en pasta|a|292|2.7|46.1|10.9|6.1|
+Gingebre|jengibre,ginger|a|80|1.8|17.8|0.8|2.0|1.7
+Llet de coco|leche de coco,coconut milk|a|197|2.0|2.8|21.3|0|2.0
+Mochi||a|230|3.0|52.0|1.0|0.5|20.0`;
+
+const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus'};
+const num=v=>v===''||v==null?null:+v;
+const BASE=RAW.split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],syn:a[1],cat:a[2],k:+a[3],p:+a[4],c:+a[5],f:+a[6],fi:num(a[7]),s:num(a[8])}});
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/·/g,'').toLowerCase().trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// grups d'aliments semblants (per defecte, la categoria)
+const GRP={'Llet sencera':'llet','Llet semidesnatada':'llet','Llet desnatada':'llet','Beguda de soja':'llet','Beguda de civada':'llet','Iogurt natural':'iog','Iogurt grec':'iog','Iogurt grec 0%':'iog','Formatge cottage':'iog','Formatge fresc':'form','Mozzarella fresca':'form','Formatge manxego curat':'form','Formatge emmental':'form','Parmesà':'form','Formatge feta':'form','Mantega':'grx','Nata líquida 35%':'grx','Crema de cacauet':'grx','Ou':'ou','Clara d\'ou':'ou','Rovell d\'ou':'ou','Pernil salat':'emb','Pernil dolç':'emb','Fuet':'emb','Xoriço':'emb','Bacon':'emb','Botifarra':'salsitxa','Salsitxes de porc':'salsitxa','Salsitxes de pollastre':'salsitxa','Salsitxes de gall dindi':'salsitxa','Salsitxes Frankfurt':'salsitxa','Hamburguesa de vedella':'hamb','Hamburguesa de porc':'hamb','Hamburguesa mixta (vedella i porc)':'hamb','Hamburguesa de pollastre':'hamb','Hamburguesa de gall dindi':'hamb','Carn picada de vedella':'pic','Carn picada de porc':'pic','Carn picada mixta (vedella i porc)':'pic','Carn picada de pollastre':'pic','Carn picada de gall dindi':'pic','Embotit de gall dindi':'emb','Oli d\'oliva':'oli','Oli de gira-sol':'oli','Maionesa':'sal','Ketchup':'sal','Tomàquet fregit':'sal','Mostassa':'sal','Olives verdes':'oliv','Oli de sèsam':'oli','Tahini':'grx','Pasta de miso':'cond','Wasabi':'cond','Gingebre':'cond','Llet de coco':'grx','Sopa de miso':'sopa','Gaspatxo':'sopa','Kimchi':'v','Algues wakame':'v','Mochi':'d','Olives negres':'oliv','Hummus':'sal','Patata':'tub','Patata bullida':'tub','Patates fregides':'tub','Moniato':'tub','All':'cond','Llimona':'cond','Alvocat':'alv','Dàtils':'fsec','Panses':'fsec','Prunes seques':'fsec','Cacau en pols pur':'cacau','Cervesa':'alc','Vi negre':'alc'};
+const grp=x=>{if(x.cat==='u')return 'u';let g=GRP[x.n]||(x.cat==='g'?'sal':x.cat);if(g==='l'||g==='c'||g==='a')g+=(x.k>300?'-sec':'');return g};
+// puntuació: més proteïna i fibra, menys sucre i calories
+const GOALS={eq:['Més saludable',x=>x.p+1.5*(x.fi||0)-0.5*(x.s||0)-0.03*x.k],k:['Menys calories',x=>-x.k],p:['Més proteïna',x=>x.p],fi:['Més fibra',x=>x.fi||0]};
+// pes aproximat d'una unitat (part que es menja): [singular, plural, mín, màx, nota]
+const U={'Ou':['ou','ous',50,60,'mida M, sense closca'],"Clara d'ou":['clara','clares',30,35],"Rovell d'ou":['rovell','rovells',15,18],
+'Poma':['poma','pomes',140,180,'mitjana, sense cor'],'Plàtan':['plàtan','plàtans',100,130,'pelat'],'Taronja':['taronja','taronges',130,180,'pelada'],'Mandarina':['mandarina','mandarines',60,80,'pelada'],'Pera':['pera','peres',140,180],'Maduixa':['maduixa','maduixes',10,15],'Raïm':['gra','grans',5,7],'Kiwi':['kiwi','kiwis',60,80,'pelat'],'Préssec':['préssec','préssecs',130,160,'sense pinyol'],'Albercoc':['albercoc','albercocs',30,40,'sense pinyol'],'Cireres':['cirera','cireres',6,9],'Figa':['figa','figues',40,60],'Llimona':['llimona','llimones',60,90,'pelada'],'Mango':['mango','mangos',200,300,'només la polpa'],'Alvocat':['alvocat','alvocats',130,170,'només la polpa'],'Dàtils':['dàtil','dàtils',7,9,'sense pinyol; un dàtil Medjool gran pesa 20-25 g'],'Prunes seques':['pruna','prunes',8,10,'sense pinyol'],
+'Tomàquet':['tomàquet','tomàquets',100,150,'mitjà'],'Pastanaga':['pastanaga','pastanagues',60,80],'Ceba':['ceba','cebes',100,150,'mitjana'],'All':['gra','grans',3,5],'Pebrot vermell':['pebrot','pebrots',150,200],'Pebrot verd':['pebrot','pebrots',120,160],'Carbassó':['carbassó','carbassons',200,300],'Albergínia':['albergínia','albergínies',250,350],'Cogombre':['cogombre','cogombres',200,300],'Xampinyons':['xampinyó','xampinyons',15,20],'Patata':['patata','patates',150,200,'mitjana'],'Patata bullida':['patata','patates',150,200,'mitjana'],'Moniato':['moniato','moniatos',150,250],'Carxofa':['cor de carxofa','cors de carxofa',40,60],
+'Pa de motlle':['llesca','llesques',25,30],'Biscotes':['biscota','biscotes',8,10],"Tortetes d'arròs":['torteta','tortetes',7,9],'Croissant':['croissant','croissants',50,70],'Galetes Dinosaurus':['galeta','galetes',8,10],'Galetes Lotus Biscoff':['galeta','galetes',6,8],'Galetes Príncipe':['galeta','galetes',14,16],'Galetes María':['galeta','galetes',6,7],'Galetes Oreo':['galeta','galetes',11,11],'Galetes Chips Ahoy':['galeta','galetes',10,11],'Galetes digestive':['galeta','galetes',14,15],'Donut glacé':['donut','donuts',50,52],'Croissant de xocolata':['croissant','croissants',60,80],'Napolitana de xocolata':['napolitana','napolitanes',80,100],'Palmera de xocolata':['palmera','palmeres',90,120],'Ensaïmada':['ensaïmada petita','ensaïmades petites',50,70],'Magdalena':['magdalena','magdalenes',25,30],'Muffin de xocolata':['muffin','muffins',75,90],'Bollycao':['bollycao','bollycaos',60,60],'Phoskitos':['phoskito','phoskitos',30,35],'Pantera Rosa':['pantera rosa','panteres roses',50,55],'Kinder Bueno':['barreta','barretes',21,22],
+'Nous':['nou','nous',4,6,'sense closca'],'Ametlles':['ametlla','ametlles',1,1.5],'Avellanes':['avellana','avellanes',1,1.5],'Anacards':['anacard','anacards',1.5,2],'Olives verdes':['oliva','olives',3,5,'sense pinyol'],'Olives negres':['oliva','olives',3,4,'sense pinyol'],
+'Iogurt natural':['iogurt','iogurts',125,125],'Iogurt grec':['iogurt','iogurts',115,125],'Iogurt grec 0%':['iogurt','iogurts',120,150],'Mozzarella fresca':['bola','boles',100,125],
+'Gambes':['gamba','gambes',8,15,'pelada'],'Musclos':['musclo','musclos',5,8,'sense closca'],'Sardines en llauna':['sardina','sardines',20,25],'Pit de pollastre':['pit sencer','pits',200,300],'Pit de pollastre a la planxa':['filet','filets',100,150],'Hamburguesa de vedella':['hamburguesa','hamburgueses',90,125],'Hamburguesa de porc':['hamburguesa','hamburgueses',90,125],'Hamburguesa mixta (vedella i porc)':['hamburguesa','hamburgueses',90,125],'Hamburguesa de pollastre':['hamburguesa','hamburgueses',90,125],'Hamburguesa de gall dindi':['hamburguesa','hamburgueses',90,125],'Salsitxes de porc':['salsitxa','salsitxes',40,60],'Salsitxes de pollastre':['salsitxa','salsitxes',40,55],'Salsitxes de gall dindi':['salsitxa','salsitxes',40,55],'Salsitxes Frankfurt':['frankfurt','frankfurts',35,50],'Botifarra':['botifarra','botifarres',80,120],
+'Gyozas de porc':['gyoza','gyozas',18,25],'Gyozas de verdures':['gyoza','gyozas',18,25],'Rotllets de primavera':['rotllet','rotllets',50,80],'Tempura de gambes':['gamba','gambes',20,30],'Maki de salmó':['peça','peces',20,25],'Nigiri de salmó':['peça','peces',30,40],'California roll':['peça','peces',25,35],'Pa bao':['bao','baos',40,60],'Mochi':['mochi','mochis',35,45],
+'Llet sencera':['got','gots',200,250],'Llet semidesnatada':['got','gots',200,250],'Llet desnatada':['got','gots',200,250],'Beguda de soja':['got','gots',200,250],'Beguda de civada':['got','gots',200,250],'Suc de taronja':['got','gots',200,250],'Aigua':['got','gots',200,250],'Cervesa':['canya','canyes',200,250,'una llauna són 330 g'],'Refresc de cola':['llauna','llaunes',330,330],'Refresc de cola zero':['llauna','llaunes',330,330],'Vi negre':['copa','copes',100,150],'Cafè sol':['tassa','tasses',30,60],
+"Oli d'oliva":['cullerada','cullerades',10,14],'Oli de gira-sol':['cullerada','cullerades',10,14],'Oli de sèsam':['cullerada','cullerades',10,14],'Sucre':['sobre','sobres',6,8],'Mel':['cullerada','cullerades',20,21],'Melmelada':['cullerada','cullerades',15,20],'Mantega':['porció','porcions',10,15],'Maionesa':['cullerada','cullerades',13,15],'Ketchup':['cullerada','cullerades',15,17],'Salsa de soja':['cullerada','cullerades',15,18],'Salsa teriyaki':['cullerada','cullerades',15,18],'Crema de cacauet':['cullerada','cullerades',15,16],'Crema de cacau i avellanes':['cullerada','cullerades',15,20],'Xocolata negra 70-85%':['onça','unces',7,10],'Xocolata amb llet':['onça','unces',7,10],'Proteïna en pols (whey)':['cacet','cacets',30,30]};
+let custom=store.get('cm-custom',[]);
+let plate=store.get('cm-plate',[]);
+let st=Object.assign({q:'',cat:'',sel:'b0',g:100,alt:false,goal:'eq'},store.get('cm-state',{}));
+const all=()=>custom.concat(BASE);
+const $=id=>document.getElementById(id);
+
+function rank(r,q){return r.map(x=>{const n=norm(x.n),s=norm(x.syn);let sc=n.startsWith(q)?0:n.split(/\s+/).some(w=>w.startsWith(q))?1:n.includes(q)?2:s.split(',').some(w=>w.trim().startsWith(q))?3:s.includes(q)?4:9;return[sc,x]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.length-b[1].n.length).map(a=>a[1])}
+function results(){
+  const q=norm(st.q);
+  let r=all().filter(x=>!st.cat||x.cat===st.cat);
+  if(!q)return r.slice().sort((a,b)=>a.n.localeCompare(b.n,'ca'));
+  return rank(r,q);
+}
+
+function chips(){
+  const keys=['',...Object.keys(CATS).filter(k=>k!=='u'||custom.length)];
+  $('chips').innerHTML=keys.map(k=>`<button type="button" data-c="${k}" aria-pressed="${st.cat===k}">${k?CATS[k]:'Tots'}</button>`).join('');
+}
+
+function list(){
+  const r=results();
+  $('count').textContent=r.length?`${r.length} aliment${r.length>1?'s':''}`:'';
+  $('list').innerHTML=r.length?r.map(x=>`<li><button type="button" data-id="${x.id}" aria-current="${x.id===st.sel}"><span>${esc(x.n)}</span><small>${fmt(x.k,0)} kcal</small></button></li>`).join(''):`<li class="empty">Cap resultat per «${esc(st.q)}». Prova amb una altra paraula o afegeix-lo tu a sota.</li>`;
+  if(r.length&&!r.some(x=>x.id===st.sel)&&st.q){st.sel=r[0].id;detail();list();}
+}
+
+const fmt=(v,d=1)=>v==null?'–':(Math.round(v*10**d)/10**d).toLocaleString('ca-ES',{maximumFractionDigits:d});
+
+function detail(){
+  const x=all().find(i=>i.id===st.sel)||BASE[0];
+  const m=st.g/100, kp=x.p*4, kc=x.c*4, kf=x.f*9, kt=kp+kc+kf||1;
+  const pct=v=>Math.round(v/kt*100);
+  const max=Math.max(x.p,x.c,x.f,1);
+  const row=(lab,v,col,cls='')=>`<div class="${cls}"><b>${lab}</b><em>${fmt(v==null?null:v*m)} g</em>${col?`<span class="bar"><i style="width:${v/max*100}%;background:${col}"></i></span>`:''}</div>`;
+  const per=st.g===100?'per 100 g':`per ${fmt(st.g,0)} g`;
+  $('detail').innerHTML=`<article class="label">
+<p class="cat">${CATS[x.cat]||''}</p>
+<h2>${esc(x.n)}</h2>
+<div class="grams"><label for="g">Quantitat</label><input id="g" type="number" min="0" step="any" inputmode="decimal" value="${st.g}"><span>g</span>
+${[50,100,150,200,250].map(v=>`<button type="button" data-g="${v}" aria-pressed="${st.g===v}">${v} g</button>`).join('')}
+${unit(x)}</div>
+<div class="kc"><span>Energia ${per}</span><b>${fmt(x.k*m,0)} kcal</b></div>
+<div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
+<p class="legend">D'on vénen les calories: proteïna ${pct(kp)}% · hidrats ${pct(kc)}% · greix ${pct(kf)}%</p>
+<div class="rows">
+${row('Proteïna',x.p,'var(--pr)')}
+${row('Hidrats de carboni',x.c,'var(--ch)')}
+${row('dels quals sucres',x.s,'','sub')}
+${row('Greix',x.f,'var(--fa)')}
+${row('Fibra',x.fi,'')}
+</div>
+${x.cat==='k'?`<p class="note">Valors de l'etiqueta del producte o d'un de semblant. Les receptes canvien amb el temps: si tens el paquet, compara-ho.</p>`:''}
+${st.g!==100?`<p class="note">Per 100 g: ${fmt(x.k,0)} kcal · ${fmt(x.p)} g proteïna · ${fmt(x.c)} g hidrats · ${fmt(x.f)} g greix</p>`:''}
+<button type="button" id="add-p">Afegeix ${fmt(st.g,0)} g al plat</button><button type="button" id="alt-t" aria-expanded="${st.alt}">Recomana'm alternatives més saludables</button>
+${st.alt?alts(x):''}
+${x.cat==='u'?`<p class="note">${x.src==='etiqueta'?'Llegit de l\'etiqueta amb la càmera.':x.src==='etiqueta-editat'?'Llegit de l\'etiqueta i corregit a mà.':'Introduït a mà.'}${kOk(x.k,x.p,x.c,x.f,x.fi)?'':' <b class="over">Les kcal no quadren amb els macros: revisa\'l amb el paquet.</b>'}</p><button type="button" class="del" data-edit="${x.id}">Edita'l</button> <button type="button" class="del" data-del="${x.id}">Esborra aquest aliment</button>`:''}
+</article>`;
+}
+
+function alts(x){
+  const G=GOALS[st.goal]||GOALS.eq, sc=G[1], g=grp(x), me=sc(x);
+  let r=all().filter(y=>y.id!==x.id&&grp(y)===g&&sc(y)>me+0.5);
+  if(st.goal==='k')r=r.filter(y=>(y.s||0)<=(x.s||0)+5); else if(st.goal!=='eq')r=r.filter(y=>y.k<=x.k*1.5+20); // no canviar un problema per un altre
+  if(st.goal==='eq')r=r.filter(y=>y.k<=x.k*1.6);
+  r=r.sort((a,b)=>sc(b)-sc(a)).slice(0,4);
+  const d=(v,u,good)=>{const t=(v>0?'+':'−')+fmt(Math.abs(v),u==='kcal'?0:1)+' '+u;return Math.abs(v)<(u==='kcal'?5:0.5)?'':(good?`<span class="up">${t}</span>`:t)};
+  const diff=y=>[d(y.k-x.k,'kcal',y.k<x.k),d(y.p-x.p,'g proteïna',y.p>x.p),d((y.fi||0)-(x.fi||0),'g fibra',(y.fi||0)>(x.fi||0)),d((y.s||0)-(x.s||0),'g sucres',(y.s||0)<(x.s||0))].filter(Boolean).join(' · ');
+  return `<div class="alt"><div class="goals">${Object.entries(GOALS).map(([k,v])=>`<button type="button" data-goal="${k}" aria-pressed="${st.goal===k}">${v[0]}</button>`).join('')}</div>
+${r.length?`<ul>${r.map(y=>`<li><button type="button" data-go="${y.id}"><span>${esc(y.n)}</span><b>${fmt(y.k,0)} kcal</b><small>${diff(y)||'Molt semblant'} (per 100 g)</small></button></li>`).join('')}</ul>`:`<p class="note">No he trobat cap aliment semblant que sigui millor en això. Aquest ja és dels bons del seu grup.</p>`}
+<p class="note">Comparo amb aliments del mateix tipus. "Més saludable" vol dir més proteïna i fibra, menys sucre i menys calories. És una orientació, no un consell mèdic.</p></div>`;
+}
+function totals(){
+  const t={k:0,p:0,c:0,f:0,fi:0,s:0,g:0};
+  for(const it of plate){const x=all().find(i=>i.id===it.id);if(!x)continue;const m=it.g/100;t.g+=it.g;for(const k of ['k','p','c','f','fi','s'])t[k]+=(x[k]||0)*m}
+  return t;
+}
+function drawPlate(){
+  const items=plate.map((it,i)=>[it,all().find(x=>x.id===it.id),i]).filter(a=>a[1]);
+  $('pl-badge').textContent=items.length?`${fmt(totals().k,0)} kcal`:'';$('tolink').setAttribute('aria-label',items.length?`El meu plat: ${items.length} ingredients, ${fmt(totals().k,0)} kcal`:'El meu plat');
+  $('pl-items').innerHTML=items.length?items.map(([it,x,i])=>`<li><span>${esc(x.n)}<small>${fmt(x.k*it.g/100,0)} kcal · P ${fmt(x.p*it.g/100)} · H ${fmt(x.c*it.g/100)} · G ${fmt(x.f*it.g/100)}</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${it.g}" data-pg="${i}" aria-label="Grams de ${esc(x.n)}"><span>g</span><button type="button" data-rm="${i}" aria-label="Treu ${esc(x.n)}">✕</button></li>`).join(''):'<li class="empty" style="display:block">El plat és buit. Tria un aliment a dalt i prem «Afegeix al plat».</li>';
+  const t=totals(),kp=t.p*4,kc=t.c*4,kf=t.f*9,kt=kp+kc+kf||1,pct=v=>Math.round(v/kt*100);
+  $('pl-tot').innerHTML=`<div class="kc"><span>Total del plat${t.g?` (${fmt(t.g,0)} g)`:''}</span><b>${fmt(t.k,0)} kcal</b></div>
+<div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
+<p class="legend">Proteïna ${pct(kp)}% · hidrats ${pct(kc)}% · greix ${pct(kf)}% de les calories</p>
+<div class="rows"><div><b>Proteïna</b><em>${fmt(t.p)} g</em></div><div><b>Hidrats de carboni</b><em>${fmt(t.c)} g</em></div><div class="sub"><b>dels quals sucres</b><em>${fmt(t.s)} g</em></div><div><b>Greix</b><em>${fmt(t.f)} g</em></div><div><b>Fibra</b><em>${fmt(t.fi)} g</em></div></div>`;
+}
+let pick=null;
+function drawRes(){
+  const q=norm($('pq').value);const r=q?rank(all(),q).slice(0,6):[];
+  $('pres').innerHTML=r.map(x=>`<li><button type="button" data-pk="${x.id}"><span>${esc(x.n)}</span><small>${fmt(x.k,0)} kcal/100 g</small></button></li>`).join('')||(q?'<li class="note">Cap resultat. Pots afegir-lo a la pestanya Aliments o amb la càmera.</li>':'');
+}
+function drawPick(){
+  if(!pick){$('ppick').innerHTML='';return}
+  const x=all().find(i=>i.id===pick.id);if(!x){pick=null;$('ppick').innerHTML='';return}
+  const u=U[x.n]||x.u, avg=u?(u[2]+u[3])/2:0;
+  $('ppick').innerHTML=`<b>${esc(x.n)}</b><div class="r"><input type="number" id="pg" min="0" step="any" inputmode="decimal" value="${pick.g}" aria-label="Grams"><span>g</span>
+${u?[1,2,3].map(n=>`<button type="button" data-pu="${Math.round(n*avg*10)/10}">${n} ${n>1?u[1]:u[0]}</button>`).join(''):[50,100,150,200].map(v=>`<button type="button" data-pu="${v}">${v} g</button>`).join('')}
+<button type="button" class="go" id="pgo">Afegeix al plat</button></div>
+<small>${fmt(x.k*pick.g/100,0)} kcal · P ${fmt(x.p*pick.g/100)} g · H ${fmt(x.c*pick.g/100)} g · G ${fmt(x.f*pick.g/100)} g${u?` · 1 ${u[0]} ≈ ${u[2]===u[3]?fmt(u[2]):fmt(u[2])+'-'+fmt(u[3])} g`:''}</small>`;
+}
+$('pq').addEventListener('input',()=>{pick=null;drawPick();drawRes()});
+$('pres').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const x=all().find(i=>i.id===b.dataset.pk);const u=U[x.n]||x.u;pick={id:x.id,g:u?Math.round((u[2]+u[3])/2*10)/10:100};$('pres').innerHTML='';$('pq').value=x.n;drawPick();$('pg').focus()});
+$('ppick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pu){pick.g=+b.dataset.pu;drawPick()}
+  if(b.id==='pgo'){const ex=plate.find(p=>p.id===pick.id);if(ex)ex.g+=pick.g;else plate.push({id:pick.id,g:pick.g});pick=null;$('pq').value='';drawPick();savePlate();$('pq').focus()}});
+$('ppick').addEventListener('input',e=>{if(e.target.id==='pg'){const v=parseFloat(e.target.value);if(v>0){pick.g=v;const x=all().find(i=>i.id===pick.id);e.target.parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}}});
+$('ppick').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pg')$('pgo').click()});
+function savePlate(){store.set('cm-plate',plate);drawPlate()}
+$('pl-items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){plate.splice(+b.dataset.rm,1);savePlate()}});
+$('pl-items').addEventListener('change',e=>{const i=e.target.dataset.pg;if(i!=null){const v=parseFloat(e.target.value);if(v>0)plate[+i].g=v;savePlate()}});
+$('pl-clear').addEventListener('click',()=>{if(!plate.length)return;plate=[];savePlate();$('pl-msg').textContent='Plat buidat.'});
+$('pl-save').addEventListener('click',()=>{
+  const t=totals();if(!t.g){$('pl-msg').textContent='Primer afegeix algun ingredient.';return}
+  const n=$('pl-name').value.trim()||'El meu plat',m=100/t.g,r=v=>Math.round(v*m*10)/10;
+  const it={id:'u'+Date.now(),n,syn:'',cat:'u',k:Math.round(t.k*m),p:r(t.p),c:r(t.c),f:r(t.f),fi:r(t.fi),s:r(t.s)};
+  putCustom(it);$('pl-name').value='';
+  $('pl-msg').textContent=`Desat a «Els meus» com «${n}», amb els valors per 100 g. Ara el pots buscar com qualsevol aliment.`;render();
+});
+function unit(x){
+  const u=U[x.n]||x.u;if(!u)return '';
+  const [s1,pl,a,b,nt]=u, avg=(a+b)/2, r=a===b?`${fmt(a)} g`:`entre ${fmt(a)} i ${fmt(b)} g`;
+  return `<div class="unit"><p><b>1 ${s1} pesa ${r}</b>${nt?` (${nt})`:''}. Tria quantes en menges:</p>${[1,2,3,4].map(n=>{const g=Math.round(n*avg*10)/10;return `<button type="button" data-g="${g}" aria-pressed="${st.g===g}">${n} ${n>1?pl:s1}</button>`}).join('')}</div>`;
+}
+function save(){store.set('cm-state',{cat:st.cat,sel:st.sel,g:st.g,alt:st.alt,goal:st.goal})}
+function render(){chips();list();detail();save()}
+
+$('q').addEventListener('input',e=>{st.q=e.target.value;list();detail();save()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;render()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sel=b.dataset.id;list();detail();save();if(innerWidth<=760)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('detail').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){st.g=+b.dataset.g;detail();save()}
+  if(b.id==='add-p'){const ex=plate.find(p=>p.id===st.sel);if(ex)ex.g+=st.g;else plate.push({id:st.sel,g:st.g});savePlate();b.textContent='Afegit ✓';setTimeout(()=>{if(b.isConnected)b.textContent=`Afegeix ${fmt(st.g,0)} g al plat`},1200)}
+  if(b.id==='alt-t'){st.alt=!st.alt;detail();save()}
+  if(b.dataset.goal){st.goal=b.dataset.goal;detail();save()}
+  if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  if(b.dataset.edit){const x=custom.find(c=>c.id===b.dataset.edit);if(x){editId=x.id;phSrc=x.src||'manual';$('a-n').value=x.n;for(const [id,k] of [['a-k','k'],['a-p','p'],['a-c','c'],['a-f','f'],['a-fi','fi'],['a-s','s']])$(id).value=x[k]==null?'':x[k];uAuto=false;$('a-un').value=x.u?x.u[0]:'';$('a-ug').value=x.u?x.u[2]:'';checkForm();$('add-go').textContent='Desa els canvis';$('addbox').open=true;$('addbox').scrollIntoView({block:'start'})}}
+  if(b.dataset.del){delCustom(b.dataset.del);st.sel='b0';if(st.cat==='u'&&!custom.length)st.cat='';render()}
+});
+$('detail').addEventListener('change',e=>{if(e.target.id==='g'){const v=parseFloat(e.target.value);st.g=v>0?v:100;detail();save()}});
+$('add').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>num($(id).value.replace(',','.'));
+  const it={id:editId||'u'+Date.now(),n:$('a-n').value.trim(),syn:'',cat:'u',k:v('a-k')||0,p:v('a-p')||0,c:v('a-c')||0,f:v('a-f')||0,fi:v('a-fi'),s:v('a-s'),src:phSrc||'manual'};
+  {const b=$('a-bc').value.replace(/\D/g,'');if(b.length>=8)it.bc=b}
+  {const un=$('a-un').value.trim().toLowerCase().slice(0,30),ug=v('a-ug');if(ug>0)it.u=[un||'unitat',plu(un||'unitat'),ug,ug]}phUnit=0;uAuto=true;$('ph-img').hidden=true;$('ph-st').textContent='Afegit. Pots fer una altra foto quan vulguis.';
+  if(!it.n)return;
+  if(editId){custom=custom.filter(c=>c.id!==editId)}editId='';phSrc='';$('a-chk').textContent='';$('add-go').textContent="Desa l'aliment";
+  putCustom(it);
+  st.sel=it.id;st.q='';$('q').value='';st.cat='u';e.target.reset();$('addbox').open=false;render();
+});
+
+// ---------- Codi de barres ----------
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=!t}
+let zxP=null;
+const loadZX=()=>zxP||(zxP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=()=>ok(window.ZXing);sc.onerror=ko;document.head.appendChild(sc)}));
+async function offLookup(code){
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+    const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_ca,product_name_es,brands,nutriments,serving_quantity`,{signal:ctl.signal});clearTimeout(tm);
+    if(!r.ok)return null;const j=await r.json();const p=j&&j.product;if(!p||j.status===0)return null;
+    const nu=p.nutriments||{},g=k=>{const v=nu[k+'_100g'];return v==null||v===''||isNaN(+v)?null:+v};
+    let k=g('energy-kcal');if(k==null&&g('energy-kj')!=null)k=Math.round(g('energy-kj')/4.184);if(k==null&&g('energy')!=null)k=Math.round(g('energy')/4.184);
+    const nm=String(p.product_name_ca||p.product_name_es||p.product_name||'').trim(),br=String(p.brands||'').split(',')[0].trim();
+    if(!nm&&k==null)return null;
+    const n=(nm||'Producte '+code)+(br&&!norm(nm).includes(norm(br))?' '+br:'');
+    return{n:n.slice(0,80),k,p:g('proteins'),c:g('carbohydrates'),f:g('fat'),fi:g('fiber'),s:g('sugars'),sq:+p.serving_quantity||0};
+  }catch(e){return null}
+}
+async function decodeBC(file){
+  const img=await createImageBitmap(file);
+  if('BarcodeDetector' in window){try{const d=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});const r=await d.detect(img);if(r[0])return r[0].rawValue}catch(e){}}
+  try{const Z=await loadZX();
+    for(const rot of [0,90]){for(const mx of [1600,1000]){
+      const sc=Math.min(1,mx/Math.max(img.width,img.height)),w=Math.round(img.width*sc),h=Math.round(img.height*sc),c=document.createElement('canvas');
+      c.width=rot?h:w;c.height=rot?w:h;const g=c.getContext('2d');if(rot){g.translate(h,0);g.rotate(Math.PI/2)}g.drawImage(img,0,0,w,h);
+      try{const hints=new Map([[Z.DecodeHintType.TRY_HARDER,true],[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]]]);
+        return new Z.MultiFormatReader().decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c))),hints).getText()}catch(e){}
+    }}}catch(e){}
+  // últim recurs: que Claude llegeixi els números impresos sota les barres
+  try{const sample=await window.claude?.use?.('sample');if(sample){const blob=await shrink(file);const r=await sample.json('A la foto hi ha un codi de barres d\'un producte. Llegeix els dígits impresos just a sota de les barres. Respon NOMÉS amb JSON: {"codi": "els dígits" o null si no es llegeixen amb seguretat}. No t\'inventis cap dígit.',{images:[blob],modelTier:'complex'});const b=String(r&&r.codi||'').replace(/\D/g,'');if(b.length>=8)return b}}catch(e){}
+  return '';
+}
+$('bc-in').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  go('aliments');toast('Llegint el codi de barres…');
+  const code=await decodeBC(f);
+  if(!code){toast('No he pogut llegir el codi. Fes la foto més de prop, recta i amb llum, o afegeix el producte amb la càmera.');return}
+  const x=custom.find(c=>c.bc===code);
+  if(x){st.sel=x.id;st.q='';$('q').value='';st.cat='';render();toast(`Trobat: ${x.n} (codi ${code}).`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
+  editId='';$('add').reset();$('a-bc').value=code;
+  toast(`Codi ${code}: el busco a Open Food Facts…`);
+  const o=await offLookup(code);
+  if(o){
+    const set=(id,v)=>{$(id).value=v==null||v===''||isNaN(+v)?'':String(Math.round(+v*10)/10)};
+    $('a-n').value=o.n;set('a-k',o.k);set('a-p',o.p);set('a-c',o.c);set('a-f',o.f);set('a-fi',o.fi);set('a-s',o.s);$('a-bc').value=code;
+    uAuto=true;fillUnit();if(o.sq>0&&!$('a-ug').value){$('a-un').value='porció';$('a-ug').value=Math.round(o.sq*10)/10;uAuto=false}
+    phSrc='openfoodfacts';checkForm();
+    const full=['a-k','a-p','a-c','a-f'].every(id=>$(id).value!=='');
+    if(full&&kOk(+o.k,+o.p,+o.c,+o.f,+o.fi)){$('add').requestSubmit();toast(`Trobat: ${o.n}. L'he desat als teus aliments amb dades d'Open Food Facts. Si alguna xifra no quadra amb el paquet, prem «Edita».`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
+    $('addbox').open=true;toast(`He trobat «${o.n}» a Open Food Facts, però ${full?'les xifres no quadren del tot':'falten algunes xifres'}. Revisa-les amb el paquet i prem «Desa l'aliment».`);$('addbox').scrollIntoView({block:'start'});return;
+  }
+  $('addbox').open=true;
+  toast(`Codi ${code}: no l'he trobat a Open Food Facts. Copia les xifres de la taula nutricional del paquet al formulari de sota i el desaré amb aquest codi. La propera vegada n'hi haurà prou amb escanejar-lo.`);
+  $('addbox').scrollIntoView({block:'start'});
+});
+
+// ---------- Foto de l'etiqueta ----------
+let phUnit=0, uAuto=true, phSrc='', editId='';
+const kOk=(k,p,c,f,fi)=>{if(!(k>0))return true;const e=4*(p||0)+4*(c||0)+9*(f||0)+2*(fi||0);return Math.abs(k-e)<=Math.max(20,k*0.12)};
+function checkForm(){const v=id=>parseFloat(($(id).value||'').replace(',','.'));const k=v('a-k'),p=v('a-p'),c=v('a-c'),f=v('a-f'),fi=v('a-fi');
+  const el=$('a-chk');if(!(k>0)||isNaN(p)||isNaN(c)||isNaN(f)){el.textContent='';return}
+  const e=Math.round(4*p+4*c+9*f+2*(fi||0));el.className='note '+(kOk(k,p,c,f,fi)?'under':'over');
+  el.textContent=kOk(k,p,c,f,fi)?`Quadra: amb aquests macros surten unes ${e} kcal.`:`Compte: amb aquests macros sortirien unes ${e} kcal, i has posat ${k}. Revisa que siguin valors per 100 g i que no hi hagi cap xifra mal copiada.`}
+for(const id of ['a-k','a-p','a-c','a-f','a-fi'])$(id).addEventListener('input',()=>{phSrc=phSrc==='etiqueta'?'etiqueta-editat':phSrc;checkForm()});
+const plu=w=>{const p=w.split(' ');const h=p[0];p[0]=/a$/.test(h)?h.slice(0,-1)+'es':/ó$/.test(h)?h.slice(0,-1)+'ons':/[sx]$/.test(h)?h:h+'s';return p.join(' ')};
+// endevina la unitat pel nom: primer els aliments que ja coneixem, després paraules típiques
+const UG=[[/llet|beguda|suc|batut|kefir|bebida|leche|zumo/,'got',250],[/refresc|cola|llauna|lata|cervesa|cerveza/,'llauna',330],[/\boli\b|aceite/,'cullerada',13],[/\bmel\b|miel|melmelada|mermelada|xarop|sirope/,'cullerada',20],[/salsa|maionesa|ketchup|mostassa|crema de|untar|hummus/,'cullerada',15],[/\bou\b|\bous\b|huevo/,'ou',55],[/galet|galleta|cookie/,'galeta',10],[/iogurt|yogur|skyr|kefir/,'iogurt',125],[/dàtil|datil|dátil/,'dàtil',8],[/barreta|barrita|bar\b/,'barreta',35],[/llesca|pa de motlle|pan de molde/,'llesca',28],[/croissant|magdalena|donut|muffin|napolitana/,'unitat',60],[/proteïna|proteina|whey/,'cacet',30],[/formatget|quesito/,'formatget',15],[/tortet|tortita/,'torteta',8],[/onça|xocolata|chocolate/,'onça',8]];
+function guessUnit(name){
+  const n=norm(name);if(!n)return null;
+  if(/medjool/.test(n))return['dàtil',22];
+  const ks=Object.keys(U);
+  for(const k of ks){const b=norm(k);if(b.length>3&&n.includes(b)){const u=U[k];return[u[0],(u[2]+u[3])/2]}}
+  for(const k of ks){const b=norm(k),w=b.split(' ');if(w.length>1&&w[1].length>3&&n.includes(w[1])&&n.includes(w[0].slice(0,5))){const u=U[k];return[u[0],(u[2]+u[3])/2]}}
+  for(const k of ks){const f=norm(k).split(' ')[0];if(f.length>4&&n.split(' ').includes(f)){const u=U[k];return[u[0],(u[2]+u[3])/2]}}
+  for(const [re,un,g] of UG)if(re.test(n))return[un,g];
+  return null;
+}
+function fillUnit(force){
+  if(!uAuto&&!force)return;const g=guessUnit($('a-n').value);
+  if(g){$('a-un').value=g[0];$('a-ug').value=Math.round(g[1]*10)/10;$('u-hint').textContent=`Sembla que es compta per ${plu(g[0])}: he posat un pes típic. Canvia'l si el paquet diu una altra cosa, o esborra'l si no ho vols.`}
+  else if(force||uAuto){$('a-un').value='';$('a-ug').value='';$('u-hint').textContent='Si es menja per peces o mesures (un dàtil, un got, una cullerada), digues quant pesa una.'}
+}
+$('a-n').addEventListener('input',()=>fillUnit());
+for(const id of ['a-un','a-ug'])$(id).addEventListener('input',()=>{uAuto=false});
+$('tophoto').addEventListener('click',()=>{go('aliments');$('addbox').open=true;try{$('ph-in').click()}catch(e){}});
+async function shrink(file){
+  const img=await createImageBitmap(file);const sc=Math.min(1,1400/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+}
+$('ph-in').addEventListener('change',async e=>{
+  const fs=[...(e.target.files||[])].slice(0,3);e.target.value='';if(!fs.length)return;
+  const stl=$('ph-st');stl.textContent='Llegint la foto…';
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){stl.textContent='Ara mateix no puc llegir fotos aquí. Obre l\'app a Claude amb la sessió iniciada, o omple el formulari a mà.';return}
+  try{
+    const imgs=[];for(const f of fs)imgs.push(await shrink(f));$('ph-img').src=URL.createObjectURL(imgs[imgs.length-1]);$('ph-img').hidden=false;
+    const lim=await sample.limits?.();if(lim&&!lim.images){stl.textContent='Aquesta vista no accepta imatges. Omple el formulari a mà.';return}
+    const PROMPT=`Llegeix la TAULA DE VALORS NUTRICIONALS que surt a la foto (o fotos) d'un producte alimentari.
+Regles:
+- Copia les xifres EXACTAMENT com estan impreses. No estimis, no arrodoneixis, no facis servir el que "sol tenir" aquest tipus de producte.
+- Fes servir la columna "per 100 g" o "per 100 ml". Si només hi ha la columna per porció i l'etiqueta diu quant pesa la porció, converteix-la a 100 g.
+- Si una xifra no es llegeix amb seguretat, posa null. Si no es veu cap taula nutricional, posa un error.
+- "Hidrats de carboni" és el total (no només els sucres). Les fibres van a part.
+Respon NOMÉS amb un objecte JSON:
+{"taula": transcripció literal de les files de la taula, una per línia, amb totes les columnes,
+ "columna": "100g" o "porcio" (la que has fet servir),
+ "nom": nom curt del producte en català amb la marca si es veu (p. ex. "Iogurt grec Danone"),
+ "kcal": kcal per 100 g o null, "kj": kJ per 100 g o null,
+ "proteina": g, "hidrats": g, "sucres": g o null, "greix": g, "fibra": g o null,
+ "unitat_nom": si es menja per peces o mesures, el nom en català i en singular d'una unitat ("galeta", "barreta", "got", "cullerada"...), o null,
+ "unitat_g": pes d'una unitat o porció si l'etiqueta el diu, si no un pes típic; null si unitat_nom és null,
+ "codi_barres": els dígits del codi de barres si es veu a alguna foto, o null,
+ "error": null, o una frase curta en català si no hi ha cap taula nutricional llegible}`;
+    const ask=extra=>sample.json(PROMPT+(extra||''),{images:imgs,modelTier:'complex'});
+    let r=await ask();
+    const fixK=o=>{if(o&&(o.kcal==null||isNaN(+o.kcal))&&+o.kj>0)o.kcal=Math.round(+o.kj/4.184);return o};
+    r=fixK(r);
+    if(r&&!r.error&&!kOk(+r.kcal,+r.proteina,+r.hidrats,+r.greix,+r.fibra)){
+      stl.textContent='Els números no quadraven. Ho torno a llegir amb més cura…';
+      const r2=fixK(await ask(`\n\nATENCIÓ: una lectura anterior donava ${r.kcal} kcal, ${r.proteina} g proteïna, ${r.hidrats} g hidrats i ${r.greix} g greix, i no quadra (4·proteïna + 4·hidrats + 9·greix hauria de donar unes kcal semblants). Torna a llegir la taula xifra per xifra i comprova que fas servir la columna per 100 g.`));
+      if(r2&&!r2.error)r=r2;
+    }
+    if(!r||r.error){stl.textContent=(r&&r.error)||'No he pogut llegir la taula. Fes una foto només de la taula nutricional, de prop, recta i amb llum.';return}
+    const set=(id,v)=>{$(id).value=v==null||v===''||isNaN(+v)?'':String(Math.round(+v*10)/10)};
+    $('a-n').value=String(r.nom||'').slice(0,80);set('a-k',r.kcal);set('a-p',r.proteina);set('a-c',r.hidrats);set('a-f',r.greix);set('a-fi',r.fibra);set('a-s',r.sucres);if(!$('a-bc').value&&r.codi_barres){const b=String(r.codi_barres).replace(/\D/g,'');if(b.length>=8)$('a-bc').value=b}
+    phUnit=+r.unitat_g>0?Math.round(+r.unitat_g*10)/10:0;uAuto=true;fillUnit();
+    if(phUnit){$('a-un').value=String(r.unitat_nom||$('a-un').value||'unitat').toLowerCase().slice(0,30);$('a-ug').value=phUnit;uAuto=false;$('u-hint').textContent=`Es compta per ${plu($('a-un').value)}: revisa el pes d'una.`}
+    phSrc='etiqueta';checkForm();
+    const miss=['a-k','a-p','a-c','a-f'].filter(id=>!$(id).value).length;
+    stl.textContent=(miss?'He llegit l\'etiqueta, però hi ha xifres que no es veien bé: omple les caselles buides. ':'He llegit l\'etiqueta. ')+(r.columna==='porcio'?'Només hi havia valors per porció i els he passat a 100 g. ':'')+'Compara-ho amb el paquet i prem «Desa l\'aliment».';
+    $('a-n').focus();
+  }catch(err){stl.textContent=err&&err.code==='not_granted'?'Cal que donis permís perquè l\'app pugui llegir la foto amb Claude.':err&&err.code==='rate_limited'?'Massa fotos seguides. Espera un moment i torna-ho a provar.':'No he pogut llegir la foto. Torna-ho a provar o omple el formulari a mà.'}
+});
+
+// ---------- Diari ----------
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const mon=s=>{const d=pd(s);return addD(s,-((d.getDay()+6)%7))};
+const today=()=>ymd(new Date());
+const MEALS=['Esmorzar','Dinar','Berenar','Sopar','Snacks'];
+let goals=Object.assign({m:2900,t:0,ph:'def',w:80,pace:360},store.get('cm-goals',{}));
+const refK=()=>goals.t||goals.m, refN=()=>goals.t?'l\'objectiu':'el manteniment';
+const status=k=>{const M=refK(),ph=goals.ph;return{over:!!(k&&M&&(ph==='def'?k>M:ph==='man'?k>M+200:false)),short:!!(k&&M&&(ph==='vol'?k<M:ph==='man'?k<M-200:false))}};
+const tone=v=>goals.ph==='vol'?(v<0?'over':'under'):goals.ph==='man'?(Math.abs(v)<=200?'under':'over'):(v>0?'over':'under');
+let diary=store.get('cm-diary',{}), db=null, uid=null, loaded=false, sw={day:today()};
+function sum(items){const t={k:0,p:0,c:0,f:0,fi:0,s:0};for(const it of items||[])for(const k in t)t[k]+=it[k]||0;return t}
+function drawWeek(){
+  const st0=mon(sw.day), days=[0,1,2,3,4,5,6].map(i=>addD(st0,i)), tot=days.map(d=>sum(diary[d]));
+  const M=goals.m||0,T=goals.t||0;const max=Math.max(1500,M*1.1,T*1.1,...tot.map(t=>t.k));
+  const lines=(M?`<b class="ml" style="bottom:calc(var(--ph)*${(M/max).toFixed(4)})"><span>${fmt(M,0)}</span></b>`:'')+(T?`<b class="ml tg" style="bottom:calc(var(--ph)*${(T/max).toFixed(4)})"><span>${fmt(T,0)}</span></b>`:'');
+  const a=pd(days[0]),b=pd(days[6]);
+  $('sw-t').textContent=`Setmana del ${a.getDate()} ${a.toLocaleDateString('ca-ES',{month:'short'})} al ${b.getDate()} ${b.toLocaleDateString('ca-ES',{month:'short',year:'numeric'})}`;
+  $('sw-d').value=sw.day;
+  $('wk').innerHTML=days.map((d,i)=>{const t=tot[i],h=t.k/max*100,{over,short}=status(t.k),Rf=refK();
+    return `<button type="button" data-day="${d}" aria-pressed="${d===sw.day}" aria-label="${pd(d).toLocaleDateString('ca-ES',{weekday:'long',day:'numeric'})}: ${fmt(t.k,0)} kcal"><span class="v">${t.k?fmt(t.k,0):''}</span><span class="col">${short?`<span class="gh" style="height:${(Rf-t.k)/max*100}%"></span>`:''}${t.k?`<span class="bars" style="height:${h}%;background:${!Rf?'var(--ch)':over||short?'var(--red)':'var(--fa)'}">${over?`<b class="ex" style="height:${(t.k-Rf)/t.k*100}%"></b>`:''}</span>`:''}</span></button>`}).join('')+lines;
+  const DN=['Dl','Dt','Dc','Dj','Dv','Ds','Dg'];
+  const RF=refK();const df=k=>{const v=k-RF;return `<small class="${tone(v)}">${v>0?'+':'−'}${fmt(Math.abs(v),0)}</small>`};
+  $('wkl').innerHTML=days.map((d,i)=>`<span class="${d===today()?'td':''}">${DN[i]}<b>${pd(d).getDate()}</b>${RF&&tot[i].k?df(tot[i].k):''}</span>`).join('');
+  {const x=$('lg-x');x.hidden=!RF;x.className='xs'+(goals.ph==='vol'?' gh':'');x.textContent=goals.ph==='vol'?`El que et falta per arribar a ${refN()}`:goals.ph==='man'?`El que et passes o et falta (més de 200 kcal)`:`El que et passes de ${refN()}`}
+  for(const b of document.querySelectorAll('[data-ph]'))b.setAttribute('aria-pressed',b.dataset.ph===goals.ph);
+  $('lg-m').textContent=M?`Manteniment ${fmt(M,0)} kcal`:'Manteniment';$('lg-m').hidden=!M;$('lg-t').textContent=`Objectiu ${fmt(T,0)} kcal`;$('lg-t').hidden=!T;
+  const lg=tot.filter(t=>t.k>0);
+  if(lg.length){const m=sum(lg),n=lg.length;$('avg').textContent=`${n>1?`Mitjana dels ${n} dies amb registres`:'Només 1 dia amb registres'}: ${fmt(m.k/n,0)} kcal · ${fmt(m.p/n)} g proteïna · ${fmt(m.c/n)} g hidrats · ${fmt(m.f/n)} g greix`;
+    if(RF){const bal=m.k-RF*n;$('avg').innerHTML+=`<p class="cmp">Respecte a ${refN()} (${fmt(RF,0)} kcal), ${n>1?`aquests ${n} dies`:'aquest dia'}: <b class="${tone(bal/n)}">${bal>0?'+':'−'}${fmt(Math.abs(bal),0)} kcal</b> (${bal>0?'per sobre':'per sota'}, ${bal>0?'+':'−'}${fmt(Math.abs(bal/n),0)} kcal al dia de mitjana)</p>`}}
+  else $('avg').textContent='Aquesta setmana encara no hi ha res apuntat.';
+  drawDay();drawAdv();
+}
+const SNK_OLD=[['Plàtan',115,'1 plàtan'],['Iogurt grec',125,'1 iogurt grec'],['Ametlles',30,'un grapat d\'ametlles (30 g)'],['Crema de cacauet',32,'2 cullerades de crema de cacauet'],['Flocs de civada',60,'60 g de flocs de civada'],['Pa integral',60,'2 llesques de pa integral'],['Dàtils',32,'4 dàtils'],['Llet sencera',250,'1 got de llet sencera']];
+let curOff={walk:0,run:0,bike:0,swim:0,d:0};const DLV=['suau','mod','int'];
+function advice(k){
+  const M=refK(),{over,short}=status(k);if(!over&&!short)return '';
+  if(over){const x=k-M,w=goals.w||80;
+    const hm=m=>m>=60?`${Math.floor(m/60)} h ${m%60?m%60+' min':''}`:m+' min';
+    const A=Object.assign({walk:660,bike:18,swim:150,dance:'mod',foot:'rec'},goals.act||{});
+    const lv=x<250?1:x<600?2:3, auto=goals.auto!==false, cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+    const OFF=auto?{1:{walk:60,run:45,bike:-3,swim:20,d:-1},2:{walk:0,run:0,bike:0,swim:0,d:0},3:{walk:-90,run:-30,bike:4,swim:-15,d:1}}[lv]:{walk:0,run:0,bike:0,swim:0,d:0};
+    curOff=OFF;
+    A.walk=cl(A.walk+OFF.walk,360,1500);A.bike=cl(A.bike+OFF.bike,5,50);A.swim=cl(A.swim+OFF.swim,50,360);A.dance=DLV[cl(DLV.indexOf(A.dance)+OFF.d,0,2)];
+    const kpm=met=>Math.max(0.5,(met-1)*3.5*w/200), mins=met=>Math.max(1,Math.round(x/kpm(met)));
+    const mmss=sec=>`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,'0')}`;
+    const interp=(pts,v)=>{if(v<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(v<=pts[i][0]){const[a,b]=[pts[i-1],pts[i]];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}return pts[pts.length-1][1]};
+    const pc=cl((goals.pace||360)+OFF.run,150,1200), rm=mins((0.2*(60000/pc)+3.5)/3.5);
+    const wm=mins((0.1*(60000/A.walk)+3.5)/3.5);
+    const bm=mins(interp([[8,3.5],[14,5.8],[17.5,6.8],[20.5,8],[23.5,10],[27.5,12],[32,15.8]],A.bike));
+    const smet=interp([[80,11],[100,9.8],[120,8.3],[150,6],[180,5]].map(([a,b])=>[a,b]).sort((p,q)=>p[0]-q[0]),A.swim), sm=mins(smet);
+    const DN={suau:3,mod:5,int:7.3}, FT={rec:7,par:10};
+    const dm=mins(DN[A.dance]||5), fm=mins(FT[A.foot]||7);
+    const inp=(k,val,lab)=>`<input class="ain" data-k="${k}" value="${val}" inputmode="decimal" aria-label="${lab}">`;
+    const sel=(k,opts,cur,lab)=>`<select class="ain" data-k="${k}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select>`;
+    const R=[
+      [`Caminar a ${inp('walk',mmss(A.walk),'Ritme caminant en minuts per quilòmetre')} min/km`,wm,` · ${fmt(wm/(A.walk/60),1)} km`,1],
+      [`Córrer a <input id="pace" class="ain" value="${mmss(pc)}" inputmode="decimal" aria-label="El teu ritme en minuts per quilòmetre"> min/km`,rm,` · ${fmt(rm/(pc/60),1)} km`,3],
+      [`Bici a ${inp('bike',fmt(A.bike,0),'Velocitat en bici en km per hora')} km/h`,bm,` · ${fmt(bm/60*A.bike,1)} km`,2],
+      [`Nedar a ${inp('swim',mmss(A.swim),'Ritme nedant en minuts per 100 metres')} min/100 m`,sm,` · ${fmt(sm/(A.swim/60)*100,0)} m`,2]];
+    const TIP=['','Són poques calories: amb una activitat tranquil·la ja en tens prou.','Una sessió moderada ho compensa bé.','Són moltes calories: el que crema més ràpid és córrer. També ho pots repartir en dos o tres dies.'];
+    R.sort((a,b)=>Math.abs(a[3]-lv)-Math.abs(b[3]-lv)||a[1]-b[1]);
+    return `<div class="adv"><h4>Idees per compensar les ${fmt(x,0)} kcal de més</h4><p class="cmp">${TIP[lv]}</p><label class="auto"><input type="checkbox" id="auto"${auto?' checked':''}> Ajusta els ritmes a les calories que et sobren</label><ul>${R.map(([l,m,e,L])=>`<li class="run${L===lv?' rec':''}"><span>${l}${L===lv?'<em class="tag">Recomanat</em>':''}</span><b>${hm(m)}${e?` <small>${e}</small>`:''}</b></li>`).join('')}</ul>
+<p class="note">Temps aproximat per a ${fmt(w)} kg, comptant només el que cremes de més respecte a estar quiet. Un dia per sobre no passa res: el que compta és la mitjana de la setmana. També ho pots repartir menjant ${fmt(Math.round(x/2/50)*50,0)} kcal menys els dos dies següents.</p></div>`}
+  const x=M-k;
+  const lv=x<250?1:x<600?2:3;
+  const TIERS={1:[['Plàtan',115,'1 plàtan'],['Poma',160,'1 poma'],['Iogurt grec',125,'1 iogurt grec'],['Dàtils',32,'4 dàtils'],['Llet sencera',250,'1 got de llet sencera'],['Pa integral',30,'1 llesca de pa integral']],
+    2:[['Ametlles',30,'un grapat d\'ametlles (30 g)'],['Crema de cacauet',32,'2 cullerades de crema de cacauet'],['Flocs de civada',60,'60 g de flocs de civada'],['Pa integral',60,'2 llesques de pa integral'],['Iogurt grec',125,'1 iogurt grec'],['Plàtan',115,'1 plàtan']],
+    3:[['Nous',50,'50 g de nous'],['Crema de cacauet',48,'3 cullerades de crema de cacauet'],['Flocs de civada',100,'100 g de flocs de civada'],['Llet sencera',400,'2 gots de llet sencera'],['Xocolata negra 70-85%',30,'30 g de xocolata negra'],["Oli d'oliva",13,'1 cullerada d\'oli d\'oliva (al plat)'],['Dàtils',64,'8 dàtils']]};
+  const mk=([n,g,lab])=>{const f=all().find(i=>i.n===n);return f&&{lab,k:Math.round(f.k*g/100),p:f.p*g/100}};
+  const P=TIERS[lv].map(mk).filter(Boolean);
+  const TIPF=['','Et falta poc: amb un mos lleuger n\'hi ha prou.','Et falta una mica: un berenar amb fruits secs o civada ho arregla.','Et falta molt: tira d\'aliments densos en calories, que ocupen poc i no et deixen tan ple.'];
+  const bat=lv===3?[['Llet sencera',300,''],['Plàtan',115,''],['Flocs de civada',60,''],['Crema de cacauet',32,'']].map(mk).filter(Boolean):[];
+  const batK=bat.reduce((a,b)=>a+b.k,0),batP=bat.reduce((a,b)=>a+b.p,0);
+  // combinació senzilla: anar sumant porcions de més a menys calòriques fins arribar-hi
+  const combo=[];let acc=0;for(const it of P.slice().sort((a,b)=>b.k-a.k)){if(acc>=x)break;if(acc+it.k<=x+Math.max(50,x*0.25)||!combo.length){combo.push(it);acc+=it.k}}
+  if(acc<x)for(const it of P.slice().sort((a,b)=>a.k-b.k)){if(acc>=x)break;if(!combo.includes(it)){combo.push(it);acc+=it.k}}
+  return `<div class="adv"><h4>Idees per arribar a les ${fmt(x,0)} kcal que et falten</h4>
+<p class="cmp">${TIPF[lv]}</p>
+${batK?`<p class="cmp"><b>Batut casolà</b>: 300 ml de llet sencera + 1 plàtan + 60 g de civada + 2 cullerades de crema de cacauet <b>≈ ${fmt(batK,0)} kcal</b> <small>· ${fmt(batP,0)} g prot.</small></p>`:''}
+<p class="cmp">${batK?'O bé':'Per exemple'}: ${combo.map(c=>c.lab).join(' + ')} <b>≈ ${fmt(acc,0)} kcal</b></p>
+<ul>${P.map(c=>`<li><span>${c.lab.charAt(0).toUpperCase()+c.lab.slice(1)}</span><b>${fmt(c.k,0)} kcal <small>· ${fmt(c.p)} g prot.</small></b></li>`).join('')}</ul>
+<p class="note">Tria les porcions que et vinguin de gust fins a sumar-hi. Si et passa sovint, potser et va millor afegir un berenar fix.</p></div>`;
+}
+function drawDay(){
+  const d=sw.day, items=diary[d]||[], t=sum(items), kp=t.p*4,kc=t.c*4,kf=t.f*9,kt=kp+kc+kf||1,pct=v=>Math.round(v/kt*100);
+  const long=pd(d).toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const groups=MEALS.map(m=>[m,items.map((it,i)=>[it,i]).filter(a=>a[0].meal===m)]).filter(g=>g[1].length);
+  $('dd').innerHTML=`<div><h3>${long.charAt(0).toUpperCase()+long.slice(1)}</h3>${groups.length?groups.map(([m,l])=>`<h4>${m} · ${fmt(sum(l.map(a=>a[0])).k,0)} kcal</h4><ul>${l.map(([it,i])=>`<li><span>${esc(it.n)}<br><small>${fmt(it.g,0)} g · P ${fmt(it.p)} · H ${fmt(it.c)} · G ${fmt(it.f)}</small></span><span>${fmt(it.k,0)} kcal</span><button type="button" data-dx="${i}" aria-label="Esborra ${esc(it.n)}">✕</button></li>`).join('')}</ul>`).join(''):'<p class="note">Aquest dia no hi ha res apuntat. Fes el plat a dalt i guarda\'l al diari.</p>'}</div>
+<div class="tot"><div class="kc"><span>Total del dia</span><b>${fmt(t.k,0)} kcal</b></div>
+${refK()&&t.k?`<p class="cmp">${goals.t?'Objectiu':'Manteniment'} ${fmt(refK(),0)} kcal: <b class="${tone(t.k-refK())}">${t.k>refK()?'+':'−'}${fmt(Math.abs(t.k-refK()),0)} kcal</b> ${t.k>refK()?'per sobre':'per sota'}${goals.t&&goals.m?` · manteniment ${fmt(goals.m,0)}: ${t.k>goals.m?'+':'−'}${fmt(Math.abs(t.k-goals.m),0)}`:''}</p>`:''}
+<div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
+<p class="legend">Proteïna ${pct(kp)}% · hidrats ${pct(kc)}% · greix ${pct(kf)}% de les calories</p>
+<div class="rows"><div><b>Proteïna</b><em>${fmt(t.p)} g</em></div><div><b>Hidrats de carboni</b><em>${fmt(t.c)} g</em></div><div class="sub"><b>dels quals sucres</b><em>${fmt(t.s)} g</em></div><div><b>Greix</b><em>${fmt(t.f)} g</em></div><div><b>Fibra</b><em>${fmt(t.fi)} g</em></div></div></div>`;
+}
+async function saveDay(d,items){
+  if(items.length)diary[d]=items;else delete diary[d];
+  store.set('cm-diary',diary);drawWeek();
+  if(!db)return;
+  const ref=db.doc(`data/users/${uid}/lists/days/${d}`);
+  try{if(items.length)await ref.set({date:d,meals:items});else await ref.delete()}catch(e){$('sw-st').textContent='No s\'ha pogut guardar al compte. Torna-ho a provar.'}
+}
+async function putCustom(it){custom.unshift(it);store.set('cm-custom',custom);if(db)try{await db.doc(`data/users/${uid}/lists/custom/${it.id}`).set(it)}catch(e){}}
+async function delCustom(id){custom=custom.filter(c=>c.id!==id);store.set('cm-custom',custom);if(db)try{await db.doc(`data/users/${uid}/lists/custom/${id}`).delete()}catch(e){}}
+$('sv-d').value=today();
+$('g-m').value=goals.m||'';$('g-t').value=goals.t||'';$('g-w').value=goals.w||'';
+function saveGoals(){store.set('cm-goals',goals);drawWeek();if(db)db.doc(`data/users/${uid}/lists/settings/goals`).set(goals).catch(()=>{})}
+document.querySelector('.phase').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){goals.ph=b.dataset.ph;saveGoals()}});
+$('g-m').addEventListener('change',e=>{goals.m=Math.max(0,parseFloat(e.target.value)||0);saveGoals()});
+$('g-w').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0){goals.w=v;saveGoals()}});
+$('g-t').addEventListener('change',e=>{goals.t=Math.max(0,parseFloat(e.target.value)||0);saveGoals()});
+{const h=new Date().getHours();$('sv-m').value=h<11?'Esmorzar':h<16?'Dinar':h<19?'Berenar':'Sopar'}
+$('sv-go').addEventListener('click',()=>{
+  if(!plate.length){$('pl-msg').textContent='Primer afegeix algun ingredient al plat.';return}
+  const d=$('sv-d').value||today(), meal=$('sv-m').value, at=Date.now();
+  const add=plate.map(it=>{const x=all().find(i=>i.id===it.id);if(!x)return null;const m=it.g/100,r=v=>v==null?0:Math.round(v*m*10)/10;return{n:x.n,g:it.g,meal,at,k:Math.round(x.k*m),p:r(x.p),c:r(x.c),f:r(x.f),fi:r(x.fi),s:r(x.s)}}).filter(Boolean);
+  saveDay(d,(diary[d]||[]).concat(add));
+  plate=[];savePlate();sw.day=d;drawWeek();go('diari');
+  $('pl-msg').textContent=`Guardat al diari: ${meal.toLowerCase()} del ${pd(d).toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'})}.`;
+});
+$('wk').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){sw.day=b.dataset.day;sw.adv=false;drawWeek()}});
+function drawAdv(){
+  const k=sum(diary[sw.day]).k,{over,short}=status(k);
+  if(!over&&!short){$('advb').innerHTML='';return}
+  const dn=pd(sw.day).toLocaleDateString('ca-ES',{weekday:'long'});
+  $('advb').innerHTML=`<button type="button" id="adv-t" aria-expanded="${!!sw.adv}" aria-label="${over?'Idees per compensar-ho':'Idees per arribar-hi'} (${dn})" title="Recomanacions"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>${sw.adv?advice(k):''}`;
+}
+$('advb').addEventListener('change',e=>{
+  const el=e.target;if(el.id==='auto'){goals.auto=el.checked;saveGoals();return}
+  if(!el.classList.contains('ain'))return;
+  const ms=v=>{const m=String(v).trim().match(/^(\d{1,2})(?:[:'.,](\d{1,2}))?$/);return m?(+m[1])*60+(+(m[2]||0)):0};
+  const k=el.id==='pace'?'pace':el.dataset.k, A=Object.assign({},goals.act||{});let ok=false;
+  const o=curOff,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+  // el que escrius és el ritme d'aquest cas; guardo el teu ritme "normal" restant-hi l'ajust automàtic
+  if(k==='pace'){const v=ms(el.value);if(v>=150&&v<=1200){goals.pace=cl(v-o.run,150,1200);ok=true}}
+  else if(k==='walk'){const v=ms(el.value);if(v>=360&&v<=1500){A.walk=cl(v-o.walk,360,1500);ok=true}}
+  else if(k==='swim'){const v=ms(el.value);if(v>=50&&v<=360){A.swim=cl(v-o.swim,50,360);ok=true}}
+  else if(k==='bike'){const v=parseFloat(String(el.value).replace(',','.'));if(v>=5&&v<=50){A.bike=cl(v-o.bike,5,50);ok=true}}
+  else if(k==='dance'){A.dance=DLV[cl(DLV.indexOf(el.value)-o.d,0,2)];ok=true}
+  else if(k==='foot'){A.foot=el.value;ok=true}
+  if(ok){if(k!=='pace')goals.act=A;saveGoals()}else drawAdv();
+});
+$('advb').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pace')e.target.blur()});
+$('advb').addEventListener('click',e=>{if(e.target.closest('#adv-t')){sw.adv=!sw.adv;drawAdv()}});
+$('dd').addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){const l=(diary[sw.day]||[]).slice();l.splice(+b.dataset.dx,1);saveDay(sw.day,l)}});
+$('sw-p').addEventListener('click',()=>{sw.day=addD(sw.day,-7);drawWeek()});
+$('sw-n').addEventListener('click',()=>{sw.day=addD(sw.day,7);drawWeek()});
+$('sw-today').addEventListener('click',()=>{sw.day=today();drawWeek()});
+$('sw-d').addEventListener('change',e=>{if(e.target.value){sw.day=e.target.value;drawWeek()}});
+
+function connect(){
+  $('sw-st').textContent='El diari es guarda en aquest navegador. Fes-ne una còpia de tant en tant a «Les meves dades».';$('sv-go').disabled=false;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+
+// ---------- Exportar / importar dades ----------
+const dump=()=>JSON.stringify({app:'calories-macros',v:1,at:new Date().toISOString(),diary,custom,goals,plate});
+function dInfo(){const n=Object.keys(diary).length;$('d-info').textContent=`Tens ${n} ${n===1?'dia':'dies'} al diari i ${custom.length} ${custom.length===1?'aliment teu':'aliments teus'}.`+(' Fes-ne una còpia de tant en tant: les dades es guarden només en aquest navegador.')}
+$('dbox').addEventListener('toggle',()=>{if($('dbox').open)dInfo()});
+$('d-copy').addEventListener('click',async()=>{const t=dump(),ta=$('d-txt');ta.value=t;ta.hidden=false;
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{ta.select();ok=document.execCommand('copy')}catch(e2){}}
+  ta.select();$('d-msg').textContent=ok?'Copiat! Ara enganxa-ho a la nova app (Diari › Les meves dades › Importa).':'No s\'ha pogut copiar sol: mantén premut el text de sota, tria «Seleccionar-ho tot» i «Copiar».'});
+$('d-dl').addEventListener('click',()=>{const b=new Blob([dump()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`calories-macros-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('d-msg').textContent='Còpia descarregada.'});
+function importData(txt){
+  let o;try{o=JSON.parse(String(txt).trim())}catch(e){$('d-msg').textContent='Aquest text no són dades de l\'app. Comprova que l\'has enganxat sencer.';return}
+  if(!o||o.app!=='calories-macros'){$('d-msg').textContent='Aquest text no són dades de l\'app.';return}
+  let nd=0,ni=0,nc=0;
+  for(const [d,items] of Object.entries(o.diary||{})){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Array.isArray(items))continue;
+    const cur=diary[d]||[],seen=new Set(cur.map(x=>JSON.stringify(x)));const add=items.filter(x=>x&&x.n&&!seen.has(JSON.stringify(x)));
+    if(add.length){if(!diary[d])nd++;ni+=add.length;diary[d]=cur.concat(add)}}
+  for(const c of (o.custom||[]))if(c&&c.id&&c.n&&!custom.some(x=>x.id===c.id)){custom.push(c);nc++}
+  custom.sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  if(o.goals&&typeof o.goals==='object'){goals=Object.assign({},goals,o.goals);$('g-m').value=goals.m||'';$('g-t').value=goals.t||'';$('g-w').value=goals.w||''}
+  if(!plate.length&&Array.isArray(o.plate)&&o.plate.length){plate=o.plate;savePlate()}
+  store.set('cm-diary',diary);store.set('cm-custom',custom);store.set('cm-goals',goals);
+  $('d-in').value='';render();drawPlate();drawWeek();dInfo();
+  $('d-msg').textContent=`Fet! He importat ${ni} ${ni===1?'aliment':'aliments'} del diari (${nd} ${nd===1?'dia nou':'dies nous'}), ${nc} ${nc===1?'aliment teu':'aliments teus'} i els teus objectius.`;
+}
+$('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$('d-msg').textContent='Primer enganxa les dades o tria un arxiu.';return}importData(t)});
+$('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
+
+// mode clar/fosc
+const isDark=()=>{const m=document.documentElement.dataset.mode,t=document.documentElement.dataset.theme;return m?m==='dark':t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)};
+// la icona mostra el mode al qual canviaràs
+const syncMode=()=>document.documentElement.classList.toggle('dk',!isDark());
+$('mode').addEventListener('click',()=>{const m=isDark()?'light':'dark';document.documentElement.dataset.mode=m;try{localStorage.setItem('cm-mode',m)}catch(e){}syncMode()});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncMode)}catch(e){}
+new MutationObserver(syncMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+syncMode();
+const VIEWS=['aliments','plat','diari'];
+function show(v){if(!VIEWS.includes(v))v='aliments';for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;for(const a of document.querySelectorAll('[data-tab]'))a.toggleAttribute('aria-current',false),a.dataset.tab===v&&a.setAttribute('aria-current','page');window.scrollTo(0,0)}
+function go(v){if(location.hash!=='#'+v){try{location.hash=v}catch(e){}}show(v)}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a){e.preventDefault();go(a.dataset.tab)}});
+show(location.hash.slice(1));
+render();drawPlate();drawWeek();connect();
+$('q').focus({preventScroll:true});
+}
+</script>
+</body>
+</html>
