@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--kr:light-dark(#e8dac2,#221c15);--pk:light-dark(#d4a29a,#c0938b);--tq:light-dark(#3f8f89,#6bb5ae);--oc:#c99a3b;--lb:light-dark(#faf5ec,#16130f);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
+:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--kr:light-dark(#e8dac2,#221c15);--pk:light-dark(#d4a29a,#c0938b);--tq:light-dark(#3f8f89,#6bb5ae);--oc:#c99a3b;--lb:light-dark(#eee4d3,#1f1914);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -186,7 +186,7 @@ select.ain{width:auto;max-width:150px}
 @media(max-width:480px){.tabs a{flex-direction:column;font-size:14px}}
 [data-view][hidden]{display:none!important}
 #sbox{padding-block:22px 4px;border-bottom:1px solid var(--line)}
-body:has(#sbox:not([hidden])){background:var(--kr)}
+#sbox{background:var(--kr)}
 #sbox p{margin:0 0 14px;max-width:60ch;color:var(--ink)}
 #toast{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600;max-width:720px}
 label.iconb{cursor:pointer}label.iconb:focus-within{outline:3px solid #d9b45a;outline-offset:2px}
@@ -340,7 +340,7 @@ footer a{color:var(--tq)!important}
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 13.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 14.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1130,7 +1130,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=13;
+const APPV=14;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
