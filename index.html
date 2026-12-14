@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--kr:light-dark(#e8dac2,#221c15);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
+:root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--kr:light-dark(#e8dac2,#221c15);--pk:light-dark(#d4a29a,#c0938b);--tq:light-dark(#3f8f89,#6bb5ae);--oc:#c99a3b;--lb:light-dark(#faf5ec,#16130f);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html:root[data-mode=light]{color-scheme:light}html:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -127,8 +127,8 @@ form button{grid-column:1/-1;font:inherit;font-weight:600;min-height:48px;border
 .over{color:var(--red)}.under{color:var(--fa)}
 .adv{margin:12px 0 0;padding:14px;border:2px solid var(--ink);border-radius:10px;background:var(--card)}
 #advb{margin-top:14px}
-#adv-t{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:99px;border:2px solid var(--br);background:none;color:var(--br);cursor:pointer}
-#adv-t[aria-expanded=true]{background:var(--br);color:#fff}
+#adv-t{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:99px;border:2px solid var(--tq);background:none;color:var(--tq);cursor:pointer}
+#adv-t[aria-expanded=true]{background:var(--tq);color:#fff}
 .adv h4{margin:0 0 6px;font-size:17px}
 .adv ul{list-style:none;margin:0;padding:0}
 .adv li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -191,7 +191,7 @@ body:has(#sbox:not([hidden])){background:var(--kr)}
 #toast{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600;max-width:720px}
 label.iconb{cursor:pointer}label.iconb:focus-within{outline:3px solid #d9b45a;outline-offset:2px}
 .tolink.cam{min-width:52px;justify-content:center;gap:6px;padding:6px 12px;margin-right:4px}
-#pl-badge{font-size:14px}#pl-badge:empty{display:none}
+#pl-badge{font-size:12px;font-weight:700;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--pk);color:#3a2420;text-align:center}#pl-badge:empty{display:none}
 .photo{display:grid;gap:8px;margin:10px 0 6px;padding:14px;border:2px dashed var(--br);border-radius:10px}
 .photo label.pbtn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;background:var(--br);color:#fff;font-weight:600;cursor:pointer}
 .photo input{position:absolute;width:1px;height:1px;opacity:0}
@@ -245,6 +245,16 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 #ltog[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
 #ltog[hidden],#list[hidden],#count[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#ltog::after{transition:none}}
+main[data-view=aliments]{position:relative;isolation:isolate}
+main[data-view=aliments]::before{content:"";position:absolute;inset:0 -100vmax;background:var(--lb);z-index:-1}
+main[data-view=aliments]{overflow-x:clip}
+#list>li>button:hover{background:light-dark(#f7e9e5,#2a201c)}
+#list>li>button[aria-current=true]{background:light-dark(#f5e1dc,#30221f);box-shadow:inset 4px 0 0 var(--pk)}
+#ltog{border-color:var(--hd)}#ltog::after{border-color:var(--oc)}
+#toast{border-left:4px solid var(--tq)}
+#sbox h2 svg{color:var(--oc)}#plat h2 svg{color:var(--pk)}#sw h2 svg{color:var(--tq)}
+footer a{color:var(--tq)!important}
+.tabs a[aria-current=page] svg{color:var(--oc)}
 </style>
 </head>
 <body>
@@ -330,7 +340,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 <div class="stop"><span>Escaneja el codi de barres</span><button type="button" class="x" id="sc-x" aria-label="Tanca l'escàner">✕</button></div>
 <div class="sbar"><p id="sc-st">Apunta la càmera al codi de barres, dins del requadre.</p><button type="button" class="ph" id="sc-ph">Fes una foto en lloc d'escanejar</button></div>
 </div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 12.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 13.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1120,7 +1130,7 @@ $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
 // ---------- Actualització automàtica ----------
-const APPV=12;
+const APPV=13;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
