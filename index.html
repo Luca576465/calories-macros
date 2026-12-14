@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calories">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Bangers&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4ede1,#1b1712);--ink:light-dark(#33261c,#f0e6d8);--soft:light-dark(#7a6552,#b5a28c);--line:light-dark(#dccdb5,#3b3127);--hd:light-dark(#6b4a32,#4e3726);--kr:light-dark(#e8dac2,#221c15);--pk:light-dark(#d4a29a,#c0938b);--tq:light-dark(#7a9169,#a5b997);--oc:#c99a3b;--lb:light-dark(#eee4d3,#1f1914);--br:light-dark(#3f5636,#56703f);--red:light-dark(#b3532f,#d0714c);--pr:#b8603a;--ch:#c99a3b;--fa:#6f8a3f;--card:light-dark(#fffaf2,#241e17);--hov:light-dark(#ebdfcb,#2f271e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -293,6 +293,20 @@ header .top{justify-content:flex-end}
 .cgo{width:100%;margin-top:14px;font:inherit;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--br);color:#fff;cursor:pointer}
 #calc-b svg{color:var(--hd)}
 #tophoto{display:none!important}
+.rst{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;font-size:14px;color:var(--soft);cursor:pointer}
+.rst input{width:20px;height:20px;accent-color:var(--red)}
+#roast{position:relative;min-height:0}
+#roast .bb{position:relative;margin:4px 0 18px;padding:12px 14px 12px;background:#fffdf6;color:#1d140e;border:3px solid #1d140e;border-radius:18px;box-shadow:4px 4px 0 #1d140e;transform:rotate(-1.5deg);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+#roast .bb.ok{transform:rotate(1.2deg)}
+#roast .bb::after,#roast .bb::before{content:"";position:absolute;left:var(--tx);border:solid transparent}
+#roast .bb::before{bottom:-21px;margin-left:-14px;border-width:18px 14px 0;border-top-color:#1d140e}
+#roast .bb::after{bottom:-14px;margin-left:-10px;border-width:13px 10px 0;border-top-color:#fffdf6}
+#roast .bb b{display:block;font:400 26px/1 Bangers,Archivo,sans-serif;letter-spacing:.04em;color:var(--red)}
+#roast .bb.ok b{color:var(--fa)}
+#roast .bb p{margin:6px 0 0;font-size:16px;line-height:1.35;font-weight:600}
+#roast .bb button{position:absolute;top:4px;right:4px;min-width:40px;min-height:40px;border:0;background:none;color:#1d140e;font-size:18px;cursor:pointer}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#roast .bb{animation:none}}
 </style>
 </head>
 <body>
@@ -354,8 +368,9 @@ header .top{justify-content:flex-end}
 <section id="sw" class="band" data-view="diari"><div class="wrap">
 <h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg> El meu diari</h2>
 <div class="swh"><strong id="sw-t"></strong><button type="button" id="sw-p" aria-label="Setmana anterior">‹ Anterior</button><button type="button" id="sw-today">Avui</button><button type="button" id="sw-n" aria-label="Setmana següent">Següent ›</button><input type="date" id="sw-d" aria-label="Ves a una data"></div>
-<div class="phase" role="group" aria-label="Fase"><span>Fase</span><button type="button" data-ph="def">Dèficit</button><button type="button" data-ph="man">Manteniment</button><button type="button" data-ph="vol">Volum</button></div>
+<div class="phase" role="group" aria-label="Fase"><span>Fase</span><button type="button" data-ph="def">Dèficit</button><button type="button" data-ph="man">Manteniment</button><button type="button" data-ph="vol">Volum</button><label class="rst"><input type="checkbox" id="roast-on"> Mode bronca</label></div>
 <div class="goals2"><label>Manteniment <input type="number" id="g-m" min="0" step="50" inputmode="numeric" aria-label="Calories de manteniment per dia"> kcal/dia</label><label>Objectiu <input type="number" id="g-t" min="0" step="50" inputmode="numeric" placeholder="opcional" aria-label="Objectiu de calories per dia"> kcal/dia</label><label>Pes <input type="number" id="g-w" min="30" step="0.5" inputmode="decimal" aria-label="El teu pes en kg"> kg</label></div>
+<div id="roast" aria-live="polite"></div>
 <div class="wk" id="wk"></div>
 <div class="wkl" id="wkl"></div>
 <div class="lg"><span style="--c:var(--fa)">Dia dins de l'objectiu</span><span style="--c:var(--red)">Dia fora de l'objectiu</span><span class="ln" id="lg-m">Manteniment</span><span class="ln tg" id="lg-t" hidden>Objectiu</span><span class="xs" id="lg-x" hidden></span></div>
@@ -396,7 +411,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="c-go">Posa-ho com a manteniment al diari</button>
 <p class="note" id="c-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 27.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 28.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1187,7 +1202,7 @@ function drawWeek(){
   if(lg.length){const m=sum(lg),n=lg.length;$('avg').textContent=`${n>1?`Mitjana dels ${n} dies amb registres`:'Només 1 dia amb registres'}: ${fmt(m.k/n,0)} kcal · ${fmt(m.p/n)} g proteïna · ${fmt(m.c/n)} g hidrats · ${fmt(m.f/n)} g greix`;
     if(RF){const bal=m.k-RF*n;$('avg').innerHTML+=`<p class="cmp">Respecte a ${refN()} (${fmt(RF,0)} kcal), ${n>1?`aquests ${n} dies`:'aquest dia'}: <b class="${tone(bal/n)}">${bal>0?'+':'−'}${fmt(Math.abs(bal),0)} kcal</b> (${bal>0?'per sobre':'per sota'}, ${bal>0?'+':'−'}${fmt(Math.abs(bal/n),0)} kcal al dia de mitjana)</p>`}}
   else $('avg').textContent='Aquesta setmana encara no hi ha res apuntat.';
-  drawDay();drawAdv();
+  drawDay();drawAdv();if(typeof drawRoast==='function'&&window.__roOk)drawRoast();
 }
 const SNK_OLD=[['Plàtan',115,'1 plàtan'],['Iogurt grec',125,'1 iogurt grec'],['Ametlles',30,'un grapat d\'ametlles (30 g)'],['Crema de cacauet',32,'2 cullerades de crema de cacauet'],['Flocs de civada',60,'60 g de flocs de civada'],['Pa integral',60,'2 llesques de pa integral'],['Dàtils',32,'4 dàtils'],['Llet sencera',250,'1 got de llet sencera']];
 let curOff={walk:0,run:0,bike:0,swim:0,d:0};const DLV=['suau','mod','int'];
@@ -1339,6 +1354,32 @@ function importData(txt){
 $('d-imp').addEventListener('click',()=>{const t=$('d-in').value;if(!t.trim()){$('d-msg').textContent='Primer enganxa les dades o tria un arxiu.';return}importData(t)});
 $('d-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
 
+// ---------- Mode bronca: l'app perd la paciència ----------
+const RO={
+ over:[["{d} kcal de més. Poc, però jo ho he vist. I me'n recordaré.","Gairebé, crack. Però «gairebé» no surt a la bàscula.","Per {d} kcal t'has carregat el dèficit. Era la galeta d'abans, oi? Ho sé tot.","Ui, ui, ui… {d} kcal. No ho diré a ningú. Bé, potser a la bàscula."],
+  ["{d} kcal de més?! Jo aquí comptant cada gram i tu a la teva. Increïble.","Molt bé, campió. Avui has fet dèficit… de vergonya.","Estic programada per ajudar-te, no per fer miracles. {d} kcal de més, home.","Els abdominals es fan a la cuina, i avui la cuina tancava per vacances.","Tant gimnàs per després regalar-te {d} kcal. Ets el meu projecte més difícil."],
+  ["{d} KCAL DE MÉS. Necessito seure. No puc, sóc una app, però ho necessito.","Has confós «dèficit» amb «bufet lliure». Passa sovint. A tu, massa sovint.","Avui no t'has passat de calories, t'has passat de frenada. {d} kcal, senyor.","Felicitats! Has desbloquejat l'assoliment «Volum sense voler».","Inútil? No, inútil no… Però {d} kcal de més, tio. Què vols que et digui."]],
+ short:[["Et falten {d} kcal. Un plàtan i callo. Literalment.","Quasi, però els músculs no creixen amb «quasi».","{d} kcal per sota. Un iogurt, home, que no et demano tant."],
+  ["{d} kcal per sota. Vols créixer o vols fer la fotosíntesi?","Tant de gimnàs per menjar com un ocellet. Els bíceps estan plorant.","Volum, he dit. No «volum baixet». {d} kcal perdudes pel camí.","Els teus músculs han demanat el llibre de reclamacions."],
+  ["{d} KCAL PER SOTA. Això no és volum, és dieta de model. Menja, desgraciat!","Si no menges, les teves sèries són una donació al gimnàs.","Avui has fet volum… d'excuses. Et falten {d} kcal."]],
+ ok:["Ho has clavat. No m'hi acostumis, eh.","Objectiu complert. Gairebé m'emociono. Gairebé.","Bé. Molt bé. Ara no la caguis demà.","Avui no tinc res a dir-te. I això em fa ràbia.","Dia perfecte. M'has deixat sense feina."]};
+const RH={over:['EH, TU!','PERÒ QUÈ…?!','NO, NO I NO.','COM?!'],short:['EH, TU!','MENJA!','ON VAS, OCELLET?'],ok:['VAJA, VAJA…','MIRA QUI HI HA…']};
+let roastHide='';
+function drawRoast(){
+  const el=$('roast');$('roast-on').checked=goals.roast!==false;
+  const d=sw.day,k=sum(diary[d]).k,R=refK();
+  if(goals.roast===false||!k||!R||roastHide===d){el.innerHTML='';return}
+  const {over,short}=status(k);if(short&&d===today()){el.innerHTML='';return}
+  const kind=over?'over':short?'short':'ok',gap=Math.abs(k-R),tier=gap<250?0:gap<600?1:2;
+  let hs=0;for(const ch of d)hs=(hs*31+ch.charCodeAt(0))>>>0;
+  const pool=kind==='ok'?RO.ok:RO[kind][tier],txt=pool[hs%pool.length].replace('{d}',fmt(Math.round(gap),0)),hd=RH[kind][(hs>>3)%RH[kind].length];
+  const i=(pd(d).getDay()+6)%7;
+  el.innerHTML=`<div class="bb${kind==='ok'?' ok':''}" style="--tx:${((i+.5)/7*100).toFixed(1)}%"><b>${hd}</b><p>${esc(txt)}</p><button type="button" id="roast-x" aria-label="Fes-la callar">✕</button></div>`;
+}
+$('roast').addEventListener('click',e=>{if(e.target.closest('#roast-x')){roastHide=sw.day;drawRoast()}});
+$('roast-on').addEventListener('change',e=>{goals.roast=e.target.checked;roastHide='';saveGoals()});
+window.__roOk=1;drawRoast();
+
 // ---------- Calculadora de manteniment ----------
 const CD={sx:'h',age:22,h:183,w:80,bf:'',neat:'1.3',gd:5,gm:75,fh:1};
 let cIn=Object.assign({},CD,store.get('cm-calc',{}));
@@ -1373,7 +1414,7 @@ $('c-go').addEventListener('click',()=>{
 });
 
 // ---------- Actualització automàtica ----------
-const APPV=27;
+const APPV=28;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
