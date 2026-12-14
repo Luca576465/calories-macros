@@ -225,7 +225,6 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;color:var(--soft
 .drow .pri{background:var(--br);color:#fff;border-color:var(--br)}
 .drow input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .dbox h4{margin:18px 0 0;font-size:16px}
-#tophoto,#photo{display:none!important}
 #scan{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}
 #scan[hidden]{display:none}
 #scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -293,6 +292,7 @@ header .top{justify-content:flex-end}
 .cres li:last-child{border-bottom:0}
 .cgo{width:100%;margin-top:14px;font:inherit;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--br);color:#fff;cursor:pointer}
 #calc-b svg{color:var(--hd)}
+#tophoto{display:none!important}
 </style>
 </head>
 <body>
@@ -318,8 +318,8 @@ header .top{justify-content:flex-end}
 <ul id="list"></ul>
 <details id="addbox">
 <summary>No el trobes? Afegeix-lo tu</summary>
-<div class="photo" id="photo"><label class="pbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>&nbsp;Fes una foto de l'etiqueta<input type="file" id="ph-in" accept="image/*" multiple></label>
-<p id="ph-st" class="note">Fotografia la taula nutricional del paquet, de prop i recta. Si vols, tria també una foto del davant per al nom (fins a 3 fotos). Omplo el formulari sol i tu només has de revisar-lo i desar-lo.</p><img id="ph-img" alt="" hidden></div>
+<div class="photo" id="photo"><label class="pbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>&nbsp;Fes una foto de l'etiqueta<input type="file" id="ph-in" accept="image/*"></label>
+<p id="ph-st" class="note">Fotografia només la taula nutricional del paquet, de prop, recta i amb bona llum. El mòbil llegeix les xifres i omple el formulari: revisa-les sempre abans de desar.</p><img id="ph-img" alt="" hidden></div>
 <form id="add">
 <label class="wide">Nom<input id="a-n" required placeholder="p. ex. Iogurt de la marca X"></label>
 <label>Kcal / 100 g<input id="a-k" type="number" step="any" min="0" required inputmode="decimal"></label>
@@ -396,7 +396,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="c-go">Posa-ho com a manteniment al diari</button>
 <p class="note" id="c-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL). Versió 26.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 27.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -924,6 +924,70 @@ $('add').addEventListener('submit',e=>{
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=!t}
 let zxP=null;
 const loadZX=()=>zxP||(zxP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=()=>ok(window.ZXing);sc.onerror=ko;document.head.appendChild(sc)}));
+
+// ---------- Lectura de l'etiqueta al mòbil (OCR, sense Claude) ----------
+let tsP=null;
+const loadTS=()=>tsP||(tsP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>ok(window.Tesseract);sc.onerror=()=>{tsP=null;ko()};document.head.appendChild(sc)}));
+function parseLabel(txt){
+  const L=String(txt).split(/\n+/).map(l=>norm(l).replace(/[|]/g,' ').replace(/(\d)\s*[.,]\s+(\d)/g,'$1,$2'));
+  // primer valor de la línia; l'OCR sovint llegeix la «g» com un «9» enganxat (6,59 = 6,5 g)
+  const first=t=>{const m=t.match(/<?\s*(\d+(?:[.,]\d+)?)(\s*g\b)?/);if(!m)return null;let s=m[1];if(!m[2]&&/9$/.test(s)&&s.replace(/\D/g,'').length>=2)s=s.slice(0,-1);return parseFloat(s.replace(/[.,]$/,'').replace(',','.'))};
+  const find=(re,not)=>{for(const l of L){if(re.test(l)&&!(not&&not.test(l))){const v=first(l.slice(l.search(re)).replace(re,''));if(v!=null&&!isNaN(v))return v}}return null};
+  let k=null;
+  for(const l of L){const m=l.match(/(\d+(?:[.,]\d+)?)\s*k\s*ca\s*[l1i]/);if(m){k=parseFloat(m[1].replace(',','.'));break}}
+  if(k==null){for(const l of L){const m=l.match(/(\d+(?:[.,]\d+)?)\s*k\s*j/);if(m){k=Math.round(parseFloat(m[1].replace(',','.'))/4.184);break}}}
+  const o={k,
+    f:find(/(grasas|greixos?|grassa|fat|matieres grasses|lipidos)/,/(saturad|saturat|saturated|satur)/),
+    c:find(/(hidratos de carbono|hidratosdecarbono|hidrats de carboni|carbohidratos|carbohydrate|glucidos|hidratos)/,/(azucar|sucre|sugar)/),
+    s:find(/(azucares|azucar|sucres|sugars)/),
+    p:find(/(proteinas|proteines|proteina|protein)/),
+    fi:find(/(fibra alimentaria|fibra|fibre|fiber)/)};
+  // si es va perdre una coma (35 en lloc de 3,5), prova quina combinació quadra amb les kcal
+  if(o.k>0){const ks=['p','c','f','fi'],opt=ks.map(x=>o[x]==null?[0]:Number.isInteger(o[x])&&o[x]>=10?[o[x],o[x]/10]:[o[x]]);
+    let best=null;const rec=(i,cur)=>{if(i===4){const e=4*cur[0]+4*cur[1]+9*cur[2]+2*cur[3],d=Math.abs(e-o.k);if(!best||d<best.d)best={d,cur:cur.slice()};return}for(const v of opt[i])rec(i+1,cur.concat(v))};rec(0,[]);
+    if(best)ks.forEach((x,i)=>{if(o[x]!=null)o[x]=best.cur[i]})}
+  if(o.s!=null&&o.c!=null&&o.s>o.c&&Number.isInteger(o.s))o.s=o.s/10;
+  if(o.fi!=null&&o.c!=null&&o.fi>o.c&&Number.isInteger(o.fi))o.fi=o.fi/10;
+  return o;
+}
+async function ocrLabel(file,stl){
+  try{
+    $('ph-img').src=URL.createObjectURL(file);$('ph-img').hidden=false;
+    stl.textContent='Preparant el lector (la primera vegada triga una mica)…';
+    const T=await loadTS();
+    const img=await createImageBitmap(file),sc=1800/Math.max(img.width,img.height),c=document.createElement('canvas');
+    c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,c.width,c.height);
+    {const d=g.getImageData(0,0,c.width,c.height),a=d.data;let s=0;for(let i=0;i<a.length;i+=4){const y=.299*a[i]+.587*a[i+1]+.114*a[i+2];a[i]=y;s+=y}const m=s/(a.length/4);
+     const W=c.width,H=c.height,bk=new Uint8Array(W*H);for(let i=0;i<W*H;i++)bk[i]=a[i*4]<m*0.8?1:0;
+     // treu les línies de la taula (trams negres molt llargs), que confonen el lector
+     const er=new Uint8Array(W*H),lh=Math.max(40,W*0.12|0),lv=Math.max(40,H*0.08|0);
+     for(let y=0;y<H;y++){let s=-1;for(let x=0;x<=W;x++){const on=x<W&&bk[y*W+x];if(on&&s<0)s=x;if(!on&&s>=0){if(x-s>=lh)for(let k=s;k<x;k++)er[y*W+k]=1;s=-1}}}
+     for(let x=0;x<W;x++){let s=-1;for(let y=0;y<=H;y++){const on=y<H&&bk[y*W+x];if(on&&s<0)s=y;if(!on&&s>=0){if(y-s>=lv)for(let k=s;k<y;k++)er[k*W+x]=1;s=-1}}}
+     for(let i=0;i<W*H;i++){const v=bk[i]&&!er[i]?0:255;a[i*4]=a[i*4+1]=a[i*4+2]=v}g.putImageData(d,0,0)}
+    const wk=await T.createWorker('spa+eng',1,{logger:m=>{if(m.status==='recognizing text')stl.textContent=`Llegint les xifres… ${Math.round(m.progress*100)}%`}});
+    await wk.setParameters({tessedit_pageseg_mode:'6'});const r=await wk.recognize(c);await wk.terminate();
+    const o=parseLabel(r.data.text);
+    const set=(id,v)=>{$(id).value=v==null||isNaN(+v)?'':String(Math.round(+v*10)/10)};
+    set('a-k',o.k);set('a-p',o.p);set('a-c',o.c);set('a-f',o.f);set('a-fi',o.fi);set('a-s',o.s);
+    phSrc='etiqueta';checkForm();
+    const miss=['a-k','a-p','a-c','a-f'].filter(id=>!$(id).value).length;
+    stl.textContent=miss===4?'No he sabut llegir la taula. Prova una foto més de prop, recta i amb llum, o omple-ho a mà.':(miss?'He llegit part de la taula: omple les caselles buides. ':'He llegit la taula. ')+(miss<4?'Compara cada xifra amb el paquet (la columna per 100 g) abans de prémer «Desa l\'aliment».':'');
+    if(!$('a-n').value)$('a-n').focus();
+  }catch(e){stl.textContent='No he pogut llegir la foto (cal connexió la primera vegada). Omple el formulari a mà.'}
+}
+// ---------- Base de dades dels EUA (USDA), segona opció ----------
+async function usdaLookup(code){
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+    const r=await fetch(`https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&dataType=Branded&pageSize=5&query=${encodeURIComponent(code)}`,{signal:ctl.signal});clearTimeout(tm);
+    if(!r.ok)return null;const j=await r.json();const strip=s=>String(s||'').replace(/^0+/,'');
+    const f=(j.foods||[]).find(x=>strip(x.gtinUpc)===strip(code));if(!f)return null;
+    const nv=no=>{const x=(f.foodNutrients||[]).find(n=>String(n.nutrientNumber)===no);return x?+x.value:null};
+    const cap=s=>String(s||'').toLowerCase().replace(/(^|\s)\S/g,a=>a.toUpperCase());
+    const c=nv('205'),fi=nv('291');
+    return{n:(cap(f.description)+(f.brandName||f.brandOwner?' '+cap(f.brandName||f.brandOwner):'')).slice(0,80),k:nv('208'),p:nv('203'),c:c!=null&&fi!=null?Math.max(0,c-fi):c,f:nv('204'),fi,s:nv('269'),sq:f.servingSizeUnit==='g'?+f.servingSize||0:0,src:'la base de dades dels EUA (USDA)'};
+  }catch(e){return null}
+}
+async function lookupAny(code){const o=await offLookup(code);if(o&&o.k!=null)return o;toast(`Codi ${code}: no és a Open Food Facts, el busco a la base de dades dels EUA…`);return (await usdaLookup(code))||o}
 async function offLookup(code){
   try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
     const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_ca,product_name_es,brands,nutriments,serving_quantity`,{signal:ctl.signal});clearTimeout(tm);
@@ -933,7 +997,7 @@ async function offLookup(code){
     const nm=String(p.product_name_ca||p.product_name_es||p.product_name||'').trim(),br=String(p.brands||'').split(',')[0].trim();
     if(!nm&&k==null)return null;
     const n=(nm||'Producte '+code)+(br&&!norm(nm).includes(norm(br))?' '+br:'');
-    return{n:n.slice(0,80),k,p:g('proteins'),c:g('carbohydrates'),f:g('fat'),fi:g('fiber'),s:g('sugars'),sq:+p.serving_quantity||0};
+    return{src:'Open Food Facts',n:n.slice(0,80),k,p:g('proteins'),c:g('carbohydrates'),f:g('fat'),fi:g('fiber'),s:g('sugars'),sq:+p.serving_quantity||0};
   }catch(e){return null}
 }
 async function decodeBC(file){
@@ -996,18 +1060,18 @@ async function handleCode(code){
   if(x){st.sel=x.id;st.q='';$('q').value='';st.cat='';st.open=true;render();toast(`Trobat: ${x.n} (codi ${code}).`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
   editId='';$('add').reset();$('a-bc').value=code;
   toast(`Codi ${code}: el busco a Open Food Facts…`);
-  const o=await offLookup(code);
+  const o=await lookupAny(code);
   if(o){
     const set=(id,v)=>{$(id).value=v==null||v===''||isNaN(+v)?'':String(Math.round(+v*10)/10)};
     $('a-n').value=o.n;set('a-k',o.k);set('a-p',o.p);set('a-c',o.c);set('a-f',o.f);set('a-fi',o.fi);set('a-s',o.s);$('a-bc').value=code;
     uAuto=true;fillUnit();if(o.sq>0&&!$('a-ug').value){$('a-un').value='porció';$('a-ug').value=Math.round(o.sq*10)/10;uAuto=false}
     phSrc='openfoodfacts';checkForm();
     const full=['a-k','a-p','a-c','a-f'].every(id=>$(id).value!=='');
-    if(full&&kOk(+o.k,+o.p,+o.c,+o.f,+o.fi)){$('add').requestSubmit();toast(`Trobat: ${o.n}. L'he desat als teus aliments amb dades d'Open Food Facts. Si alguna xifra no quadra amb el paquet, prem «Edita».`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
-    $('addbox').open=true;toast(`He trobat «${o.n}» a Open Food Facts, però ${full?'les xifres no quadren del tot':'falten algunes xifres'}. Revisa-les amb el paquet i prem «Desa l'aliment».`);$('addbox').scrollIntoView({block:'start'});return;
+    if(full&&kOk(+o.k,+o.p,+o.c,+o.f,+o.fi)){$('add').requestSubmit();toast(`Trobat: ${o.n}. L'he desat als teus aliments amb dades de ${o.src}. Si alguna xifra no quadra amb el paquet, prem «Edita».`);if(innerWidth<=760)$('detail').scrollIntoView({block:'start'});return}
+    $('addbox').open=true;toast(`He trobat «${o.n}» a ${o.src}, però ${full?'les xifres no quadren del tot':'falten algunes xifres'}. Revisa-les amb el paquet i prem «Desa l'aliment».`);$('addbox').scrollIntoView({block:'start'});return;
   }
   $('addbox').open=true;
-  toast(`Codi ${code}: no l'he trobat a Open Food Facts. Copia les xifres de la taula nutricional del paquet al formulari de sota i el desaré amb aquest codi. La propera vegada n'hi haurà prou amb escanejar-lo.`);
+  toast(`Codi ${code}: no l'he trobat a cap base de dades. Fes una foto de la taula nutricional amb el botó de sota i l'ompliré, o copia les xifres a mà. El desaré amb aquest codi i la propera vegada n'hi haurà prou amb escanejar-lo.`);
   $('addbox').scrollIntoView({block:'start'});
 }
 
@@ -1049,7 +1113,7 @@ $('ph-in').addEventListener('change',async e=>{
   const fs=[...(e.target.files||[])].slice(0,3);e.target.value='';if(!fs.length)return;
   const stl=$('ph-st');stl.textContent='Llegint la foto…';
   const sample=await window.claude?.use?.('sample');
-  if(!sample){stl.textContent='Ara mateix no puc llegir fotos aquí. Obre l\'app a Claude amb la sessió iniciada, o omple el formulari a mà.';return}
+  if(!sample){await ocrLabel(fs[0],stl);return}
   try{
     const imgs=[];for(const f of fs)imgs.push(await shrink(f));$('ph-img').src=URL.createObjectURL(imgs[imgs.length-1]);$('ph-img').hidden=false;
     const lim=await sample.limits?.();if(lim&&!lim.images){stl.textContent='Aquesta vista no accepta imatges. Omple el formulari a mà.';return}
@@ -1309,7 +1373,7 @@ $('c-go').addEventListener('click',()=>{
 });
 
 // ---------- Actualització automàtica ----------
-const APPV=26;
+const APPV=27;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
