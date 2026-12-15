@@ -450,7 +450,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 40.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 41.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -834,7 +834,8 @@ Rodanxa de baguette|rebanada de baguette,rodaja de pan,llesqueta de barra|c|265|
 Mitja barra de pa|media barra,mitja baguette,entrepà|c|265|9.0|49.0|3.2|2.7|5.0
 Panet de quart|barra de cuarto,pistola,quart|c|265|9.0|49.0|3.2|2.7|5.0`;
 
-const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus'};
+const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus productes',w:'Els meus plats'};
+const catOf=x=>x.cat==='u'&&x.src==='plat'?'w':x.cat;
 const num=v=>v===''||v==null?null:+v;
 const BASE=RAW.split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],syn:a[1],cat:a[2],k:+a[3],p:+a[4],c:+a[5],f:+a[6],fi:num(a[7]),s:num(a[8])}});
 const LQRE=/^(llet |beguda |suc |refresc|aigua|cervesa|vi |cafe sol|brou |fumet|sopa |gaspatxo|crema de verdures|nata liquida|batut|kefir|iogurt liquid|te |infusio|llet$)/;
@@ -901,13 +902,13 @@ const $=id=>document.getElementById(id);
 function rank(r,q){return r.map(x=>{const n=norm(x.n),s=norm(x.syn);let sc=n.startsWith(q)?0:n.split(/\s+/).some(w=>w.startsWith(q))?1:n.includes(q)?2:s.split(',').some(w=>w.trim().startsWith(q))?3:s.includes(q)?4:9;return[sc,x]}).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.length-b[1].n.length).map(a=>a[1])}
 function results(){
   const q=norm(st.q);
-  let r=all().filter(x=>!st.cat||x.cat===st.cat);
+  let r=all().filter(x=>!st.cat||catOf(x)===st.cat);
   if(!q)return r.filter(x=>!x.hid&&!x.der).sort((a,b)=>a.n.localeCompare(b.n,'ca'));
   return vis(rank(r,q));
 }
 
 function chips(){
-  const keys=['',...Object.keys(CATS).filter(k=>k!=='u'||custom.length)];
+  const keys=['',...Object.keys(CATS).filter(k=>k==='u'?custom.some(c=>c.src!=='plat'):k==='w'?custom.some(c=>c.src==='plat'):true)];
   $('chips').innerHTML=keys.map(k=>`<button type="button" data-c="${k}" aria-pressed="${st.cat===k}">${k?CATS[k]:'Tots'}</button>`).join('');
 }
 
@@ -934,7 +935,7 @@ function detail(){
   const row=(lab,v,col,cls='')=>`<div class="${cls}"><b>${lab}</b><em>${fmt(v==null?null:v*m)} g</em>${col?`<span class="bar"><i style="width:${v/max*100}%;background:${col}"></i></span>`:''}</div>`;
   const uu=UN(x),qq=Qd(x,st.g),per=`per ${fmt(qq,0)} ${uu}`;
   $('detail').innerHTML=`<article class="label">
-<p class="cat">${CATS[x.cat]||''}</p>
+<p class="cat">${CATS[catOf(x)]||''}</p>
 <h2>${esc(x.n)}</h2>
 ${prepBtns(x,'data-prep')}${mlBtns(x,'data-mlu')}${uBtns(x,'data-uu')}<div class="grams"><label for="g">Quantitat</label><input id="g" type="number" min="0" step="any" inputmode="decimal" value="${qq}"><span>${uu}</span>
 ${(SD[x.n]?[5,10,15,30,50]:LQ(x)?[100,200,250,330,500]:[50,100,150,200,250]).map(v=>`<button type="button" data-g="${Gd(x,v)}" aria-pressed="${Math.abs(qq-v)<.05}">${v} ${uu}</button>`).join('')}
@@ -1074,7 +1075,7 @@ $('detail').addEventListener('click',e=>{
   if(b.dataset.go){st.sel=b.dataset.go;st.q='';$('q').value='';st.cat='';st.open=true;list();detail();save();$('detail').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   if(b.dataset.edit){const x=custom.find(c=>c.id===b.dataset.edit);if(x){editId=x.id;phSrc=x.src||'manual';$('a-n').value=x.n;for(const [id,k] of [['a-k','k'],['a-p','p'],['a-c','c'],['a-f','f'],['a-fi','fi'],['a-s','s']])$(id).value=x[k]==null?'':x[k];uAuto=false;$('a-un').value=x.u?x.u[0]:'';$('a-ug').value=x.u?x.u[2]:'';checkForm();$('add-go').textContent='Desa els canvis';$('addbox').open=true;$('addbox').scrollIntoView({block:'start'})}}
   if(b.dataset.load){loadRec(b.dataset.load);return}
-  if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if(st.cat==='u'&&!custom.length)st.cat='';render()}
+  if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if((st.cat==='u'||st.cat==='w')&&!custom.some(c=>catOf(c)===st.cat))st.cat='';render()}
 });
 $('detail').addEventListener('change',e=>{if(e.target.id==='un'){const x=all().find(i=>i.id===st.sel),u=x&&(UU(x)),n=parseFloat(String(e.target.value).replace(',','.'));if(u&&n>0){st.g=Math.round(n*(u[2]+u[3])/2*10)/10;detail();save()}return}
   if(e.target.id==='g'){const x=all().find(i=>i.id===st.sel),v=parseFloat(e.target.value);st.g=v>0?Gd(x,v):100;detail();save()}});
@@ -1633,7 +1634,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=40;
+const APPV=41;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
