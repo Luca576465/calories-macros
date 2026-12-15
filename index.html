@@ -47,6 +47,9 @@ main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(
 .unit p{flex:1 1 100%;margin:0;font-size:15px}
 .unit p b{font-weight:600}
 .unit button{font:inherit;font-size:14px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--ch);background:none;color:inherit;cursor:pointer}
+.un{display:inline-flex;align-items:center;gap:6px}
+.un input{width:70px!important;font:inherit;font-size:18px;text-align:center;padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.un button{min-width:44px;font-size:20px!important;font-weight:700}
 .unit button[aria-pressed=true]{background:var(--ch);color:#1a1311;font-weight:600}
 .grams{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);border-bottom:8px solid var(--ink)}
 .grams label{font-weight:600;margin-right:4px}
@@ -444,7 +447,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 31.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 32.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -896,7 +899,7 @@ function drawPick(){
   const x=all().find(i=>i.id===pick.id);if(!x){pick=null;$('ppick').innerHTML='';return}
   const u=U[x.n]||x.u, avg=u?(u[2]+u[3])/2:0;
   $('ppick').innerHTML=`<b>${esc(x.n)}</b><div class="r"><input type="number" id="pg" min="0" step="any" inputmode="decimal" value="${pick.g}" aria-label="Grams"><span>g</span>
-${u?[1,2,3].map(n=>`<button type="button" data-pu="${Math.round(n*avg*10)/10}">${n} ${n>1?u[1]:u[0]}</button>`).join(''):[50,100,150,200].map(v=>`<button type="button" data-pu="${v}">${v} g</button>`).join('')}
+${u?`<span class="un"><button type="button" data-pn="-1" aria-label="Una menys">−</button><input id="pn" type="number" min="0" step="any" inputmode="decimal" value="${Math.round(pick.g/avg*10)/10}" aria-label="Nombre de ${u[1]}"><button type="button" data-pn="1" aria-label="Una més">+</button><span>${u[1]}</span></span>`:[50,100,150,200].map(v=>`<button type="button" data-pu="${v}">${v} g</button>`).join('')}
 <button type="button" class="go" id="pgo">Afegeix al plat</button></div>
 <small>${fmt(x.k*pick.g/100,0)} kcal · P ${fmt(x.p*pick.g/100)} g · H ${fmt(x.c*pick.g/100)} g · G ${fmt(x.f*pick.g/100)} g${u?` · 1 ${u[0]} ≈ ${u[2]===u[3]?fmt(u[2]):fmt(u[2])+'-'+fmt(u[3])} g`:''}</small>`;
 }
@@ -904,8 +907,11 @@ $('pq').addEventListener('input',()=>{pick=null;drawPick();drawRes()});
 $('pres').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;const x=all().find(i=>i.id===b.dataset.pk);const u=U[x.n]||x.u;pick={id:x.id,g:u?Math.round((u[2]+u[3])/2*10)/10:100};$('pres').innerHTML='';$('pq').value=x.n;drawPick();$('pg').focus()});
 $('ppick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pu){pick.g=+b.dataset.pu;drawPick()}
+  if(b.dataset.pn){const x=all().find(i=>i.id===pick.id),u=U[x.n]||x.u,avg=(u[2]+u[3])/2,n=Math.max(1,Math.round(pick.g/avg)+ +b.dataset.pn);pick.g=Math.round(n*avg*10)/10;drawPick()}
   if(b.id==='pgo'){const ex=plate.find(p=>p.id===pick.id);if(ex)ex.g+=pick.g;else plate.push({id:pick.id,g:pick.g});pick=null;$('pq').value='';drawPick();savePlate();$('pq').focus()}});
-$('ppick').addEventListener('input',e=>{if(e.target.id==='pg'){const v=parseFloat(e.target.value);if(v>0){pick.g=v;const x=all().find(i=>i.id===pick.id);e.target.parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}}});
+$('ppick').addEventListener('input',e=>{if(e.target.id==='pn'){const x=all().find(i=>i.id===pick.id),u=U[x.n]||x.u,n=parseFloat(String(e.target.value).replace(',','.'));if(u&&n>0){const v=Math.round(n*(u[2]+u[3])/2*10)/10;pick.g=v;$('pg').value=v;$('pg').parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}return}
+  if(e.target.id==='pg'){const x0=all().find(i=>i.id===pick.id),u0=x0&&(U[x0.n]||x0.u),v0=parseFloat(e.target.value);if(u0&&v0>0&&$('pn'))$('pn').value=Math.round(v0/((u0[2]+u0[3])/2)*10)/10}
+  if(e.target.id==='pg'){const v=parseFloat(e.target.value);if(v>0){pick.g=v;const x=all().find(i=>i.id===pick.id);e.target.parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}}});
 $('ppick').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pg')$('pgo').click()});
 function savePlate(){store.set('cm-plate',plate);drawPlate()}
 $('pl-items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){plate.splice(+b.dataset.rm,1);savePlate()}});
@@ -943,7 +949,7 @@ $('pl-new').addEventListener('click',()=>plSave(true));
 function unit(x){
   const u=U[x.n]||x.u;if(!u)return '';
   const [s1,pl,a,b,nt]=u, avg=(a+b)/2, r=a===b?`${fmt(a)} g`:`entre ${fmt(a)} i ${fmt(b)} g`;
-  return `<div class="unit"><p><b>1 ${s1} pesa ${r}</b>${nt?` (${nt})`:''}. Tria quantes en menges:</p>${[1,2,3,4].map(n=>{const g=Math.round(n*avg*10)/10;return `<button type="button" data-g="${g}" aria-pressed="${st.g===g}">${n} ${n>1?pl:s1}</button>`}).join('')}</div>`;
+  return `<div class="unit"><p><b>1 ${s1} pesa ${r}</b>${nt?` (${nt})`:''}. Quantes en menges?</p><span class="un"><button type="button" data-un="-1" aria-label="Una menys">−</button><input id="un" type="number" min="0" step="any" inputmode="decimal" value="${Math.round(st.g/avg*10)/10}" aria-label="Nombre de ${pl}"><button type="button" data-un="1" aria-label="Una més">+</button><span>${pl}</span></span></div>`;
 }
 function save(){store.set('cm-state',{cat:st.cat,sel:st.sel,g:st.g,alt:st.alt,goal:st.goal})}
 function render(){chips();list();detail();save()}
@@ -959,6 +965,7 @@ $('list').addEventListener('click',e=>{if(e.target.closest('#detail'))return;con
 $('detail').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g){st.g=+b.dataset.g;detail();save()}
+  if(b.dataset.un){const x=all().find(i=>i.id===st.sel),u=x&&(U[x.n]||x.u);if(u){const avg=(u[2]+u[3])/2,n=Math.max(1,Math.round(st.g/avg)+ +b.dataset.un);st.g=Math.round(n*avg*10)/10;detail();save()}}
   if(b.id==='add-p'){const ex=plate.find(p=>p.id===st.sel);if(ex)ex.g+=st.g;else plate.push({id:st.sel,g:st.g});savePlate();b.textContent='Afegit ✓';setTimeout(()=>{if(b.isConnected)b.textContent=`Afegeix ${fmt(st.g,0)} g al plat`},1200)}
   if(b.id==='alt-t'){st.alt=!st.alt;detail();save()}
   if(b.dataset.goal){st.goal=b.dataset.goal;detail();save()}
@@ -967,7 +974,8 @@ $('detail').addEventListener('click',e=>{
   if(b.dataset.load){loadRec(b.dataset.load);return}
   if(b.dataset.del){delCustom(b.dataset.del);st.sel='';if(st.cat==='u'&&!custom.length)st.cat='';render()}
 });
-$('detail').addEventListener('change',e=>{if(e.target.id==='g'){const v=parseFloat(e.target.value);st.g=v>0?v:100;detail();save()}});
+$('detail').addEventListener('change',e=>{if(e.target.id==='un'){const x=all().find(i=>i.id===st.sel),u=x&&(U[x.n]||x.u),n=parseFloat(String(e.target.value).replace(',','.'));if(u&&n>0){st.g=Math.round(n*(u[2]+u[3])/2*10)/10;detail();save()}return}
+  if(e.target.id==='g'){const v=parseFloat(e.target.value);st.g=v>0?v:100;detail();save()}});
 $('add').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>num($(id).value.replace(',','.'));
@@ -1523,7 +1531,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=31;
+const APPV=32;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
