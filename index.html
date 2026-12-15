@@ -450,7 +450,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 42.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 43.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -840,10 +840,13 @@ const num=v=>v===''||v==null?null:+v;
 const BASE=RAW.split('\n').map((l,i)=>{const a=l.split('|');return{id:'b'+i,n:a[0],syn:a[1],cat:a[2],k:+a[3],p:+a[4],c:+a[5],f:+a[6],fi:num(a[7]),s:num(a[8])}});
 const LQRE=/^(llet |beguda |suc |refresc|aigua|cervesa|vi |cafe sol|brou |fumet|sopa |gaspatxo|crema de verdures|nata liquida|batut|kefir|iogurt liquid|te |infusio|llet$)/;
 const SD={'Maionesa':.91,'Ketchup':1.15,'Tomàquet fregit':1.05,'Mostassa':1.05,'Salsa barbacoa':1.2,'Pesto':1,'Guacamole':1,'Salsa de soja':1.15,'Salsa teriyaki':1.2,'Salsa agredolça':1.2,"Salsa d'ostres":1.2,'Salsa hoisin':1.25,'Salsa sriracha':1.1,'Salsa de xili dolç':1.3,'Salsa de peix':1.2,'Salsa de cacauet':1.1,'Mel':1.42};
+function sdOf(x){if(!x)return 0;if(SD[x.n])return SD[x.n];if(x.cat!=='u')return 0;const n=norm(x.n);
+  if(/maione|mayone|allioli|alioli|aioli/.test(n))return .91;if(/\bmel\b|miel|xarop|sirope|syrup/.test(n))return 1.4;if(/ketchup|barbacoa|bbq|teriyaki|soja|soy|hoisin|ostra|chili|xili|sriracha/.test(n))return 1.15;
+  if(/mostass|mostaza|tomaquet fregit|tomate frito|salsa|sauce|pesto|guacamole|vinagre|vinagreta|dressing|amaniment/.test(n))return 1.05;return 0}
 let MLP=null;const mlp=()=>MLP||(MLP=(()=>{try{return JSON.parse(localStorage.getItem('cm-ml'))||{}}catch(e){return{}}})());
 function setMl(n,on){const m=mlp();if(on)m[n]=1;else delete m[n];try{localStorage.setItem('cm-ml',JSON.stringify(m))}catch(e){}}
-const mlBtns=(x,attr)=>SD[x.n]?`<div class="prep" role="group" aria-label="Unitat"><button type="button" ${attr}="g" aria-pressed="${!mlp()[x.n]}">En grams</button><button type="button" ${attr}="ml" aria-pressed="${!!mlp()[x.n]}">En ml</button></div>`:'';
-function LQ(x){if(!x)return 0;const n=norm(x.n);if(/^oli /.test(n))return .92;if(SD[x.n])return mlp()[x.n]?SD[x.n]:0;if(x.cat==='b'||LQRE.test(n+' '))return 1;if(!x.cat){const y=all().find(i=>i.n===x.n);if(y&&y.cat==='b')return 1}return 0}
+const mlBtns=(x,attr)=>sdOf(x)?`<div class="prep" role="group" aria-label="Unitat"><button type="button" ${attr}="g" aria-pressed="${!mlp()[x.n]}">En grams</button><button type="button" ${attr}="ml" aria-pressed="${!!mlp()[x.n]}">En ml</button></div>`:'';
+function LQ(x){if(!x)return 0;const n=norm(x.n);if(/^oli /.test(n))return .92;if(sdOf(x))return mlp()[x.n]?sdOf(x):0;if(x.cat==='b'||LQRE.test(n+' '))return 1;if(!x.cat){const y=all().find(i=>i.n===x.n);if(y&&y.cat==='b')return 1}return 0}
 const UN=x=>LQ(x)?'ml':'g', Qd=(x,g)=>Math.round((LQ(x)?g/LQ(x):g)*10)/10, Gd=(x,q)=>Math.round((LQ(x)?q*LQ(x):q)*10)/10;
 const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/·/g,'').toLowerCase().trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -939,7 +942,7 @@ function detail(){
 <p class="cat">${CATS[catOf(x)]||''}</p>
 <h2>${esc(x.n)}</h2>
 ${prepBtns(x,'data-prep')}${mlBtns(x,'data-mlu')}${uBtns(x,'data-uu')}<div class="grams"><label for="g">Quantitat</label><input id="g" type="number" min="0" step="any" inputmode="decimal" value="${qq}"><span>${uu}</span>
-${(SD[x.n]?[5,10,15,30,50]:LQ(x)?[100,200,250,330,500]:[50,100,150,200,250]).map(v=>`<button type="button" data-g="${Gd(x,v)}" aria-pressed="${Math.abs(qq-v)<.05}">${v} ${uu}</button>`).join('')}
+${(sdOf(x)?[5,10,15,30,50]:LQ(x)?[100,200,250,330,500]:[50,100,150,200,250]).map(v=>`<button type="button" data-g="${Gd(x,v)}" aria-pressed="${Math.abs(qq-v)<.05}">${v} ${uu}</button>`).join('')}
 ${unit(x)}</div>
 <div class="kc"><span>Energia ${per}</span><b>${fmt(x.k*m,0)} kcal</b></div>
 <div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
@@ -997,7 +1000,7 @@ function drawPick(){
   const x=all().find(i=>i.id===pick.id);if(!x){pick=null;$('ppick').innerHTML='';return}
   const u=UU(x), avg=u?(u[2]+u[3])/2:0;
   $('ppick').innerHTML=`<b>${esc(x.n)}</b>${prepBtns(x,'data-pp')}${mlBtns(x,'data-mlp')}${uBtns(x,'data-up')}<div class="r"><input type="number" id="pg" min="0" step="any" inputmode="decimal" value="${Qd(x,pick.g)}" aria-label="Quantitat"><span>${UN(x)}</span>
-${u?`<span class="un"><button type="button" data-pn="-1" aria-label="Una menys">−</button><input id="pn" type="number" min="0" step="any" inputmode="decimal" value="${Math.round(pick.g/avg*10)/10}" aria-label="Nombre de ${u[1]}"><button type="button" data-pn="1" aria-label="Una més">+</button><span>${u[1]}</span></span>`:(LQ(x)?[100,200,250,330]:[50,100,150,200]).map(v=>`<button type="button" data-pu="${Gd(x,v)}">${v} ${UN(x)}</button>`).join('')}
+${u?`<span class="un"><button type="button" data-pn="-1" aria-label="Una menys">−</button><input id="pn" type="number" min="0" step="any" inputmode="decimal" value="${Math.round(pick.g/avg*10)/10}" aria-label="Nombre de ${u[1]}"><button type="button" data-pn="1" aria-label="Una més">+</button><span>${u[1]}</span></span>`:(sdOf(x)?[5,10,15,30]:LQ(x)?[100,200,250,330]:[50,100,150,200]).map(v=>`<button type="button" data-pu="${Gd(x,v)}">${v} ${UN(x)}</button>`).join('')}
 <button type="button" class="go" id="pgo">Afegeix al plat</button></div>
 <small>${fmt(x.k*pick.g/100,0)} kcal · P ${fmt(x.p*pick.g/100)} g · H ${fmt(x.c*pick.g/100)} g · G ${fmt(x.f*pick.g/100)} g${u?` · 1 ${u[0]} ≈ ${u[2]===u[3]?fmt(Qd(x,u[2])):fmt(Qd(x,u[2]))+'-'+fmt(Qd(x,u[3]))} ${UN(x)}`:''}</small>`;
 }
@@ -1635,7 +1638,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=42;
+const APPV=43;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
