@@ -450,7 +450,7 @@ header .top{justify-content:flex-end}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 39.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 40.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -884,7 +884,10 @@ for(const [bn,fn,on] of ARR){const b=BN(bn);if(!b)continue;
   f.base=o.base=b.id;f.prep='a';o.prep='f';b.var=[b.id,f.id,o.id]}
 {const bb=BN('Barra de pa');for(const n of ['Rodanxa de baguette','Mitja barra de pa','Panet de quart']){const y=BN(n);if(y&&bb){y.hid=1;y.base=bb.id}}}
 const all=()=>custom.concat(BASE,DER);
-const UALT={'Barra de pa':[['barra','barres',230,250],['mitja barra','mitges barres',115,125],['quart de barra','quarts de barra',55,65],['rodanxa','rodanxes',10,15],['panet de quart','panets de quart',90,110]]};
+const UALT={'Llenguado':[['llenguado sencer','llenguados sencers',120,180,'mida de ració (uns 250-300 g sencer amb espina i cap); compta només la part que es menja'],['filet','filets',50,80]],
+'Llobarro':[['filet','filets',100,150],['llobarro sencer','llobarros sencers',200,250,'peça de ració de 400-500 g; compta només la part que es menja']],
+'Orada':[['filet','filets',100,150],['orada sencera','orades senceres',200,250,'peça de ració de 400-500 g; compta només la part que es menja']],
+'Barra de pa':[['barra','barres',230,250],['mitja barra','mitges barres',115,125],['quart de barra','quarts de barra',55,65],['rodanxa','rodanxes',10,15],['panet de quart','panets de quart',90,110]]};
 let UP=null;const upref=()=>UP||(UP=(()=>{try{return JSON.parse(localStorage.getItem('cm-unit'))||{}}catch(e){return{}}})());
 function setU(n,i){const m=upref();m[n]=i;try{localStorage.setItem('cm-unit',JSON.stringify(m))}catch(e){}}
 const uBtns=(x,attr)=>{const a=UALT[x.n];if(!a)return '';const c=upref()[x.n]|0;return `<div class="prep" role="group" aria-label="Com el comptes">${a.map((u,i)=>`<button type="button" ${attr}="${i}" aria-pressed="${i===c}">${u[1].charAt(0).toUpperCase()+u[1].slice(1)}</button>`).join('')}</div>`};
@@ -1630,7 +1633,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=39;
+const APPV=40;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
