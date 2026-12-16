@@ -450,7 +450,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 47.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 48.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -930,7 +930,7 @@ function list(){
   const D=$('detail');if(D.parentNode!==$('main'))$('main').appendChild(D);
   const srch=!!st.q.trim(),show=st.open||srch;
   $('list').hidden=!show;$('count').hidden=!srch;$('ltog').hidden=srch;$('ltog').setAttribute('aria-expanded',String(show));
-  $('ltog').textContent=show?'Amaga la llista':`Mostra els aliments${st.cat?' · '+CATS[st.cat]:''} (${r.length})`;
+  $('ltog').textContent=show?'Amaga la llista':(st.cat?`${CATS[st.cat]} (${r.length})`:`Mostra els aliments (${r.length})`);
   $('list').innerHTML=r.length?r.map(x=>`<li><button type="button" data-id="${x.id}" aria-current="${x.id===baseOf(st.sel)}"><span>${esc(x.n)}</span><small>${fmt(x.k*(LQ(x)||1),0)} kcal${LQ(x)?' /100 ml':''}</small></button></li>`).join(''):`<li class="empty">Cap resultat per «${esc(st.q)}». Prova amb una altra paraula o afegeix-lo tu a sota.</li>`;
   const cur=st.sel&&$('list').querySelector(`[data-id="${CSS.escape(baseOf(st.sel))}"]`);
   if(cur&&innerWidth<=760){const li=document.createElement('li');li.className='dli';li.appendChild(D);cur.parentNode.after(li)}
@@ -1647,7 +1647,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=47;
+const APPV=48;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
