@@ -107,6 +107,8 @@ form button{grid-column:1/-1;font:inherit;font-weight:600;min-height:48px;border
 #pl-items{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 #pl-items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 #pl-items .plrec{font-weight:600}
+#pl-items .pe{cursor:pointer}
+#pl-items .pe:hover{text-decoration:underline}
 #pl-items li.sub{padding-left:18px;border-left:3px solid var(--pk);background:color-mix(in srgb,var(--card) 60%,transparent)}
 #pl-items li.subf{display:flex;flex-wrap:wrap;gap:8px}
 #pl-items button.pled[aria-expanded=true]{background:var(--hd);color:#fff}
@@ -455,7 +457,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 52.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 53.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1024,7 +1026,7 @@ function drawPlate(){
   if(typeof drawRecs==='function'&&window.__recOk)drawRecs();
   const items=plate.map((it,i)=>[it,eff(it),i]).filter(a=>a[1]);
   $('pl-badge').textContent=items.length?`${fmt(totals().k,0)} kcal`:'';$('tolink').setAttribute('aria-label',items.length?`El meu plat: ${items.length} ingredients, ${fmt(totals().k,0)} kcal`:'El meu plat');
-  $('pl-items').innerHTML=items.length?items.map(([it,x,i])=>`<li><span>${x.items?'<b class="plrec">':''}${esc(x.n)}${x.items?`</b> <button type="button" class="pled" data-ed="${i}" aria-label="${it.open?'Plega':'Edita els ingredients de'} ${esc(x.n)}" aria-expanded="${!!it.open}" title="${it.open?'Plega':'Edita'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`:''}<small>${fmt(x.k*it.g/100,0)} kcal · P ${fmt(x.p*it.g/100)} · H ${fmt(x.c*it.g/100)} · G ${fmt(x.f*it.g/100)}</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${Qd(x,it.g)}" data-pg="${i}" aria-label="Quantitat de ${esc(x.n)}"><span>${UN(x)}</span><button type="button" data-rm="${i}" aria-label="Treu ${esc(x.n)}">✕</button></li>${it.open&&it.sub?it.sub.map((r,k)=>{const y=all().find(q=>q.id===r.id);return y?`<li class="sub"><span>${esc(y.n)}<small>${fmt(y.k*r.g/100,0)} kcal</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${Qd(y,r.g)}" data-sg="${i}:${k}" aria-label="Quantitat de ${esc(y.n)}"><span>${UN(y)}</span><button type="button" data-srm="${i}:${k}" aria-label="Treu ${esc(y.n)}">✕</button></li>`:''}).join('')+`<li class="sub subf"><button type="button" class="plbtn" data-ed="${i}">Plega el plat</button><button type="button" class="plbtn" data-sup="${i}">Desa els canvis a la recepta</button></li>`:''}`).join(''):'<li class="empty" style="display:block">El plat és buit. Tria un aliment a dalt i prem «Afegeix al plat».</li>';
+  $('pl-items').innerHTML=items.length?items.map(([it,x,i])=>`<li><span${x.items?'':` class="pe" data-pe="${i}" role="button" tabindex="0"`}>${x.items?'<b class="plrec">':''}${esc(x.n)}${x.items?`</b> <button type="button" class="pled" data-ed="${i}" aria-label="${it.open?'Plega':'Edita els ingredients de'} ${esc(x.n)}" aria-expanded="${!!it.open}" title="${it.open?'Plega':'Edita'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`:''}<small>${fmt(x.k*it.g/100,0)} kcal · P ${fmt(x.p*it.g/100)} · H ${fmt(x.c*it.g/100)} · G ${fmt(x.f*it.g/100)}</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${Qd(x,it.g)}" data-pg="${i}" aria-label="Quantitat de ${esc(x.n)}"><span>${UN(x)}</span><button type="button" data-rm="${i}" aria-label="Treu ${esc(x.n)}">✕</button></li>${it.open&&it.sub?it.sub.map((r,k)=>{const y=all().find(q=>q.id===r.id);return y?`<li class="sub"><span class="pe" data-pe="${i}:${k}" role="button" tabindex="0">${esc(y.n)}<small>${fmt(y.k*r.g/100,0)} kcal</small></span><input type="number" min="0" step="any" inputmode="decimal" value="${Qd(y,r.g)}" data-sg="${i}:${k}" aria-label="Quantitat de ${esc(y.n)}"><span>${UN(y)}</span><button type="button" data-srm="${i}:${k}" aria-label="Treu ${esc(y.n)}">✕</button></li>`:''}).join('')+`<li class="sub subf"><button type="button" class="plbtn" data-ed="${i}">Plega el plat</button><button type="button" class="plbtn" data-sup="${i}">Desa els canvis a la recepta</button></li>`:''}`).join(''):'<li class="empty" style="display:block">El plat és buit. Tria un aliment a dalt i prem «Afegeix al plat».</li>';
   const t=totals(),kp=t.p*4,kc=t.c*4,kf=t.f*9,kt=kp+kc+kf||1,pct=v=>Math.round(v/kt*100);
   $('pl-tot').innerHTML=`<div class="kc"><span>Total del plat${t.g?` (${fmt(t.g,0)} g)`:''}</span><b>${fmt(t.k,0)} kcal</b></div>
 <div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
@@ -1042,7 +1044,7 @@ function drawPick(){
   const u=UU(x), avg=u?(u[2]+u[3])/2:0;
   $('ppick').innerHTML=`<b>${esc(x.n)}</b>${prepBtns(x,'data-pp')}${mlBtns(x,'data-mlp')}${uBtns(x,'data-up')}<div class="r"><input type="number" id="pg" min="0" step="any" inputmode="decimal" value="${Qd(x,pick.g)}" aria-label="Quantitat"><span>${UN(x)}</span>
 ${u?`<span class="un"><button type="button" data-pn="-1" aria-label="Una menys">−</button><input id="pn" type="number" min="0" step="any" inputmode="decimal" value="${Math.round(pick.g/avg*10)/10}" aria-label="Nombre de ${u[1]}"><button type="button" data-pn="1" aria-label="Una més">+</button><span>${u[1]}</span></span>`:(sdOf(x)?[5,10,15,30]:LQ(x)?[100,200,250,330]:[50,100,150,200]).map(v=>`<button type="button" data-pu="${Gd(x,v)}">${v} ${UN(x)}</button>`).join('')}
-<button type="button" class="go" id="pgo">Afegeix al plat</button></div>
+<button type="button" class="go" id="pgo">${pick.edit?'Desa':'Afegeix al plat'}</button>${pick.edit?'<button type="button" id="pcan">Cancel·la</button>':''}</div>
 <small>${fmt(x.k*pick.g/100,0)} kcal · P ${fmt(x.p*pick.g/100)} g · H ${fmt(x.c*pick.g/100)} g · G ${fmt(x.f*pick.g/100)} g${u?` · 1 ${u[0]} ≈ ${u[2]===u[3]?fmt(Qd(x,u[2])):fmt(Qd(x,u[2]))+'-'+fmt(Qd(x,u[3]))} ${UN(x)}`:''}</small>`;
 }
 $('pq').addEventListener('input',()=>{pick=null;drawPick();drawRes()});
@@ -1053,13 +1055,19 @@ $('ppick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.mlp){const x=all().find(i=>i.id===pick.id);setMl(x.n,b.dataset.mlp==='ml');drawPick();drawPlate();return}
   if(b.dataset.pu){pick.g=+b.dataset.pu;drawPick()}
   if(b.dataset.pn){const x=all().find(i=>i.id===pick.id),u=UU(x),avg=(u[2]+u[3])/2,n=Math.max(1,Math.round(pick.g/avg)+ +b.dataset.pn);pick.g=Math.round(n*avg*10)/10;drawPick()}
+  if(b.id==='pcan'){pick=null;drawPick();return}
+  if(b.id==='pgo'&&pick.edit){const e=pick.edit,it=plate[e.a];if(it){if(e.k!=null&&it.sub&&it.sub[e.k]){it.sub[e.k].id=pick.id;it.sub[e.k].g=pick.g;it.g=subSum(it)}else if(e.k==null){it.id=pick.id;it.g=pick.g}}pick=null;$('pq').value='';drawPick();savePlate();return}
   if(b.id==='pgo'){const ex=plate.find(p=>p.id===pick.id);if(ex)ex.g+=pick.g;else plate.push({id:pick.id,g:pick.g});pick=null;$('pq').value='';drawPick();savePlate();$('pq').focus()}});
 $('ppick').addEventListener('input',e=>{if(e.target.id==='pn'){const x=all().find(i=>i.id===pick.id),u=UU(x),n=parseFloat(String(e.target.value).replace(',','.'));if(u&&n>0){const v=Math.round(n*(u[2]+u[3])/2*10)/10;pick.g=v;$('pg').value=Qd(x,v);$('pg').parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}return}
   if(e.target.id==='pg'){const x0=all().find(i=>i.id===pick.id),u0=x0&&(UU(x0)),v0=Gd(x0,parseFloat(e.target.value));if(u0&&v0>0&&$('pn'))$('pn').value=Math.round(v0/((u0[2]+u0[3])/2)*10)/10}
   if(e.target.id==='pg'){const x=all().find(i=>i.id===pick.id),v=Gd(x,parseFloat(e.target.value));if(v>0){pick.g=v;e.target.parentNode.nextElementSibling.firstChild.textContent=`${fmt(x.k*v/100,0)} kcal · P ${fmt(x.p*v/100)} g · H ${fmt(x.c*v/100)} g · G ${fmt(x.f*v/100)} g`}}});
 $('ppick').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pg')$('pgo').click()});
 function savePlate(){store.set('cm-plate',plate);drawPlate()}
-$('pl-items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){plate.splice(+b.dataset.rm,1);savePlate();return}
+function openEdit(s){const [a,k]=String(s).split(':').map(v=>v===undefined?null:+v),it=plate[a];if(!it)return;const r=k!=null&&it.sub?it.sub[k]:it;if(!r)return;
+  pick={id:r.id,g:r.g,edit:{a,k:k==null?null:k}};$('pq').value='';$('pres').innerHTML='';drawPick();$('ppick').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('pl-items').addEventListener('keydown',e=>{const pe=e.target.closest('[data-pe]');if(pe&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEdit(pe.dataset.pe)}});
+$('pl-items').addEventListener('click',e=>{const pe=e.target.closest('[data-pe]');if(pe&&!e.target.closest('button,input')){openEdit(pe.dataset.pe);return}
+  const b=e.target.closest('[data-rm]');if(b){plate.splice(+b.dataset.rm,1);savePlate();return}
   const sr=e.target.closest('[data-srm]');if(sr){const [a,k]=sr.dataset.srm.split(':').map(Number),it=plate[a];it.sub.splice(k,1);if(!it.sub.length)plate.splice(a,1);else it.g=subSum(it);savePlate();return}
   const su=e.target.closest('[data-sup]');if(su){const it=plate[+su.dataset.sup],c=custom.find(x=>x.id===it.id),y=eff(it);if(!c||!it.sub)return;
     Object.assign(c,{k:Math.round(y.k),p:Math.round(y.p*10)/10,c:Math.round(y.c*10)/10,f:Math.round(y.f*10)/10,fi:Math.round((y.fi||0)*10)/10,s:Math.round((y.s||0)*10)/10,items:it.sub.map(r=>({id:r.id,g:r.g})),u:['plat','plats',subSum(it),subSum(it)]});
@@ -1687,7 +1695,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=52;
+const APPV=53;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
