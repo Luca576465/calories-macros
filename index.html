@@ -450,7 +450,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 48.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 49.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -839,7 +839,29 @@ Llibret de pernil i formatge (San Jacobo)|san jacobo,sanjacobo,llibret de pernil
 Llibret de llom amb formatge|libritos de lomo con queso,llibret de formatge|m|250|17.0|12.5|14.5|0.7|0.7
 Llibret de lluç amb pernil i formatge|libritos de merluza,llibret de peix|p|215|13.0|15.0|11.5|0.8|1.0
 Mandonguilles|albondigas,mandonguilles,albondigas sin salsa,meatballs|m|240|15.5|8.0|16.0|0.5|1.0
-Mandonguilles de pollastre|albondigas de pollo|m|190|17.0|7.0|10.5|0.5|0.8`;
+Mandonguilles de pollastre|albondigas de pollo|m|190|17.0|7.0|10.5|0.5|0.8
+Roquefort|queso roquefort,formatge blau|o|369|21.5|2.0|30.6|0|0.5
+Formatge blau (gorgonzola)|gorgonzola,queso azul,blue cheese|o|353|21.4|2.3|28.7|0|0.5
+Cabrales|queso cabrales,valdeón|o|380|21.0|1.0|32.5|0|0.5
+Brie|queso brie|o|334|20.8|0.5|27.7|0|0.5
+Camembert|queso camembert|o|300|19.8|0.5|24.3|0|0.5
+Formatge de cabra (rul·lo)|rulo de cabra,queso de cabra,goat cheese|o|330|20.0|1.5|27.0|0|1.0
+Formatge de cabra fresc|queso de cabra fresco|o|268|18.5|1.5|21.0|0|1.0
+Ricotta|requeson,mató italià|o|174|11.3|3.0|13.0|0|0.3
+Mató|mato,requesón catalan|o|130|11.0|3.5|8.0|0|3.5
+Burrata|burrata|o|260|13.0|1.5|22.5|0|1.0
+Mascarpone|mascarpone|o|429|4.6|4.0|44.0|0|4.0
+Halloumi|halloumi|o|321|21.0|2.2|25.5|0|1.5
+Formatge manxego semicurat|manchego semicurado|o|375|24.0|0.5|31.0|0|0.5
+Formatge tetilla|tetilla,queso gallego|o|330|21.0|0.5|27.0|0|0.5
+Formatge de Burgos|queso de burgos,queso fresco burgos|o|175|13.0|3.5|12.0|0|3.5
+Formatge de Burgos 0%|queso de burgos 0|o|70|12.0|4.0|0.3|0|4.0
+Grana padano|grana padano|o|384|33.0|0|28.0|0|0
+Gruyère|gruyere|o|413|29.8|0.4|32.3|0|0.4
+Provolone|provolone|o|351|25.6|2.1|26.6|0|0.6
+Formatge fumat|queso ahumado,san simon|o|340|22.0|1.0|27.5|0|0.5
+Formatge ratllat (4 formatges)|queso rallado,4 quesos|o|380|26.0|1.5|30.0|0|0.5
+Formatge Idiazabal|idiazabal,queso idiazabal|o|410|26.0|0.5|34.0|0|0.5`;
 
 const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus productes',w:'Els meus plats'};
 const catOf=x=>x.cat==='u'&&x.src==='plat'?'w':x.cat;
@@ -871,6 +893,7 @@ const U={'Ou':['ou','ous',50,60,'mida M, sense closca'],"Clara d'ou":['clara','c
 'Pa de motlle':['llesca','llesques',25,30],'Nectarina':['nectarina','nectarines',130,160,'sense pinyol'],'Paraguaià':['paraguaià','paraguaians',90,120,'sense pinyol'],'Pruna':['pruna','prunes',50,70,'sense pinyol'],'Caqui':['caqui','caquis',180,250],'Papaia':['tros','trossos',140,160,'una papaia mitjana pelada en té unes 3'],'Xirimoia':['xirimoia','xirimoies',200,300,'part que es menja'],'Aranja':['mitja aranja','mitges aranges',120,150,'part que es menja'],'Llima':['llima','llimes',45,65],'Litxis':['litxi','litxis',8,12,'pelat'],'Fruita de la passió':['fruita','fruites',15,20,'polpa'],'Nespra':['nespra','nesples',30,40,'sense pinyols'],'Codony':['codony','codonys',200,250],'Mores':['grapat','grapats',70,80],'Pitahaya':['pitahaya','pitahayes',250,350,'part que es menja'],'Coco':['tros','trossos',40,50],'Guaiaba':['guaiaba','guaiabes',55,90],'Kiwi groc':['kiwi','kiwis',80,100,'pelat'],'Figues seques':['figa','figues',15,20],'Orellanes':['orellana','orellanes',7,9],'Nabius vermells secs':['grapat','grapats',25,30],'Mango deshidratat':['tira','tires',8,12],'Codonyat':['porció','porcions',30,40],
 'Llibret de llom amb pernil i formatge':['llibret','llibrets',90,120,'fregit'],'Llibret de pollastre amb pernil i formatge':['llibret','llibrets',130,170,'fregit'],'Llibret de pernil i formatge (San Jacobo)':['llibret','llibrets',80,100,'fregit'],'Llibret de llom amb formatge':['llibret','llibrets',90,120,'fregit'],'Llibret de lluç amb pernil i formatge':['llibret','llibrets',80,110,'fregit'],
 'Mandonguilles':['mandonguilla','mandonguilles',20,30,'cuita, de mida mitjana'],'Mandonguilles de pollastre':['mandonguilla','mandonguilles',20,30,'cuita'],
+'Brie':['porció','porcions',25,30],'Camembert':['porció','porcions',25,30],'Formatge de cabra (rul·lo)':['rodanxa','rodanxes',20,25],'Burrata':['burrata','burrates',100,125],'Mató':['tarrina','tarrines',100,120],'Formatge de Burgos':['tarrina','tarrines',70,80,'tarrina individual'],'Formatge de Burgos 0%':['tarrina','tarrines',70,80,'tarrina individual'],'Mascarpone':['cullerada','cullerades',15,20],'Halloumi':['llesca','llesques',25,30],'Roquefort':['tros','trossos',15,20],'Formatge blau (gorgonzola)':['tros','trossos',15,20],'Cabrales':['tros','trossos',15,20],'Formatge ratllat (4 formatges)':['grapat','grapats',10,15],
 'Pa blanc':['llesca','llesques',30,40,'una barra sencera pesa uns 250 g'],'Pa integral':['llesca','llesques',30,40],'Barra de pa':['barra','barres',230,250],'Rodanxa de baguette':['rodanxa','rodanxes',10,15],'Mitja barra de pa':['mitja barra','mitges barres',115,125],'Panet de quart':['panet','panets',90,110],'Panet':['panet','panets',60,80],'Pa de pagès':['llesca','llesques',40,50],'Pa de motlle integral':['llesca','llesques',25,30],'Tortilla de blat (wrap)':['tortilla','tortilles',40,60],'Pa de pita':['pita','pites',60,70],'Pa de sègol':['llesca','llesques',25,35],'Pa sense gluten':['llesca','llesques',25,35],'Biscotes':['biscota','biscotes',8,10],"Tortetes d'arròs":['torteta','tortetes',7,9],'Croissant':['croissant','croissants',50,70],'Galetes Dinosaurus':['galeta','galetes',8,10],'Galetes Lotus Biscoff':['galeta','galetes',6,8],'Galetes Príncipe':['galeta','galetes',14,16],'Galetes María':['galeta','galetes',6,7],'Galetes Oreo':['galeta','galetes',11,11],'Galetes Chips Ahoy':['galeta','galetes',10,11],'Galetes digestive':['galeta','galetes',14,15],'Donut glacé':['donut','donuts',50,52],'Croissant de xocolata':['croissant','croissants',60,80],'Napolitana de xocolata':['napolitana','napolitanes',80,100],'Palmera de xocolata':['palmera','palmeres',90,120],'Ensaïmada':['ensaïmada petita','ensaïmades petites',50,70],'Magdalena':['magdalena','magdalenes',25,30],'Muffin de xocolata':['muffin','muffins',75,90],'Bollycao':['bollycao','bollycaos',60,60],'Phoskitos':['phoskito','phoskitos',30,35],'Pantera Rosa':['pantera rosa','panteres roses',50,55],'Kinder Bueno':['barreta','barretes',21,22],
 'Nous':['nou','nous',4,6,'sense closca'],'Ametlles':['ametlla','ametlles',1,1.5],'Avellanes':['avellana','avellanes',1,1.5],'Anacards':['anacard','anacards',1.5,2],'Olives verdes':['oliva','olives',3,5,'sense pinyol'],'Olives negres':['oliva','olives',3,4,'sense pinyol'],
 'Iogurt natural':['iogurt','iogurts',125,125],'Iogurt grec':['iogurt','iogurts',115,125],'Iogurt grec 0%':['iogurt','iogurts',120,150],'Mozzarella fresca':['bola','boles',100,125],
@@ -1647,7 +1670,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=48;
+const APPV=49;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
