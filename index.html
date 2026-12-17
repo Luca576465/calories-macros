@@ -450,7 +450,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 49.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 50.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1064,7 +1064,10 @@ function drawRecs(){
 function setRec(id){plRec=id;store.set('cm-plrec',id);drawRecs()}
 function loadRec(id){
   const c=custom.find(x=>x.id===id);if(!c||!c.items)return;
-  plate=c.items.filter(r=>all().some(i=>i.id===r.id)).map(r=>({id:r.id,g:r.g}));savePlate();
+  const its=c.items.filter(r=>all().some(i=>i.id===r.id));
+  if(plate.length){for(const r of its){const ex=plate.find(p=>p.id===r.id);if(ex)ex.g=Math.round((ex.g+r.g)*10)/10;else plate.push({id:r.id,g:r.g})}savePlate();if(plRec)setRec('');$('pl-name').value='';go('plat');
+    $('pl-msg').textContent=`He afegit «${c.n}» al que ja tenies al plat. Pots canviar els grams de cada ingredient a la llista.`;return}
+  plate=its.map(r=>({id:r.id,g:r.g}));savePlate();
   $('pl-name').value=c.n;setRec(id);go('plat');
   $('pl-msg').textContent=`He obert «${c.n}» amb les quantitats desades. Si avui n'hi ha més o menys d'alguna cosa, canvia els grams i guarda'l al diari. Si vols que el canvi quedi per sempre, prem «Actualitza».`;
 }
@@ -1670,7 +1673,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=49;
+const APPV=50;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
