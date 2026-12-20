@@ -2,13 +2,14 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calories i macros</title>
 <meta name="theme-color" content="#6b4a32">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-v2.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calories">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,17 +343,149 @@ header .top{justify-content:space-between}
 #roast .bb button{position:absolute;top:4px;right:4px;min-width:40px;min-height:40px;border:0;background:none;color:#1d140e;font-size:18px;cursor:pointer}
 @keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){#roast .bb{animation:none}}
+/* ===== ESBORRANY: aspecte d'app nativa ===== */
+:root{--r:18px;--sh:0 1px 2px rgba(60,40,20,.06),0 6px 18px rgba(60,40,20,.07);--tabh:64px}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;background:var(--hd)}
+body{background:var(--bg);padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);min-height:100dvh}
+button,nav,.chips,summary{-webkit-user-select:none;user-select:none}
+button{touch-action:manipulation}
+button:active{transform:scale(.97);transition:transform .08s}
+/* barra superior compacta */
+header{position:sticky;top:0;z-index:30;padding:calc(env(safe-area-inset-top) + 8px) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))!important;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+header .top{min-height:44px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px!important;letter-spacing:.01em}
+.brand img{border-radius:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.25)}
+.top{flex-wrap:nowrap}
+.top>.iconb#mode{order:3}
+.iconb{min-width:40px!important;min-height:40px!important;background:rgba(255,255,255,.14)!important;color:#fff!important}
+.iconb svg{width:21px;height:21px}
+#calc-b svg{color:#fff!important}
+/* barra de pestanyes a baix, com una app */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;margin:0!important;max-width:none!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0!important;padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid var(--line)}
+.tabs a{flex-direction:column!important;flex-wrap:nowrap!important;gap:2px!important;min-height:50px!important;padding:4px 0!important;border:0!important;border-radius:12px!important;background:none!important;color:var(--soft)!important;font-size:11px!important;font-weight:600;position:relative}
+.tabs a svg{width:25px;height:25px}
+.tabs a[aria-current=page]{color:light-dark(#6b4a32,#f0e6d8)!important}
+.tabs a[aria-current=page] svg{color:var(--oc)}
+.tabs a[aria-current=page]::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--oc)}
+.tabs small#pl-badge{position:absolute;top:0;left:calc(50% + 6px);font-size:10px!important;min-width:18px;padding:0 5px}
+/* seccions: títol gran tipus iOS, sense franges */
+#sbox,#plat,#sw,#avui{background:var(--bg)!important;border-top:0!important;padding-top:18px!important}
+#sbox h2,#plat h2,#sw h2,#avui h2{font-size:34px!important;letter-spacing:-.01em;margin-bottom:12px}
+#sbox h2 svg,#plat h2 svg,#sw h2 svg{display:none}
+#sbox>.wrap>p,#plat h2+.note{display:none}
+main[data-view=aliments]::before{background:var(--bg)!important}
+#sbox{border-bottom:0!important;padding-bottom:0!important}
+.eyebrow{margin:0;color:var(--soft);font-size:14px;font-weight:600;text-transform:none}
+/* cercador */
+#q{border:0!important;border-radius:14px!important;background:var(--hov)!important;font-size:17px!important;padding:12px 16px 12px 42px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%237a6552' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+#q:focus{outline:2px solid var(--oc)!important;outline-offset:0!important}
+/* categories: fitxes amb il·lustració que llisquen de costat */
+.chips{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x proximity;margin:14px calc(-1*max(5vw,16px)) 0!important;padding:4px max(5vw,16px) 12px;scrollbar-width:none;gap:10px!important;scroll-padding-inline:max(5vw,16px)}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;width:82px;min-height:92px!important;padding:6px 4px 8px!important;border-radius:16px!important;border:0!important;background:var(--card)!important;box-shadow:var(--sh);font-size:12px!important;font-weight:600;line-height:1.15;text-align:center;color:var(--ink)!important}
+.chips button::before{content:"";width:52px;height:52px;background:center/contain no-repeat;flex:0 0 auto}
+.chips button[aria-pressed=true]{background:var(--hd)!important;color:#fff!important;box-shadow:0 4px 14px rgba(107,74,50,.35)}
+.chips button[data-c=""]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c99a3b' stroke-width='1.8'%3E%3Crect x='4' y='4' width='7' height='7' rx='2'/%3E%3Crect x='13' y='4' width='7' height='7' rx='2'/%3E%3Crect x='4' y='13' width='7' height='7' rx='2'/%3E%3Crect x='13' y='13' width='7' height='7' rx='2'/%3E%3C/svg%3E");background-size:34px}
+.chips [data-c=f]::before{background-image:url(img/fruita.webp)}
+.chips [data-c=v]::before{background-image:url(img/verdura.webp)}
+.chips [data-c=l]::before{background-image:url(img/llegums.webp)}
+.chips [data-c=c]::before{background-image:url(img/cereals.webp)}
+.chips [data-c=m]::before{background-image:url(img/carn.webp)}
+.chips [data-c=p]::before{background-image:url(img/peix.webp)}
+.chips [data-c=o]::before{background-image:url(img/lactics.webp)}
+.chips [data-c=n]::before{background-image:url(img/fruitssecs.webp)}
+.chips [data-c=g]::before{background-image:url(img/olis.webp)}
+.chips [data-c=d]::before{background-image:url(img/dolcos.webp)}
+.chips [data-c=k]::before{background-image:url(img/galetes.webp)}
+.chips [data-c=b]::before{background-image:url(img/begudes.webp)}
+.chips [data-c=x]::before{background-image:url(img/plats.webp)}
+.chips [data-c=a]::before{background-image:url(img/asiatica.webp)}
+.chips [data-c=u]::before,.chips [data-c=w]::before{background-image:url(img/buitplat.webp)}
+/* llistes i targetes */
+#ltog{border:0!important;border-radius:14px!important;box-shadow:var(--sh);background:var(--card)!important}
+#list{border-top:0!important;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+#list>li>button{padding:12px 16px!important;min-height:52px}
+#list>li:last-child>button{border-bottom:0}
+.label,.tot{border:0!important;border-radius:var(--r)!important;box-shadow:var(--sh);background:var(--card)!important}
+.grams{border-bottom:1px solid var(--line)!important}
+.ml-g{border:0!important;box-shadow:var(--sh);border-radius:16px!important}
+#addbox{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:4px 16px;margin-top:14px}
+.dbox{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:4px 16px 12px!important;border-top:0!important}
+#pl-items{border-top:0!important;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:4px 14px!important}
+#pl-items li:last-child{border-bottom:0}
+#pl-items li.empty{text-align:center;padding:8px 10px 18px!important;color:var(--soft)}
+#pl-items li.empty::before{content:"";display:block;width:150px;height:150px;margin:0 auto 4px;background:url(img/buitplat.webp) center/contain no-repeat}
+.aib button{border:0!important;box-shadow:var(--sh);border-radius:16px!important}
+.plbtn,#sv-go,.cgo,.drow button,.drow label{border-radius:14px!important}
+input,select{border-radius:12px!important}
+.svrow{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px!important;border-top:0!important;margin-top:14px}
+#sw .swh button,.phase button{border-radius:99px!important}
+/* gràfic setmanal dins targeta */
+#wk{background:var(--card);border-radius:var(--r) var(--r) 0 0;box-shadow:var(--sh);padding:12px 10px 0}
+#wkl{background:var(--card);border-radius:0 0 var(--r) var(--r);padding:6px 10px 12px;box-shadow:0 8px 14px -10px rgba(60,40,20,.15)}
+/* fulls inferiors amb agafador */
+#calc .cbox,#aik .cbox{border-top:0!important;border-radius:22px 22px 0 0!important;background:var(--bg)!important;position:relative;padding-top:26px!important}
+#calc .cbox::before,#aik .cbox::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:var(--line)}
+footer{text-align:center;font-size:12px!important;border-top:0!important;padding-bottom:20px!important;opacity:.8}
+/* pantalla Avui */
+#avui .wrap{max-width:560px}
+.av-card{background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.av-main{padding:22px 16px 18px;margin-bottom:22px}
+.av-ring{position:relative;width:196px;height:196px;margin:0 auto}
+.av-ring svg{width:100%;height:100%;display:block}
+.av-ring circle{transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)}
+.av-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.av-c b{font:800 42px/1 Archivo,Inter,sans-serif;letter-spacing:-.02em}
+.av-c span{color:var(--soft);font-size:14px;margin-top:2px}
+.av-c em{font-style:normal;font-weight:600;font-size:14px;margin-top:8px;padding:3px 10px;border-radius:99px;background:var(--hov)}
+.av-c em.up{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.av-mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.av-mac div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.av-mac svg{width:52px;height:52px;margin-bottom:2px}
+.av-mac b{font-size:13px;line-height:1.1}
+.av-mac span{font-size:12px;color:var(--soft);line-height:1.2}
+.av-h{font-size:20px;margin:0 0 10px}
+.av-meals{display:grid;gap:10px}
+.av-meal{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.av-meal img{width:56px;height:56px;object-fit:contain;background:var(--hov);border-radius:14px;padding:4px}
+.av-meal b{display:block;font-size:17px}
+.av-meal small{display:block;color:var(--soft);font-size:13px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-meal em{font-style:normal;font-weight:700;white-space:nowrap}
+.av-meal .plus{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:99px;background:var(--hov);color:var(--hd);font-style:normal;font-size:20px}
+#fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 18px);z-index:34;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(179,83,47,.4);cursor:pointer}
+body[data-v=avui] #fab{display:flex}
+/* pantalles grans: tot centrat com un mòbil gran */
+@media(min-width:900px){.tabs{left:50%;right:auto;width:520px;transform:translateX(-50%);border:1px solid var(--line);border-radius:22px 22px 0 0}}
+
+.gset{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:0 14px;margin:14px 0}
+.gset summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;font-weight:600;cursor:pointer;list-style:none}
+.gset summary::-webkit-details-marker{display:none}
+.gset summary small{color:var(--soft);font-weight:400;font-size:14px;display:flex;align-items:center;gap:10px}
+.gset summary small::after{content:"";width:8px;height:8px;border:solid var(--oc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.gset[open] summary small::after{transform:rotate(-135deg)}
+.gset[open]{padding-bottom:12px}
+.gset .phase{margin-top:0}
+#sw .swh{gap:8px}
+[data-view]{scroll-margin-top:90px}
+
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<div class="top"><h1 class="sr">Calories i macros</h1><button type="button" class="iconb" id="mode" aria-label="Canvia entre mode clar i fosc" title="Mode clar / fosc"><svg class="sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><span class="acts"><button type="button" class="iconb" id="calc-b" aria-label="Calcula les calories de manteniment" title="Calculadora de manteniment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v.01"/></svg></button><button type="button" class="iconb" id="topbc" title="Escaneja el codi de barres" aria-label="Escaneja el codi de barres"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8" stroke-width="1.6"/></svg></button><input type="file" id="bc-in" accept="image/*" capture="environment" hidden><button type="button" class="iconb" id="tophoto" aria-label="Afegeix un aliment amb una foto" title="Afegeix un aliment amb una foto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg></button></span></div>
+<div class="top"><h1 class="brand"><img src="img/logo.svg" alt="" width="34" height="34"><span>Calories</span></h1><button type="button" class="iconb" id="mode" aria-label="Canvia entre mode clar i fosc" title="Mode clar / fosc"><svg class="sun" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><span class="acts"><button type="button" class="iconb" id="calc-b" aria-label="Calcula les calories de manteniment" title="Calculadora de manteniment"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v.01"/></svg></button><button type="button" class="iconb" id="topbc" title="Escaneja el codi de barres" aria-label="Escaneja el codi de barres"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8" stroke-width="1.6"/></svg></button><input type="file" id="bc-in" accept="image/*" capture="environment" hidden><button type="button" class="iconb" id="tophoto" aria-label="Afegeix un aliment amb una foto" title="Afegeix un aliment amb una foto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg></button></span></div>
 <nav class="tabs" aria-label="Seccions">
+<a href="#avui" data-tab="avui"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3a9 9 0 0 1 9 9"  stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.2"/></svg><span>Avui</span></a>
 <a href="#aliments" data-tab="aliments"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Aliments</span></a>
-<a href="#plat" data-tab="plat" id="tolink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg><span>El meu plat</span><small id="pl-badge"></small></a>
+<a href="#plat" data-tab="plat" id="tolink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v5M3.5 4v5M2 9h1.5M2.75 9v11"/><path d="M21.5 4c-1.2 1-1.5 3-1.5 5h1.5v11"/></svg><span>Plat</span><small id="pl-badge"></small></a>
 <a href="#diari" data-tab="diari"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg><span>Diari</span></a>
 </nav>
 </div></header>
+<section id="avui" class="band" data-view="avui"><div class="wrap">
+<p class="eyebrow" id="av-date"></p>
+<h2>Avui</h2>
+<div id="av"></div>
+</div></section>
+<button type="button" id="fab" aria-label="Afegeix menjar al plat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <section id="sbox" class="band" data-view="aliments"><div class="wrap">
 <h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> Aliments</h2>
 <p>Escriu un aliment i mira quantes calories té cada 100 g, amb la proteïna, els hidrats i el greix. També pots calcular-ho per a la teva ració.</p>
@@ -403,8 +536,8 @@ header .top{justify-content:space-between}
 <section id="sw" class="band" data-view="diari"><div class="wrap">
 <h2><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"/></svg> El meu diari</h2>
 <div class="swh"><strong id="sw-t"></strong><button type="button" id="sw-p" aria-label="Setmana anterior">‹ Anterior</button><button type="button" id="sw-today">Avui</button><button type="button" id="sw-n" aria-label="Setmana següent">Següent ›</button><input type="date" id="sw-d" aria-label="Ves a una data"></div>
-<div class="phase" role="group" aria-label="Fase"><span>Fase</span><button type="button" data-ph="def">Dèficit</button><button type="button" data-ph="man">Manteniment</button><button type="button" data-ph="vol">Volum</button><label class="rst"><input type="checkbox" id="roast-on"> Mode bronca</label></div>
-<div class="goals2"><label>Manteniment <input type="number" id="g-m" min="0" step="50" inputmode="numeric" aria-label="Calories de manteniment per dia"> kcal/dia</label><label>Objectiu <input type="number" id="g-t" min="0" step="50" inputmode="numeric" placeholder="opcional" aria-label="Objectiu de calories per dia"> kcal/dia</label><label>Pes <input type="number" id="g-w" min="30" step="0.5" inputmode="decimal" aria-label="El teu pes en kg"> kg</label></div>
+<details class="gset"><summary><span>Objectius i fase</span><small id="gs-sum"></small></summary><div class="phase" role="group" aria-label="Fase"><span>Fase</span><button type="button" data-ph="def">Dèficit</button><button type="button" data-ph="man">Manteniment</button><button type="button" data-ph="vol">Volum</button><label class="rst"><input type="checkbox" id="roast-on"> Mode bronca</label></div>
+<div class="goals2"><label>Manteniment <input type="number" id="g-m" min="0" step="50" inputmode="numeric" aria-label="Calories de manteniment per dia"> kcal/dia</label><label>Objectiu <input type="number" id="g-t" min="0" step="50" inputmode="numeric" placeholder="opcional" aria-label="Objectiu de calories per dia"> kcal/dia</label><label>Pes <input type="number" id="g-w" min="30" step="0.5" inputmode="decimal" aria-label="El teu pes en kg"> kg</label></div></details>
 <div id="roast" aria-live="polite"></div>
 <div class="wk" id="wk"></div>
 <div class="wkl" id="wkl"></div>
@@ -459,7 +592,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 56.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 57.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1735,7 +1868,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=56;
+const APPV=57;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
@@ -1751,14 +1884,43 @@ $('mode').addEventListener('click',()=>{const m=isDark()?'light':'dark';document
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncMode)}catch(e){}
 new MutationObserver(syncMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 syncMode();
-const VIEWS=['aliments','plat','diari'];
-function show(v){if(!VIEWS.includes(v))v='aliments';for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;for(const a of document.querySelectorAll('[data-tab]'))a.toggleAttribute('aria-current',false),a.dataset.tab===v&&a.setAttribute('aria-current','page');window.scrollTo(0,0)}
+// ---------- Pantalla «Avui» (esborrany de redisseny) ----------
+const MIMG={Esmorzar:'begudes',Dinar:'plats',Berenar:'galetes',Sopar:'peix',Snacks:'fruitssecs'};
+function ring(r,sw,frac,col,bg){const C=2*Math.PI*r,f=Math.max(0,Math.min(1,frac));
+  return `<circle r="${r}" cx="50%" cy="50%" fill="none" stroke="${bg}" stroke-width="${sw}"/>`+(f>0?`<circle r="${r}" cx="50%" cy="50%" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)" style="transform-origin:center"/>`:'')}
+function drawAvui(){
+  const box=$('av');if(!box)return;
+  const d=today(),items=diary[d]||[],t=sum(items),R=refK()||0,w=goals.w||80;
+  const dt=new Date().toLocaleDateString('ca-ES',{weekday:'long',day:'numeric',month:'long'});
+  $('av-date').textContent=dt.charAt(0).toUpperCase()+dt.slice(1);
+  // objectius de macros aproximats: 2 g/kg de proteïna, 25 % de greix, la resta hidrats
+  const P=Math.round(2*w),F=Math.round(R*.25/9),Cc=Math.max(0,Math.round((R-P*4-F*9)/4));
+  const left=R-t.k,over=left<0;
+  const mac=[['Proteïna',t.p,P,'var(--pr)'],['Hidrats',t.c,Cc,'var(--ch)'],['Greix',t.f,F,'var(--fa)']];
+  const meals=MEALS.map(m=>{const l=items.filter(i=>i.meal===m);return[m,l,sum(l).k]});
+  box.innerHTML=`<div class="av-card av-main">
+<div class="av-ring"><svg viewBox="0 0 220 220" aria-hidden="true">${ring(96,16,R?t.k/R:0,over?'var(--red)':'var(--oc)','var(--line)')}</svg>
+<div class="av-c"><b>${fmt(t.k,0)}</b><span>de ${fmt(R,0)} kcal</span><em class="${over?'up':''}">${over?`+${fmt(-left,0)} de més`:`en queden ${fmt(left,0)}`}</em></div></div>
+<div class="av-mac">${mac.map(([n,v,g,c])=>`<div><svg viewBox="0 0 60 60" aria-hidden="true">${ring(24,6,g?v/g:0,c,'var(--line)')}</svg><b>${n}</b><span>${fmt(v,0)} / ${fmt(g,0)} g</span></div>`).join('')}</div>
+</div>
+<h3 class="av-h">Àpats d'avui</h3>
+<div class="av-meals">${meals.map(([m,l,k])=>`<button type="button" class="av-card av-meal" data-meal="${m}"><img src="img/${MIMG[m]}.webp" alt="" width="56" height="56"><span><b>${m}</b><small>${l.length?esc(l.slice(0,3).map(i=>i.n).join(', '))+(l.length>3?'…':''):'Encara no hi has posat res'}</small></span><em>${l.length?fmt(k,0)+' kcal':'<i class="plus">+</i>'}</em></button>`).join('')}</div>`;
+}
+$('av').addEventListener('click',e=>{const b=e.target.closest('.av-meal');if(!b)return;const m=b.dataset.meal,d=today();
+  if((diary[d]||[]).some(i=>i.meal===m)){sw.day=d;mOpen.add(d+m);drawWeek();go('diari');setTimeout(()=>{const g=document.querySelector(`.ml-g[data-meal="${m}"]`);g&&g.scrollIntoView({block:'center',behavior:'smooth'})},50)}
+  else{$('sv-m').value=m;go('plat')}});
+$('fab').addEventListener('click',()=>go('plat'));
+{const _dw=drawWeek;drawWeek=function(){_dw();const P={def:'Dèficit',man:'Manteniment',vol:'Volum'}[goals.ph]||'';$('gs-sum').textContent=`${P} · ${fmt(refK(),0)} kcal`;if(document.body.dataset.v==='avui')drawAvui()}}
+addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),0));
+
+const VIEWS=['avui','aliments','plat','diari'];
+function show(v){if(!VIEWS.includes(v))v='avui';document.body.dataset.v=v;if(v==='avui')drawAvui();for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;for(const a of document.querySelectorAll('[data-tab]'))a.toggleAttribute('aria-current',false),a.dataset.tab===v&&a.setAttribute('aria-current','page');window.scrollTo(0,0)}
 function go(v){if(location.hash!=='#'+v){try{location.hash=v}catch(e){}}show(v)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelector('.tabs').addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a){e.preventDefault();go(a.dataset.tab)}});
 show(location.hash.slice(1));
 render();drawPlate();drawWeek();connect();
-$('q').focus({preventScroll:true});
+if(document.body.dataset.v==='aliments')$('q').focus({preventScroll:true});
 }
 </script>
 </body>
