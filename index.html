@@ -50,6 +50,8 @@ main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(
 .prep{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .prep button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--hd);background:none;color:inherit;cursor:pointer}
 .prep button[aria-pressed=true]{background:var(--hd);color:#fff;font-weight:600}
+.uset input{width:110px;font:inherit;font-size:16px;padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+.uset #us-g{width:80px}
 .un{display:inline-flex;align-items:center;gap:6px}
 .un input{width:70px!important;font:inherit;font-size:18px;text-align:center;padding:8px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 .un button{min-width:44px;font-size:20px!important;font-weight:700}
@@ -457,7 +459,7 @@ header .top{justify-content:space-between}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 55.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 56.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1019,7 +1021,7 @@ function detail(){
 <h2>${esc(x.n)}</h2>
 ${prepBtns(x,'data-prep')}${mlBtns(x,'data-mlu')}${uBtns(x,'data-uu')}<div class="grams"><label for="g">Quantitat</label><input id="g" type="number" min="0" step="any" inputmode="decimal" value="${qq}"><span>${uu}</span>
 ${(sdOf(x)?[5,10,15,30,50]:LQ(x)?[100,200,250,330,500]:[50,100,150,200,250]).map(v=>`<button type="button" data-g="${Gd(x,v)}" aria-pressed="${Math.abs(qq-v)<.05}">${v} ${uu}</button>`).join('')}
-${unit(x)}</div>
+${unit(x)}${x.cat==='u'&&x.src!=='plat'&&!UU(x)?`<div class="unit uset"><p><b>Es compta per unitats?</b> Digues com es diu una unitat i quant pesa (ho posa el paquet, p. ex. «1 galeta = 12,5 g»).</p><input id="us-n" placeholder="galeta" value="${esc((guessUnit(x.n)||[''])[0])}" aria-label="Nom de la unitat"><input id="us-g" type="number" min="0" step="any" inputmode="decimal" placeholder="g" value="${(guessUnit(x.n)||[0,''])[1]}" aria-label="Grams d'una unitat"><span>g</span><button type="button" id="us-go">Desa</button></div>`:''}</div>
 <div class="kc"><span>Energia ${per}</span><b>${fmt(x.k*m,0)} kcal</b></div>
 <div class="split" aria-hidden="true"><i style="width:${kp/kt*100}%;background:var(--pr)"></i><i style="width:${kc/kt*100}%;background:var(--ch)"></i><i style="width:${kf/kt*100}%;background:var(--fa)"></i></div>
 <p class="legend">D'on vénen les calories: proteïna ${pct(kp)}% · hidrats ${pct(kc)}% · greix ${pct(kf)}%</p>
@@ -1163,6 +1165,7 @@ $('list').addEventListener('click',e=>{if(e.target.closest('#detail'))return;con
 $('detail').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.g){st.g=+b.dataset.g;detail();save()}
+  if(b.id==='us-go'){const x=custom.find(c=>c.id===st.sel),n=($('us-n').value.trim()||'unitat').toLowerCase().slice(0,30),g=parseFloat(String($('us-g').value).replace(',','.'));if(!x||!(g>0)){$('us-g').focus();return}x.u=[n,plu(n),g,g];putCustom(x);custom=custom.filter((v,ix,a)=>a.findIndex(w=>w.id===v.id)===ix);store.set('cm-custom',custom);st.g=g;detail();toast(`Fet: ara «${x.n}» es compta per ${plu(n)}.`);return}
   if(b.dataset.prep){st.sel=b.dataset.prep;detail();save();return}
   if(b.dataset.uu){const x=all().find(i=>i.id===st.sel);setU(x.n,+b.dataset.uu);const u=UU(x);st.g=Math.round((u[2]+u[3])/2*10)/10;detail();save();return}
   if(b.dataset.mlu){const x=all().find(i=>i.id===st.sel);setMl(x.n,b.dataset.mlu==='ml');detail();drawPlate();return}
@@ -1354,7 +1357,7 @@ function checkForm(){const v=id=>parseFloat(($(id).value||'').replace(',','.'));
 for(const id of ['a-k','a-p','a-c','a-f','a-fi'])$(id).addEventListener('input',()=>{phSrc=phSrc==='etiqueta'?'etiqueta-editat':phSrc;checkForm()});
 const plu=w=>{const p=w.split(' ');const h=p[0];p[0]=/a$/.test(h)?h.slice(0,-1)+'es':/ó$/.test(h)?h.slice(0,-1)+'ons':/[sx]$/.test(h)?h:h+'s';return p.join(' ')};
 // endevina la unitat pel nom: primer els aliments que ja coneixem, després paraules típiques
-const UG=[[/llet|beguda|suc|batut|kefir|bebida|leche|zumo/,'got',250],[/refresc|cola|llauna|lata|cervesa|cerveza/,'llauna',330],[/\boli\b|aceite/,'cullerada',13],[/\bmel\b|miel|melmelada|mermelada|xarop|sirope/,'cullerada',20],[/salsa|maionesa|ketchup|mostassa|crema de|untar|hummus/,'cullerada',15],[/\bou\b|\bous\b|huevo/,'ou',55],[/galet|galleta|cookie/,'galeta',10],[/iogurt|yogur|skyr|kefir/,'iogurt',125],[/dàtil|datil|dátil/,'dàtil',8],[/barreta|barrita|bar\b/,'barreta',35],[/llesca|pa de motlle|pan de molde/,'llesca',28],[/croissant|magdalena|donut|muffin|napolitana/,'unitat',60],[/proteïna|proteina|whey/,'cacet',30],[/formatget|quesito/,'formatget',15],[/tortet|tortita/,'torteta',8],[/onça|xocolata|chocolate/,'onça',8]];
+const UG=[[/llet|beguda|suc|batut|kefir|bebida|leche|zumo/,'got',250],[/refresc|cola|llauna|lata|cervesa|cerveza/,'llauna',330],[/\boli\b|aceite/,'cullerada',13],[/\bmel\b|miel|melmelada|mermelada|xarop|sirope/,'cullerada',20],[/salsa|maionesa|ketchup|mostassa|crema de|untar|hummus/,'cullerada',15],[/\bou\b|\bous\b|huevo/,'ou',55],[/galet|galleta|cookie|biscuit|digestive|oreo|\bmaria\b|principe|chips ahoy|tostarica|dinosaurus/,'galeta',10],[/iogurt|yogur|skyr|kefir/,'iogurt',125],[/dàtil|datil|dátil/,'dàtil',8],[/barreta|barrita|bar\b/,'barreta',35],[/llesca|pa de motlle|pan de molde/,'llesca',28],[/croissant|magdalena|donut|muffin|napolitana/,'unitat',60],[/proteïna|proteina|whey/,'cacet',30],[/formatget|quesito/,'formatget',15],[/tortet|tortita/,'torteta',8],[/onça|xocolata|chocolate/,'onça',8]];
 function guessUnit(name){
   const n=norm(name);if(!n)return null;
   if(/medjool/.test(n))return['dàtil',22];
@@ -1732,7 +1735,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=55;
+const APPV=56;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
