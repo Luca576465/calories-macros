@@ -1088,7 +1088,21 @@ Mozzarella de búfala|mozzarella di bufala,mozzarella bufala|o|255|16.7|0.4|21.0
 Mozzarella light|mozzarella ligera|o|165|18.0|1.5|9.5|0|1.5
 Caciocavallo|caciocavallo|o|365|27.0|1.0|28.0|0|0.5
 Robiola|robiola|o|320|14.0|2.0|28.0|0|2.0
-Parmigiano Reggiano|parmigiano,reggiano|o|392|33.0|0|28.4|0|0`;
+Parmigiano Reggiano|parmigiano,reggiano|o|392|33.0|0|28.4|0|0
+Pizza marinara|pizza marinara|x|220|6.0|36.0|5.5|2.0|3.0
+Pizza diavola|pizza diavola,pizza de pepperoni,pepperoni|x|270|11.0|30.0|12.0|2.0|3.0
+Pizza quattro formaggi|pizza 4 formatges,cuatro quesos,quattro formaggi|x|290|13.0|29.0|14.0|1.5|2.5
+Pizza capricciosa|pizza capricciosa|x|245|10.0|30.0|9.5|2.0|3.0
+Pizza prosciutto|pizza pernil dolç,jamon york,prosciutto cotto|x|245|11.0|30.0|9.0|1.5|3.0
+Pizza prosciutto e funghi|pizza pernil i xampinyons,jamon y champiñones|x|235|10.5|30.0|8.5|2.0|3.0
+Pizza barbacoa|pizza barbacoa,bbq|x|265|11.0|31.0|11.0|1.5|6.0
+Pizza hawaiana|pizza hawaiana,pinya|x|240|10.0|32.0|8.0|1.8|6.0
+Pizza vegetal|pizza vegetariana,verdures|x|210|8.0|30.0|6.5|2.5|3.5
+Pizza carbonara|pizza carbonara|x|280|11.0|29.0|13.5|1.5|2.5
+Pizza de tonyina|pizza tonyina,atun|x|245|11.5|29.0|9.0|2.0|3.0
+Pizza napolitana|pizza napoli,anxoves,anchoas|x|235|10.0|31.0|8.0|2.0|3.0
+Pizza bufala|pizza bufala,mozzarella de bufala|x|250|10.5|31.0|9.5|2.0|3.0
+Calzone|pizza calzone,pizza calzone|x|260|11.0|31.0|10.0|1.5|2.5`;
 
 const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus productes',w:'Els meus plats'};
 const catOf=x=>x.cat==='u'&&x.src==='plat'?'w':x.cat;
@@ -1149,7 +1163,8 @@ for(const [bn,fn,on] of ARR){const b=BN(bn);if(!b)continue;
   f.base=o.base=b.id;f.prep='a';o.prep='f';b.var=[b.id,f.id,o.id]}
 {const bb=BN('Barra de pa');for(const n of ['Rodanxa de baguette','Mitja barra de pa','Panet de quart']){const y=BN(n);if(y&&bb){y.hid=1;y.base=bb.id}}}
 const all=()=>custom.concat(BASE,DER);
-const UALT={'Llenguado':[['llenguado sencer','llenguados sencers',120,180,'mida de ració (uns 250-300 g sencer amb espina i cap); compta només la part que es menja'],['filet','filets',50,80]],
+const PZU=[['porció (de 8)','porcions (de 8)',50,60],['porció (de 6)','porcions (de 6)',70,80],['pizza sencera','pizzes senceres',400,450,'pizza de pizzeria de 30-33 cm']];
+const UALT={'Pizza margarita':PZU,'Pizza marinara':PZU,'Pizza diavola':PZU,'Pizza quattro formaggi':PZU,'Pizza capricciosa':PZU,'Pizza prosciutto':PZU,'Pizza prosciutto e funghi':PZU,'Pizza barbacoa':PZU,'Pizza hawaiana':PZU,'Pizza vegetal':PZU,'Pizza carbonara':PZU,'Pizza de tonyina':PZU,'Pizza napolitana':PZU,'Pizza bufala':PZU,'Calzone':[['calzone','calzones',300,350]],'Llenguado':[['llenguado sencer','llenguados sencers',120,180,'mida de ració (uns 250-300 g sencer amb espina i cap); compta només la part que es menja'],['filet','filets',50,80]],
 'Llobarro':[['filet','filets',100,150],['llobarro sencer','llobarros sencers',200,250,'peça de ració de 400-500 g; compta només la part que es menja']],
 'Orada':[['filet','filets',100,150],['orada sencera','orades senceres',200,250,'peça de ració de 400-500 g; compta només la part que es menja']],
 'Barra de pa':[['barra','barres',230,250],['mitja barra','mitges barres',115,125],['quart de barra','quarts de barra',55,65],['rodanxa','rodanxes',10,15],['panet de quart','panets de quart',90,110]]};
