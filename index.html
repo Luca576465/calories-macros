@@ -592,7 +592,7 @@ body[data-v=avui] #fab{display:flex}
 <button type="button" class="cgo" id="aik-del" style="background:var(--card);color:var(--ink);border:1.5px solid var(--line)">Esborra la clau</button>
 <p class="note" id="aik-msg"></p>
 </div></div>
-<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 58.</div></footer>
+<footer class="band"><div class="wrap">Valors aproximats per 100 g de part comestible, en cru si no s'indica el contrari, basats en taules de composició públiques (USDA FoodData Central i similars). Poden variar segons la varietat, la marca i la cocció. No substitueix el consell d'un dietista. Els productes escanejats vénen d'<a href="https://world.openfoodfacts.org" style="color:inherit">Open Food Facts</a> (llicència ODbL) o de USDA FoodData Central. Versió 59.</div></footer>
 
 <script>
 {try{const m=localStorage.getItem('cm-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}}
@@ -1102,7 +1102,35 @@ Pizza carbonara|pizza carbonara|x|280|11.0|29.0|13.5|1.5|2.5
 Pizza de tonyina|pizza tonyina,atun|x|245|11.5|29.0|9.0|2.0|3.0
 Pizza napolitana|pizza napoli,anxoves,anchoas|x|235|10.0|31.0|8.0|2.0|3.0
 Pizza bufala|pizza bufala,mozzarella de bufala|x|250|10.5|31.0|9.5|2.0|3.0
-Calzone|pizza calzone,pizza calzone|x|260|11.0|31.0|10.0|1.5|2.5`;
+Calzone|pizza calzone,pizza calzone|x|260|11.0|31.0|10.0|1.5|2.5
+Canapè de salmó fumat|canape de salmon,canapes|x|260|10.0|22.0|15.0|1.0|2.0
+Canapè de pernil|canape de jamon,canapes|x|270|10.0|25.0|14.0|1.0|2.0
+Canapè de paté|canape de pate,canapes|x|300|8.0|25.0|18.0|1.0|2.0
+Canapè de formatge|canape de queso,canapes|x|300|10.0|24.0|18.0|1.0|2.0
+Canapè d'ou i tonyina|canape de huevo y atun,canapes|x|250|9.0|22.0|14.0|1.0|2.0
+Volovan farcit|vol-au-vent,volovan,volovanes|x|330|7.0|25.0|22.0|1.0|1.5
+Pasta de full (crua)|hojaldre,masa de hojaldre,pasta de full|c|420|6.0|38.0|27.0|1.5|1.0
+Pasta de full (cuita)|hojaldre horneado,pasta de full al forn|c|550|7.5|45.0|38.0|1.5|1.0
+Galets (crus)|galets,galets de nadal,pasta para sopa de navidad|c|355|12.0|72.0|1.5|3.0|3.0
+Sopa de galets|sopa de galets,sopa de navidad,escudella de nadal|x|70|4.0|8.0|2.0|0.5|0.5
+Pilotes de carn d'olla|pilota,pelota de cocido|m|230|14.0|9.0|15.5|0.5|0.5
+Gall dindi farcit|pavo relleno,gall dindi de nadal|m|180|20.0|6.0|8.5|0.8|2.0
+Pollastre farcit|pollo relleno,capo farcit|m|210|18.0|8.0|12.0|0.8|2.5
+Llagostins cuits|langostinos cocidos,llagostins|p|100|21.0|0.5|1.5|0|0
+Gambes a la planxa|gambas a la plancha|p|110|22.0|0.5|2.0|0|0
+Ostres|ostras,oysters|p|68|7.0|3.9|2.5|0|0
+Navalles|navajas|p|80|14.0|3.0|1.0|0|0
+Paté de foie|foie gras,pate de higado,mousse de foie|o|460|11.0|4.0|44.0|0|1.0
+Paté|pate,pate de cerdo|o|320|12.0|3.0|29.0|0.5|1.0
+Cava|cava,champagne,xampany|b|75|0.2|1.5|0|0|1.5
+Vi blanc|vino blanco|b|82|0.1|2.6|0|0|1.0
+Torró de iema|turron de yema,turron de crema tostada,torro de crema cremada|d|430|8.0|60.0|18.0|1.0|50.0
+Torró de massapà|turron de mazapan|d|450|9.0|55.0|22.0|4.0|45.0
+Massapà|mazapan,figuretes de massapa|d|450|9.0|55.0|22.0|4.0|45.0
+Bombons|bombones,chocolates|d|530|6.0|55.0|31.0|3.0|50.0
+Panettone|panettone,pandoro|d|360|7.0|52.0|14.0|2.0|25.0
+Tortell de Reis|roscon de reyes,roscon|d|360|7.0|55.0|12.0|1.5|25.0
+Crema de nata (tortell)|nata montada,crema chantilly|o|340|2.0|12.0|32.0|0|12.0`;
 
 const CATS={f:'Fruita',v:'Verdura',l:'Llegums',c:'Cereals i pa',m:'Carn',p:'Peix i marisc',o:'Ous i làctics',n:'Fruits secs',g:'Olis i salses',d:'Dolços',k:'Galetes i brioixeria',b:'Begudes',x:'Plats',a:'Cuina asiàtica',u:'Els meus productes',w:'Els meus plats'};
 const catOf=x=>x.cat==='u'&&x.src==='plat'?'w':x.cat;
@@ -1137,6 +1165,7 @@ const U={'Ou':['ou','ous',50,60,'mida M, sense closca'],"Clara d'ou":['clara','c
 'Brie':['porció','porcions',25,30],'Camembert':['porció','porcions',25,30],'Formatge de cabra (rul·lo)':['rodanxa','rodanxes',20,25],'Burrata':['burrata','burrates',100,125],'Mató':['tarrina','tarrines',100,120],'Formatge de Burgos':['tarrina','tarrines',70,80,'tarrina individual'],'Formatge de Burgos 0%':['tarrina','tarrines',70,80,'tarrina individual'],'Mascarpone':['cullerada','cullerades',15,20],'Halloumi':['llesca','llesques',25,30],'Roquefort':['tros','trossos',15,20],'Formatge blau (gorgonzola)':['tros','trossos',15,20],'Cabrales':['tros','trossos',15,20],'Formatge ratllat (4 formatges)':['grapat','grapats',10,15],
 'Trinxat de la Cerdanya':['ració','racions',250,300],'Paella de marisc':['ració','racions',300,350],'Paella mixta':['ració','racions',300,350],'Arròs negre':['ració','racions',300,350],'Arròs a la cassola':['ració','racions',300,350],"Escudella i carn d'olla":['plat','plats',400,450],'Mongetes amb botifarra':['ració','racions',250,300],'Pa amb tomàquet':['llesca','llesques',50,70],'Escalivada':['ració','racions',150,200],'Samfaina':['ració','racions',150,200],'Pisto':['ració','racions',150,200],'Faves a la catalana':['plat','plats',250,300],'Cigrons amb espinacs':['plat','plats',250,300],'Llenties estofades':['plat','plats',300,350],'Fabada asturiana':['plat','plats',300,350],'Cocido madrileño':['plat','plats',400,450],'Callos':['ració','racions',200,250],'Patates braves':['ració','racions',150,200],'Pebrots del Padró':['ració','racions',100,150],'Bunyols de bacallà':['bunyol','bunyols',15,20],'Cargols a la llauna':['ració','racions',200,250,'part que es menja'],'Esqueixada':['ració','racions',150,200],'Amanida russa':['ració','racions',150,200],'Ous estrellats amb patates':['ració','racions',250,300],'Patates a la riojana':['plat','plats',300,350],'Salmorejo':['bol','bols',250,300],'Calçots amb romesco':['calçot','calçots',25,35,'amb salsa'],'Salsa romesco':['cullerada','cullerades',15,20],'Truita francesa':['ou','ous',55,60,'una truita d\'1 ou; si és de 2 ous, posa 2'],'Truita de patates':['porció','porcions',140,160,'una truita de 5-6 ous tallada en 6 trossos'],'Coca de recapte':['tros','trossos',100,150],'Crema catalana':['cassoleta','cassoletes',120,150],"Flam d'ou":['flam','flams',100,120],'Arròs amb llet':['bol','bols',150,200],'Panellets':['panellet','panellets',15,20],'Ensaïmada':['ensaïmada','ensaïmades',60,80,'individual'],'Torrades de Santa Teresa':['torrada','torrades',80,100],'Coca de Sant Joan de llardons':['tros','trossos',60,80],'Coca de Sant Joan de crema':['tros','trossos',80,100],'Coca de Sant Joan de fruita':['tros','trossos',80,100],'Tortell de reis':['tros','trossos',70,90],'Tortell de reis amb nata':['tros','trossos',100,120],'Tortell de massapà':['tros','trossos',70,90],'Braç de gitano de crema':['tros','trossos',80,100],'Braç de gitano de nata':['tros','trossos',80,100],'Tarta de Santiago':['tros','trossos',80,100],'Mona de Pasqua':['tros','trossos',100,130],'Carquinyolis':['carquinyoli','carquinyolis',8,12],'Bunyols de vent':['bunyol','bunyols',15,20],"Bunyols de l'Empordà":['bunyol','bunyols',25,35],'Xuixo':['xuixo','xuixos',90,110],'Pa de pessic':['tros','trossos',50,70],'Pastís de formatge':['tros','trossos',110,130],'Pastís de xocolata':['tros','trossos',90,110],'Pastís de poma':['tros','trossos',110,130],'Tiramisú':['ració','racions',100,130],'Brownie':['tros','trossos',50,70],'Lionesa de nata':['lionesa','lionesas',25,35],'Menjar blanc':['bol','bols',120,150],'Polvorons':['polvoró','polvorons',25,30],'Torró de Xixona':['tros','trossos',20,30],"Torró d'Alacant":['tros','trossos',20,30],'Torró de xocolata':['tros','trossos',20,30],'Neules':['neula','neules',7,10],'Pastís de la iaia':['tros','trossos',110,130],'Napolitana de crema':['napolitana','napolitanes',80,100],'Caragol de panses':['caragol','caragols',90,110],'Brioix':['brioix','brioixos',40,60],'Pa de llet':['panet','panets',30,40],'Berlina de crema':['berlina','berlines',70,90],'Palmera de full':['palmera','palmeres',60,80],'Rotllet de canyella':['rotllet','rotllets',90,110],'Sobao':['sobao','sobaos',30,40],'Plum cake':['plum cake','plum cakes',30,40],
 'Mozzarella de búfala':['bola','boles',125,125],'Mozzarella light':['bola','boles',125,125],'Scamorza':['llesca','llesques',20,25],'Scamorza fumada':['llesca','llesques',20,25],'Stracciatella':['cullerada','cullerades',20,30],'Taleggio':['tros','trossos',25,30],
+'Canapè de salmó fumat':['canapè','canapès',15,20],'Canapè de pernil':['canapè','canapès',15,20],'Canapè de paté':['canapè','canapès',15,20],'Canapè de formatge':['canapè','canapès',15,20],"Canapè d'ou i tonyina":['canapè','canapès',15,20],'Volovan farcit':['volovan','volovans',20,30],'Pasta de full (cuita)':['tros','trossos',25,35],'Galets (crus)':['grapat','grapats',40,50],'Sopa de galets':['plat','plats',300,350],"Pilotes de carn d'olla":['pilota','pilotes',120,180],'Gall dindi farcit':['ració','racions',200,250],'Pollastre farcit':['ració','racions',200,250],'Llagostins cuits':['llagostí','llagostins',15,25,'pelat'],'Gambes a la planxa':['gamba','gambes',10,15,'pelada'],'Ostres':['ostra','ostres',10,15],'Navalles':['navalla','navalles',15,20],'Paté de foie':['cullerada','cullerades',15,20],'Paté':['cullerada','cullerades',15,20],'Cava':['copa','copes',100,120],'Vi blanc':['copa','copes',100,150],'Torró de iema':['tros','trossos',20,30],'Torró de massapà':['tros','trossos',20,30],'Massapà':['figureta','figuretes',10,15],'Bombons':['bombó','bombons',10,12],'Panettone':['tros','trossos',70,90],'Tortell de Reis':['tros','trossos',80,100],'Crema de nata (tortell)':['cullerada','cullerades',15,20],
 'Pa blanc':['llesca','llesques',30,40,'una barra sencera pesa uns 250 g'],'Pa integral':['llesca','llesques',30,40],'Barra de pa':['barra','barres',230,250],'Rodanxa de baguette':['rodanxa','rodanxes',10,15],'Mitja barra de pa':['mitja barra','mitges barres',115,125],'Panet de quart':['panet','panets',90,110],'Panet':['panet','panets',60,80],'Pa de pagès':['llesca','llesques',40,50],'Pa de motlle integral':['llesca','llesques',25,30],'Tortilla de blat (wrap)':['tortilla','tortilles',40,60],'Pa de pita':['pita','pites',60,70],'Pa de sègol':['llesca','llesques',25,35],'Pa sense gluten':['llesca','llesques',25,35],'Biscotes':['biscota','biscotes',8,10],"Tortetes d'arròs":['torteta','tortetes',7,9],'Croissant':['croissant','croissants',50,70],'Galetes Dinosaurus':['galeta','galetes',8,10],'Galetes Lotus Biscoff':['galeta','galetes',6,8],'Galetes Príncipe':['galeta','galetes',14,16],'Galetes María':['galeta','galetes',6,7],'Galetes Oreo':['galeta','galetes',11,11],'Galetes Chips Ahoy':['galeta','galetes',10,11],'Galetes digestive':['galeta','galetes',14,15],'Donut glacé':['donut','donuts',50,52],'Croissant de xocolata':['croissant','croissants',60,80],'Napolitana de xocolata':['napolitana','napolitanes',80,100],'Palmera de xocolata':['palmera','palmeres',90,120],'Ensaïmada':['ensaïmada petita','ensaïmades petites',50,70],'Magdalena':['magdalena','magdalenes',25,30],'Muffin de xocolata':['muffin','muffins',75,90],'Bollycao':['bollycao','bollycaos',60,60],'Phoskitos':['phoskito','phoskitos',30,35],'Pantera Rosa':['pantera rosa','panteres roses',50,55],'Kinder Bueno':['barreta','barretes',21,22],
 'Nous':['nou','nous',4,6,'sense closca'],'Ametlles':['ametlla','ametlles',1,1.5],'Avellanes':['avellana','avellanes',1,1.5],'Anacards':['anacard','anacards',1.5,2],'Olives verdes':['oliva','olives',3,5,'sense pinyol'],'Olives negres':['oliva','olives',3,4,'sense pinyol'],
 'Iogurt natural':['iogurt','iogurts',125,125],'Iogurt grec':['iogurt','iogurts',115,125],'Iogurt grec 0%':['iogurt','iogurts',120,150],'Mozzarella fresca':['bola','boles',100,125],
@@ -1933,7 +1962,7 @@ $('ai-in').addEventListener('change',async()=>{const f=$('ai-in').files[0];if(!f
   finally{$('ai-b').disabled=false}});
 
 // ---------- Actualització automàtica ----------
-const APPV=58;
+const APPV=59;
 async function checkUpdate(){
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(await r.json()).v;
     if(v>APPV&&sessionStorage.getItem('cm-upd')!==String(v)){sessionStorage.setItem('cm-upd',String(v));
